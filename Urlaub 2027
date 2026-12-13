@@ -1,0 +1,507 @@
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0c0e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GB 2027" />
+  <title>Glatzel - Buschle Urlaub 2027</title>
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --surface: #13151a;
+      --surface-2: #1b1e26;
+      --text: #f5f5f7;
+      --muted: #a1a6b3;
+      --accent: #c8a45d;
+      --accent-soft: rgba(200, 164, 93, 0.16);
+      --border: rgba(255, 255, 255, 0.1);
+      --ok: #34c759;
+      --warn: #ffb340;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-2: #ede9e0;
+      --text: #141518;
+      --muted: #595e6b;
+      --accent: #9a742b;
+      --accent-soft: rgba(154, 116, 43, 0.14);
+      --border: rgba(20, 21, 24, 0.12);
+    }
+
+    html[data-theme="marie"] {
+      --bg: #24191e;
+      --surface: #33222a;
+      --surface-2: #442d38;
+      --text: #fdf4f7;
+      --muted: #e5c9d4;
+      --accent: #f4b6cc;
+      --accent-soft: rgba(244, 182, 204, 0.2);
+      --border: rgba(244, 182, 204, 0.24);
+    }
+
+    html[data-theme="marie-light"] {
+      --bg: #f9efe9;
+      --surface: #fff7f9;
+      --surface-2: #f4e3e9;
+      --text: #2c1d24;
+      --muted: #6e535e;
+      --accent: #d87a9e;
+      --accent-soft: rgba(216, 122, 158, 0.18);
+      --border: rgba(44, 29, 36, 0.12);
+    }
+
+    html[data-theme="pippa"] {
+      --bg: #162029;
+      --surface: #1e2d3a;
+      --surface-2: #283c4d;
+      --text: #f2f8fc;
+      --muted: #c2d6e6;
+      --accent: #9fd3f5;
+      --accent-soft: rgba(159, 211, 245, 0.2);
+      --border: rgba(159, 211, 245, 0.24);
+    }
+
+    html[data-theme="pippa-light"] {
+      --bg: #f6f2ea;
+      --surface: #f4f9fd;
+      --surface-2: #e3eff8;
+      --text: #16232e;
+      --muted: #4d6478;
+      --accent: #5fa4d4;
+      --accent-soft: rgba(95, 164, 212, 0.18);
+      --border: rgba(22, 35, 46, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button, .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #0b0c0e;
+      border-color: transparent;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    .hero {
+      background: linear-gradient(145deg, var(--surface), var(--surface-2));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 22px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 8px 0 10px;
+      font-size: clamp(1.7rem, 4.5vw, 2.7rem);
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+    }
+
+    .kicker {
+      font-size: 0.75rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .muted { color: var(--muted); font-size: 0.92rem; }
+
+    .phrase-box {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      gap: 6px;
+      padding: 8px 10px;
+    }
+
+    .nav-btn {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      background: transparent;
+      border: 1px solid transparent;
+    }
+
+    .nav-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .balance-box {
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      font-weight: 600;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">GB 2027 · TOSKANA</div>
+    <div class="header-actions">
+      <button id="themeToggle" type="button">Dark / Light</button>
+      <button id="shareBtn" class="primary" type="button">Teilen</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- STARTSEITE -->
+    <section id="sec-home" class="section active">
+      <div class="hero">
+        <div class="kicker">15.05.2027 · 10 TAGE · LAJATICO LUNARIO</div>
+        <h1>Glatzel - Buschle Urlaub 2027</h1>
+        <p class="muted">
+          Gemeinsamer Reiseplaner für Familie Glatzel und Familie Buschle: Etappen &amp; Hotels, Google-Maps-Routen, Ausgaben-Ausgleich, Tagespläne sowie Spezialbereiche für Marie und Pippa.
+        </p>
+        <p id="countdownText" class="badge" style="margin-top:10px;"></p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <span class="badge">Hauptort</span>
+          <h3>Lajatico Lunario</h3>
+          <p class="muted">Ruhige Hügellage im Herzen der Toskana, ideal als Basis für Ausflüge nach Volterra, San Gimignano, Siena, Florenz und Montepulciano sowie für Reitstunden im Umkreis.</p>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Lajatico+Lunario">Auf Google Maps öffnen</a>
+        </div>
+        <div class="card">
+          <span class="badge">Für Marie</span>
+          <h3>Pferdeställe &amp; Ausritte</h3>
+          <p class="muted">Reitmöglichkeiten in der Umgebung von Lajatico im eigenen Babyrosa- und Beige-Look.</p>
+          <button type="button" onclick="switchTab('marie')">Zu „Für Marie“ wechseln</button>
+        </div>
+        <div class="card">
+          <span class="badge">Für Pippa</span>
+          <h3>Glutenfrei in Italien</h3>
+          <p class="muted">Wichtige Siegel (AIC), Supermärkte, Restaurants und italienische Sätze für den Restaurantbesuch im Babyblau- und Beige-Look.</p>
+          <button type="button" onclick="switchTab('pippa')">Zu „Für Pippa“ wechseln</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROUTE & HOTELS -->
+    <section id="sec-route" class="section">
+      <div class="hero">
+        <div class="kicker">ETAPPEN &amp; BUCHUNGEN</div>
+        <h2>Reiseroute &amp; noch zu buchende Hotels</h2>
+        <p class="muted">Start am 15.05.2027 für 10 Tage mit Hauptaufenthalt in Lajatico Lunario. Status direkt umschalten.</p>
+      </div>
+      <div id="hotelList" class="grid"></div>
+      <div class="card" style="margin-top:16px;">
+        <h3>Neuen Zwischenstopp / Hotel hinzufügen</h3>
+        <input id="hotelStage" type="text" placeholder="Etappe (z. B. Rückreise-Zwischenstopp)" />
+        <input id="hotelName" type="text" placeholder="Hotel / Unterkunft (noch zu buchen)" />
+        <input id="hotelMaps" type="text" placeholder="Suchort für Google Maps (z. B. Bologna)" />
+        <button class="primary" type="button" onclick="addHotel()">Hotel speichern</button>
+      </div>
+    </section>
+
+    <!-- AUSGABEN (SPLITWISE) -->
+    <section id="sec-expenses" class="section">
+      <div class="hero">
+        <div class="kicker">GEMEINSAME KOSTEN</div>
+        <h2>Ausgaben &amp; Verrechnung (Glatzel / Buschle)</h2>
+        <p class="muted">Erfasse gemeinsame Ausgaben und sieh sofort, wie der Ausgleich zwischen beiden Familien aussieht.</p>
+      </div>
+      <div class="card">
+        <h3>Neue Ausgabe erfassen</h3>
+        <input id="expTitle" type="text" placeholder="Bezeichnung (z. B. Abendessen, Einkauf, Eintritt)" />
+        <input id="expAmount" type="number" step="0.01" placeholder="Betrag in EUR (z. B. 120.00)" />
+        <select id="expPayer">
+          <option value="Glatzel">Bezahlt von: Familie Glatzel</option>
+          <option value="Buschle">Bezahlt von: Familie Buschle</option>
+        </select>
+        <button class="primary" type="button" onclick="addExpense()">Ausgabe hinzufügen</button>
+        <div id="balanceSummary" class="balance-box"></div>
+        <table>
+          <thead>
+            <tr>
+              <th>Posten</th>
+              <th>Gezahlt von</th>
+              <th>Betrag</th>
+            </tr>
+          </thead>
+          <tbody id="expenseRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- AUSFLÜGE & 20 KM -->
+    <section id="sec-trips" class="section">
+      <div class="hero">
+        <div class="kicker">AUSFLÜGE &amp; UMGEBUNG</div>
+        <h2>Siena, Florenz, Volterra, San Gimignano, Montepulciano &amp; 20 km</h2>
+        <p class="muted">Komplett geplante Tagesausflüge nach Siena und Florenz sowie Ziele im Umkreis von 20 km und toskanische Highlights.</p>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <span class="badge">Komplett geplanter Tag</span>
+        <h3>Tagesausflug nach Siena</h3>
+        <p class="muted"><strong>Anfahrt:</strong> Ab Lajatico ca. 1 Std. 15 Min. Richtung Süden über Colle di Val d'Elsa; Parken am Rand der Altstadt (z. B. Parkplatz Il Campo oder San Prospero, ZTL beachten).</p>
+        <p class="muted"><strong>Sehenswürdigkeiten:</strong> Vormittags Piazza del Campo mit Palazzo Pubblico &amp; Torre del Mangia, danach Dom von Siena (Piccolomini-Bibliothek) und Spaziergang durch die Contrade.</p>
+        <p class="muted"><strong>Restaurant-Tipp:</strong> Trattoria oder Osteria in der Altstadt für Pici all'aglione oder toskanische Vorspeisen (am besten vorab reservieren).</p>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Lajatico&destination=Siena">Route nach Siena in Google Maps</a>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <span class="badge">Komplett geplanter Tag</span>
+        <h3>Tagesausflug nach Florenz</h3>
+        <p class="muted"><strong>Anfahrt:</strong> Ab Lajatico ca. 1 Std. 15 Min. Richtung Nordosten; wegen der strengen ZTL am besten am Stadtrand parken und mit der Tramvia ins Zentrum fahren.</p>
+        <p class="muted"><strong>Sehenswürdigkeiten:</strong> Morgens Kathedrale Santa Maria del Fiore (Kuppel/Brunnenplatz), Piazza della Signoria und Ponte Vecchio; nachmittags optional Uffizien oder Piazzale Michelangelo für den Panoramablick.</p>
+        <p class="muted"><strong>Restaurant-Tipp:</strong> Rund um Santo Spirito oder Oltrarno gemütliche Trattorien suchen und Frühbucher-Zeiten für Museen nutzen.</p>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Lajatico&destination=Florence">Route nach Florenz in Google Maps</a>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Volterra</h3>
+          <p class="muted">Etruskische Stadtmauern, Alabaster-Werkstätten und weite Blicke über die Hügel.</p>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Lajatico&destination=Volterra">Route in Google Maps</a>
+        </div>
+        <div class="card">
+          <h3>San Gimignano</h3>
+          <p class="muted">Berühmt für seine mittelalterlichen Geschlechtertürme, die Piazza della Cisterna und Gelato.</p>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Lajatico&destination=San+Gimignano">Route in Google Maps</a>
+        </div>
+        <div class="card">
+          <h3>Montepulciano</h3>
+          <p class="muted">Renaissance-Paläste, Weinkeller im Süden der Toskana und Aussicht über das Val d'Orcia.</p>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Lajatico&destination=Montepulciano">Route in Google Maps</a>
+        </div>
+        <div class="card">
+          <h3>20 km rund um Lajatico</h3>
+          <p class="muted">Nahe Orte und Restaurants im 20-km-Radius wie Peccioli, Terricciola und Casciana Terme für entspannte Nachmittage und Abendessen.</p>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=ristoranti+vicino+Lajatico">Restaurants im Umkreis</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FÜR MARIE -->
+    <section id="sec-marie" class="section">
+      <div class="hero">
+        <div class="kicker">SPEZIALBEREICH · BABYKOSA / BABYROSA &amp; BEIGE</div>
+        <h2>Für Marie – Pferdeställe &amp; Ausritte</h2>
+        <p class="muted">Reitställe, Reitschulen und Ausritte in der Umgebung von Lajatico.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Reitställe &amp; Ausritte bei Lajatico</h3>
+          <p class="muted">In den Hügeln rund um Lajatico, Volterra und Casciana Terme gibt es Reithöfe mit Geländeritten, Bodenarbeit und Unterricht für verschiedene Erfahrungsstufen.</p>
+          <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=maneggio+equitazione+vicino+Lajatico">Pferdeställe auf Google Maps suchen</a>
+        </div>
+        <div class="card">
+          <h3>Worauf ihr vorab achten solltet</h3>
+          <p class="muted">Frühzeitig nach Gewichtslimits, Helm-Verfügbarkeit, Reitniveau und passendem Termin (besser morgens oder am späten Nachmittag wegen der Sonne im Mai) anfragen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FÜR PIPPA -->
+    <section id="sec-pippa" class="section">
+      <div class="hero">
+        <div class="kicker">SPEZIALBEREICH · BABYBLAU &amp; BEIGE</div>
+        <h2>Für Pippa – Glutenfrei in Italien</h2>
+        <p class="muted">Tipps zum glutenfreien Essen in Italien, wichtige Siegel, Supermärkte und Übersetzungen für den Restaurantbesuch.</p>
+      </div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <h3>Glutenfrei essen in Italien &amp; wichtige Siegel</h3>
+        <p class="muted">Italien ist bei Zöliakie im Alltag oft gut aufgestellt, dennoch ist das Gespräch über Kreuzkontamination (z. B. gemeinsame Fritteuse oder Pizzablech) wichtig.</p>
+        <p class="muted"><strong>Wichtige Siegel:</strong> Achte auf das <strong>AIC-Zeichen</strong> (Associazione Italiana Celiachia, oft als „AFC“-Programm in Restaurants) sowie die durchgestrichene Ähre bzw. „Senza Glutine“ auf Verpackungen.</p>
+        <p class="muted"><strong>Supermärkte:</strong> Größere Supermärkte (z. B. Coop, Conad, Esselunga) führen oft eigene „Senza Glutine“-Regale mit Pasta, Brot, Keksen und Snacks.</p>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=supermercato+senza+glutine+vicino+Lajatico">Glutenfrei &amp; Supermärkte suchen</a>
+      </div>
+
+      <div class="card">
+        <h3>Übersetzungen auf Italienisch</h3>
+        <div class="phrase-box">
+          <div class="badge">Glutenfreiheit auf Italienisch</div>
+          <div><strong>senza glutine</strong> (auch: <em>la celiachia</em> für Zöliakie)</div>
+        </div>
+        <div class="phrase-box">
+          <div class="badge">Für Kellnerinnen &amp; Kellner</div>
+          <div><strong>„Mia figlia ha la celiachia e può mangiare solo senza glutine. Quali piatti può mangiare?“</strong></div>
+          <div class="muted" style="margin-top:4px;">Deutsch: „Meine Tochter hat Zöliakie und kann nur glutenfrei essen. Welche Gerichte kann sie essen?“</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WETTER (NUR ÜBER DAS MENÜ AUFGUFBAR) -->
+    <section id="sec-weather" class="section">
+      <div class="hero">
+        <div class="kicker">MENÜ-ANSICHT · LAJATICO</div>
+        <h2>Wettervorhersage für Lajatico</h2>
+        <p class="muted">Mitte Mai (ab dem 15.05.2027) erwarten dich in Lajatico meist milde bis warme Frühlingstage mit angenehmen Temperaturen tagsüber und frischeren Abenden.</p>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/search?q=Wetter+Lajatico+Toskana">Aktuelle Wetterdaten live prüfen</a>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>Typischer Mai-Trend in Lajatico</h3>
+          <p class="muted">Tagsüber häufig ca. 20–24 °C, nachts oft um 11–14 °C. Eine leichte Jacke für den Abend sowie Sonnenschutz für tagsüber sind sinnvoll.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="nav-bar" aria-label="Hauptmenü">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">Start</button>
+    <button class="nav-btn" data-tab="route" onclick="switchTab('route')">Route &amp; Hotels</button>
+    <button class="nav-btn" data-tab="expenses" onclick="switchTab('expenses')">Ausgaben</button>
+    <button class="nav-btn" data-tab="trips" onclick="switchTab('trips')">Ausflüge</button>
+    <button class="nav-btn" data-tab="marie" onclick="switchTab('marie')">Für Marie</button>
+    <button class="nav-btn" data-tab="pippa" onclick="switchTab('pippa')">Für Pippa</button>
+    <button class="nav-btn" data-tab="weather" onclick="switchTab('weather')">Wetter</button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "gb_2027_travel_app_v1";
+
+    const defaultState = {
+      baseTheme: "dark",
+      hotels: [
+        { stage: "Tag 1 · Anreise (15.05.2027)", name: "Lajatico Lunario", query: "Lajatico Lunario", booked: false },
+        { stage: "Zwischenetappe / Ausweich-Option", name: "Noch zu buchendes Hotel an der Route", query: "Hotel Lajatico Toscana", booked: false }
+      ],
+      expenses: [
+        { title: "Beispiel: Ferienhaus / Unterkunft", amount: 0, payer: "Glatzel" }
+      ]
+    };
+
+    function loadState() {
