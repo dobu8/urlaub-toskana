@@ -685,3 +685,98 @@
           await navigator.share({ title: "Glatzel - Buschle Urlaub 2027", url });
           return;
         } catch
+
+                    return;
+        } catch (err) {}
+      }
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(url);
+        alert("Link kopiert: " + url);
+      }
+    });
+  }
+
+  document.querySelectorAll(".nav-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".nav-btn").forEach(function (b) { b.classList.remove("active"); });
+      document.querySelectorAll(".page").forEach(function (p) { p.classList.remove("active"); });
+      btn.classList.add("active");
+      const target = document.getElementById("page-" + btn.dataset.page);
+      if (target) target.classList.add("active");
+    });
+  });
+
+  const startDate = new Date("2027-05-15T00:00:00");
+  const diffDays = Math.ceil((startDate - new Date()) / (1000 * 60 * 60 * 24));
+  const countdownPill = document.getElementById("countdownPill");
+  if (countdownPill && diffDays > 0) {
+    countdownPill.textContent = "Noch " + diffDays + " Tage bis zum Start";
+  }
+
+  const expTitle = document.getElementById("expTitle");
+  const expAmount = document.getElementById("expAmount");
+  const expPayer = document.getElementById("expPayer");
+  const addExpBtn = document.getElementById("addExpBtn");
+  const expSummary = document.getElementById("expSummary");
+  const expList = document.getElementById("expList");
+
+  function loadExpenses() {
+    try {
+      return JSON.parse(localStorage.getItem(EXP_KEY) || "[]");
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveExpenses(items) {
+    try {
+      localStorage.setItem(EXP_KEY, JSON.stringify(items));
+    } catch (e) {}
+  }
+
+  function renderExpenses() {
+    if (!expSummary || !expList) return;
+    const items = loadExpenses();
+    let sumGlatzel = 0;
+    let sumBuschle = 0;
+    items.forEach(function (i) {
+      if (i.payer === "Glatzel") sumGlatzel += Number(i.amount) || 0;
+      else sumBuschle += Number(i.amount) || 0;
+    });
+    const total = sumGlatzel + sumBuschle;
+    const diff = sumGlatzel - (total / 2);
+
+    let balanceText = "Ausgeglichen";
+    if (diff > 0.01) balanceText = "Buschle schuldet Glatzel " + diff.toFixed(2) + " €";
+    else if (diff < -0.01) balanceText = "Glatzel schuldet Buschle " + Math.abs(diff).toFixed(2) + " €";
+
+    expSummary.innerHTML =
+      '<span class="pill">Gesamt: ' + total.toFixed(2) + " €</span>" +
+      '<span class="pill">Glatzel: ' + sumGlatzel.toFixed(2) + " €</span>" +
+      '<span class="pill">Buschle: ' + sumBuschle.toFixed(2) + " €</span>" +
+      '<span class="pill accent">' + balanceText + "</span>";
+
+    expList.innerHTML = items.map(function (i) {
+      return '<div class="list-item"><strong>' + i.title + " · " + (Number(i.amount) || 0).toFixed(2) + ' €</strong><span class="muted">Bezahlt von: ' + i.payer + "</span></div>";
+    }).join("");
+  }
+
+  if (addExpBtn) {
+    addExpBtn.addEventListener("click", function () {
+      const title = expTitle ? expTitle.value.trim() : "";
+      const amount = expAmount ? parseFloat(expAmount.value) : NaN;
+      if (!title || isNaN(amount) || amount <= 0) return;
+      const items = loadExpenses();
+      items.unshift({ title: title, amount: amount, payer: expPayer ? expPayer.value : "Glatzel" });
+      saveExpenses(items);
+      if (expTitle) expTitle.value = "";
+      if (expAmount) expAmount.value = "";
+      renderExpenses();
+    });
+  }
+
+  renderExpenses();
+})();
+  </script>
+</body>
+</html>
