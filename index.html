@@ -1,782 +1,124 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#0b0c0e" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="GB 2027" />
-  <link rel="manifest" href="manifest.json" />
-  <title>Glatzel - Buschle Urlaub 2027</title>
-  <style>
-    :root {
-      --bg: #0b0c0e;
-      --surface: #14171c;
-      --surface-2: #1c2028;
-      --text: #f3f5f8;
-      --muted: #9aa3b2;
-      --accent: #e5b54b;
-      --accent-soft: rgba(229, 181, 75, 0.14);
-      --ok: #2ecc71;
-      --ok-soft: rgba(46, 204, 113, 0.14);
-      --border: rgba(255, 255, 255, 0.09);
-      --nav-bg: rgba(20, 23, 28, 0.94);
-    }
-
-    body.light {
-      --bg: #f4f5f7;
-      --surface: #ffffff;
-      --surface-2: #eceff4;
-      --text: #14171c;
-      --muted: #5c6575;
-      --accent: #b88214;
-      --accent-soft: rgba(184, 130, 20, 0.12);
-      --ok: #1e9e54;
-      --ok-soft: rgba(30, 158, 84, 0.12);
-      --border: rgba(20, 23, 28, 0.1);
-      --nav-bg: rgba(255, 255, 255, 0.95);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 92px;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .lock-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 999;
-      background: var(--bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .lock-screen.hidden {
-      display: none;
-    }
-
-    .lock-card {
-      width: 100%;
-      max-width: 400px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-
-    .lock-badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 5px 10px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    .lock-card h2 {
-      margin: 0 0 8px;
-      font-size: 22px;
-    }
-
-    .lock-card p {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.45;
-    }
-
-    .input-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    input, select, button {
-      font: inherit;
-    }
-
-    input[type="password"], input[type="text"], input[type="number"], select {
-      width: 100%;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 15px;
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #111317;
-      border-color: transparent;
-      width: 100%;
-    }
-
-    .btn-bio {
-      width: 100%;
-      margin-top: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: rgba(229, 181, 75, 0.35);
-    }
-
-    .error-msg {
-      color: #ff6b6b;
-      font-size: 13px;
-      min-height: 18px;
-      margin: 6px 0 10px;
-    }
-
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: var(--nav-bg);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .brand-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: var(--accent);
-      color: #111317;
-      font-weight: 800;
-      font-size: 13px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 14px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .icon-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    .page {
-      display: none;
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .pill {
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--muted);
-    }
-
-    .pill.ok {
-      background: var(--ok-soft);
-      color: var(--ok);
-    }
-
-    .pill.accent {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: 24px;
-    }
-
-    h2 {
-      margin: 0 0 10px;
-      font-size: 18px;
-    }
-
-    p {
-      margin: 0 0 10px;
-      line-height: 1.5;
-      color: var(--text);
-    }
-
-    .muted {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .stat-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .stat-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .stat-value {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .stat-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .code-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--accent);
-      font-weight: 700;
-      margin: 8px 0;
-    }
-
-    .list-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-    }
-
-    .list-item strong {
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 50;
-      background: var(--nav-bg);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      padding: 7px 4px;
-      border-radius: 10px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .nav-btn.active {
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    @media (max-width: 520px) {
-      .stats-grid, .form-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<link rel="manifest" href="manifest.json"/>
+<title>GB 2027 Toskana</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#0b0c0e;color:#f3f5f8;padding-bottom:75px}
+.card{background:#14171c;border:1px solid #262b34;border-radius:16px;padding:16px;margin:12px}
+.muted{color:#9aa3b2;font-size:14px}
+input,select,button{font:inherit;border-radius:10px;border:1px solid #2c323d;padding:10px;background:#1c2028;color:#f3f5f8}
+button.pri{background:#e5b54b;color:#111;border:0;font-weight:700;cursor:pointer}
+.row{display:flex;gap:8px;margin-bottom:8px}
+.page{display:none}.page.on{display:block}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:#14171c;border-top:1px solid #262b34;padding:6px}
+nav button{border:0;background:none;color:#9aa3b2;font-size:11px;font-weight:600;padding:8px 2px}
+nav button.on{color:#e5b54b}
+#lock{position:fixed;inset:0;z-index:99;background:#0b0c0e;display:flex;align-items:center;justify-content:center;padding:16px}
+</style>
 </head>
 <body>
-  <div id="lockScreen" class="lock-screen">
-    <div class="lock-card">
-      <div class="lock-badge">Familienbereich · Geschützt</div>
-      <h2>GB 2027 Toskana</h2>
-      <p>Bitte gib das Familien-Passwort ein oder entsperre die App per Biometrie.</p>
-
-      <div class="input-row">
-        <input id="pwInput" type="password" placeholder="Passwort eingeben" autocomplete="current-password" />
-        <button id="togglePwBtn" type="button" class="btn" aria-label="Passwort anzeigen">👁</button>
-      </div>
-
-      <div id="lockError" class="error-msg"></div>
-      <button id="unlockBtn" type="button" class="btn btn-primary">Entsperren</button>
-      <button id="bioBtn" type="button" class="btn btn-bio" style="display:none;">👆 Mit Biometrie entsperren</button>
-
-      <label style="display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--muted);">
-        <input id="enableBioCheckbox" type="checkbox" style="width:auto;" />
-        Biometrie auf diesem Gerät nach Passwort-Login aktivieren
-      </label>
+<div id="lock">
+  <div class="card" style="width:100%;max-width:360px">
+    <h2 style="margin:0 0 8px">GB 2027 Toskana</h2>
+    <p class="muted">Passwort eingeben oder Biometrie nutzen.</p>
+    <div class="row">
+      <input id="pw" type="password" placeholder="Passwort"/>
+      <button id="eye" type="button">👁</button>
     </div>
+    <div id="err" style="color:#ff6b6b;font-size:13px;min-height:18px"></div>
+    <button id="go" class="pri" style="width:100%">Entsperren</button>
+    <button id="bio" type="button" style="display:none;width:100%;margin-top:8px">👆 Biometrie</button>
+    <label style="display:flex;gap:6px;margin-top:10px;font-size:13px;color:#9aa3b2">
+      <input id="bioSet" type="checkbox"/> Biometrie aktivieren
+    </label>
   </div>
+</div>
 
-  <div id="appContent">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-icon">GB</div>
-        <div>
-          <div class="brand-title">GB 2027 · Toskana</div>
-          <div class="brand-sub">15.05. – 25.05.2027 · 10 Tage</div>
-        </div>
-      </div>
-      <div class="top-actions">
-        <button id="themeBtn" type="button" class="icon-btn" title="Design wechseln">☀/☾</button>
-        <button id="lockBtn" type="button" class="icon-btn" title="App sperren">🔒</button>
-        <button id="shareBtn" type="button" class="icon-btn">Teilen</button>
-      </div>
-    </header>
+<main>
+  <section id="p-start" class="page on">
+    <div class="card">
+      <h1>Glatzel – Buschle 2027</h1>
+      <p class="muted">15.05. – 25.05.2027 · 10 Tage · Lajatico</p>
+      <p><b>Lunario:</b> Strada Comunale Bellavista, 8, 56030 Lajatico</p>
+      <p><b>Code:</b> <span style="color:#e5b54b">HMM988DQBP</span></p>
+      <button id="lockNow" type="button">🔒 Sperren</button>
+    </div>
+  </section>
+  <section id="p-route" class="page">
+    <div class="card"><h2>Route</h2><p class="muted">15.05. Start · 16.–24.05. Lunario (8 Nächte) · 25.05. Heimreise</p></div>
+  </section>
+  <section id="p-exp" class="page">
+    <div class="card">
+      <h2>Ausgaben</h2>
+      <div class="row"><input id="t" placeholder="Was"/><input id="a" type="number" step="0.01" placeholder="€"/></div>
+      <div class="row"><select id="who"><option>Glatzel</option><option>Buschle</option></select><button id="add" class="pri">OK</button></div>
+      <div id="sum" class="muted"></div><div id="list"></div>
+    </div>
+  </section>
+  <section id="p-trips" class="page">
+    <div class="card"><h2>Ausflüge</h2><p class="muted">Siena · Florenz · Volterra</p></div>
+  </section>
+  <section id="p-spec" class="page">
+    <div class="card"><h2>Marie & Pippa</h2><p class="muted">Marie: Reiten & Höfe · Pippa: Senza glutine (glutenfrei)</p></div>
+  </section>
+</main>
 
-    <main class="container">
-      <section id="page-start" class="page active">
-        <div class="card">
-          <div class="pill-row">
-            <span class="pill accent">15.05.2027 · 10 TAGE</span>
-            <span class="pill ok" id="countdownPill">Toskana 2027</span>
-          </div>
-          <h1>Glatzel – Buschle Urlaub 2027</h1>
-          <p class="muted">Gemeinsamer Toskana-Reiseplaner für Familie Glatzel und Familie Buschle: Unterkunft Lunario in Lajatico, Route, Ausgaben-Rechner, Ausflüge sowie Spezialbereiche für Marie und Pippa.</p>
-          <div class="stats-grid">
-            <div class="stat-box">
-              <div class="stat-label">Hauptaufenthalt</div>
-              <div class="stat-value">8 Nächte</div>
-              <div class="stat-sub">16. – 24. Mai</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Reisedauer</div>
-              <div class="stat-value">10 Tage</div>
-              <div class="stat-sub">Ab 15.05.2027</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Basis-Ort</div>
-              <div class="stat-value">Lajatico</div>
-              <div class="stat-sub">Toskana, Italien</div>
-            </div>
-          </div>
-        </div>
+<nav>
+  <button class="on" data-p="start">Start</button>
+  <button data-p="route">Route</button>
+  <button data-p="exp">Ausgaben</button>
+  <button data-p="trips">Ausflüge</button>
+  <button data-p="spec">Marie/Pippa</button>
+</nav>
 
-        <div class="card">
-          <div class="pill-row">
-            <span class="pill ok">✓ Airbnb gebucht · Bestätigt</span>
-            <span class="pill">Buchung von Dominik</span>
-          </div>
-          <h2>Lunario · Lajatico</h2>
-          <p class="muted">Strada Comunale Bellavista, 8, 56030 Lajatico, Toskana, Italien</p>
-          <div class="code-box">BESTÄTIGUNGSCODE: HMM988DQBP</div>
-          <p class="muted">Check-in: So., 16. Mai 2027 ab 14:00 Uhr · Check-out: Mo., 24. Mai 2027</p>
-        </div>
-      </section>
+<script>
+const PASS="Toskana2027",BIO_K="gb27_bio",EXP_K="gb27_exp";
+const lock=document.getElementById("lock"),pw=document.getElementById("pw"),err=document.getElementById("err"),bioBtn=document.getElementById("bio");
+document.getElementById("eye").onclick=()=>pw.type=pw.type==="password"?"text":"password";
+document.getElementById("lockNow").onclick=()=>{pw.value="";lock.style.display="flex"};
 
-      <section id="page-route" class="page">
-        <div class="card">
-          <h2>Route & Unterkunft</h2>
-          <div class="list-item">
-            <strong>15.05.2027 – Anreise & Zwischenetappe</strong>
-            <span class="muted">Start der 10-tägigen Toskana-Reise mit Familie Glatzel & Buschle.</span>
-          </div>
-          <div class="list-item">
-            <strong>16.05. – 24.05.2027 – Lunario in Lajatico (8 Nächte)</strong>
-            <span class="muted">Strada Comunale Bellavista, 8, 56030 Lajatico · Code: HMM988DQBP</span>
-          </div>
-          <div class="list-item">
-            <strong>24.05. – 25.05.2027 – Rückreise / Abschluss</strong>
-            <span class="muted">Gemeinsamer Ausklang und Heimreise bis 25.05.2027.</span>
-          </div>
-        </div>
-      </section>
+async function regBio(){
+  if(!window.PublicKeyCredential)return;
+  try{
+    const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(16)),rp:{name:"GB 2027"},user:{id:crypto.getRandomValues(new Uint8Array(8)),name:"gb",displayName:"GB 2027"},pubKeyCredParams:[{alg:-7,type:"public-key"},{alg:-257,type:"public-key"}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"}}});
+    if(c&&c.rawId){localStorage.setItem(BIO_K,btoa(String.fromCharCode(...new Uint8Array(c.rawId))));bioBtn.style.display="block"}
+  }catch(e){}
+}
+bioBtn.onclick=async()=>{
+  const s=localStorage.getItem(BIO_K);if(!s)return;
+  try{
+    const id=Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+    if(await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(16)),allowCredentials:[{id,type:"public-key"}],userVerification:"required"}}))lock.style.display="none";
+  }catch(e){err.textContent="Biometrie fehlgeschlagen"}
+};
+document.getElementById("go").onclick=async()=>{
+  if(pw.value.trim()===PASS){if(document.getElementById("bioSet").checked)await regBio();lock.style.display="none";err.textContent=""}
+  else err.textContent="Falsches Passwort";
+};
+if(localStorage.getItem(BIO_K)&&window.PublicKeyCredential)bioBtn.style.display="block";
 
-      <section id="page-expenses" class="page">
-        <div class="card">
-          <h2>Ausgaben-Rechner (Splitwise-Stil)</h2>
-          <p class="muted">Gemeinsame Ausgaben eintragen und fair auf Glatzel & Buschle aufteilen.</p>
-          <div class="form-grid">
-            <input id="expTitle" type="text" placeholder="z. B. Einkauf oder Abendessen" />
-            <input id="expAmount" type="number" step="0.01" placeholder="Betrag in €" />
-            <select id="expPayer">
-              <option value="Glatzel">Bezahlt von: Glatzel</option>
-              <option value="Buschle">Bezahlt von: Buschle</option>
-            </select>
-            <button id="addExpBtn" type="button" class="btn btn-primary">Ausgabe hinzufügen</button>
-          </div>
-          <div id="expSummary" class="pill-row"></div>
-          <div id="expList"></div>
-        </div>
-      </section>
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("nav button,.page").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");document.getElementById("p-"+b.dataset.p).classList.add("on");
+});
 
-      <section id="page-trips" class="page">
-        <div class="card">
-          <h2>Ausflüge in der Toskana</h2>
-          <div class="list-item">
-            <strong>Siena</strong>
-            <span class="muted">Piazza del Campo, Dom und Altstadtbummel.</span>
-          </div>
-          <div class="list-item">
-            <strong>Florenz</strong>
-            <span class="muted">Kunst, Plätze, Ponte Vecchio und kulinarische Stopps.</span>
-          </div>
-          <div class="list-item">
-            <strong>Volterra & Umgebung</strong>
-            <span class="muted">Etruskische Gassen, Ausblicke über die Hügel und entspannte Nachmittage.</span>
-          </div>
-        </div>
-      </section>
-
-      <section id="page-specials" class="page">
-        <div class="card">
-          <h2>Marie · Pferdeställe & Reiten</h2>
-          <p class="muted">Ideen und Notizen rund um Höfe, Ausritte und Pferde in der Region Lajatico / Volterra.</p>
-        </div>
-        <div class="card">
-          <h2>Pippa · Glutenfrei in Italien</h2>
-          <div class="list-item">
-            <strong>„Sono celiaca / Ho bisogno di cibo senza glutine.“</strong>
-            <span class="muted">Ich habe Zöliakie / Ich brauche glutenfreies Essen.</span>
-          </div>
-          <div class="list-item">
-            <strong>„Avete pizza o pasta senza glutine?“</strong>
-            <span class="muted">Haben Sie glutenfreie Pizza oder Pasta?</span>
-          </div>
-          <div class="list-item">
-            <strong>„Attenzione alla contaminazione, per favore.“</strong>
-            <span class="muted">Bitte auf Kreuzkontamination achten.</span>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <nav class="bottom-nav">
-      <button class="nav-btn active" data-page="start">Start</button>
-      <button class="nav-btn" data-page="route">Route</button>
-      <button class="nav-btn" data-page="expenses">Ausgaben</button>
-      <button class="nav-btn" data-page="trips">Ausflüge</button>
-      <button class="nav-btn" data-page="specials">Marie & Pippa</button>
-    </nav>
-  </div>
-
-  <script>
-    const PASS_CODE = "Toskana2027";
-    const UNLOCK_KEY = "gb2027_unlocked_v1";
-    const BIO_KEY = "gb2027_bio_cred_v1";
-    const EXP_KEY = "gb2027_expenses_v1";
-
-    const lockScreen = document.getElementById("lockScreen");
-    const pwInput = document.getElementById("pwInput");
-    const togglePwBtn = document.getElementById("togglePwBtn");
-    const unlockBtn = document.getElementById("unlockBtn");
-    const bioBtn = document.getElementById("bioBtn");
-    const enableBioCheckbox = document.getElementById("enableBioCheckbox");
-    const lockError = document.getElementById("lockError");
-    const lockBtn = document.getElementById("lockBtn");
-    const themeBtn = document.getElementById("themeBtn");
-    const shareBtn = document.getElementById("shareBtn");
-
-    function showApp() {
-      sessionStorage.setItem(UNLOCK_KEY, "1");
-      lockScreen.classList.add("hidden");
-      lockError.textContent = "";
-    }
-
-    function lockApp() {
-      sessionStorage.removeItem(UNLOCK_KEY);
-      pwInput.value = "";
-      lockScreen.classList.remove("hidden");
-    }
-
-    async function registerBiometric() {
-      if (!window.PublicKeyCredential || !navigator.credentials) return;
-      try {
-        const challenge = crypto.getRandomValues(new Uint8Array(32));
-        const userId = crypto.getRandomValues(new Uint8Array(16));
-        const cred = await navigator.credentials.create({
-          publicKey: {
-            challenge,
-            rp: { name: "GB 2027 Toskana" },
-            user: {
-              id: userId,
-              name: "familie@toskana2027.local",
-              displayName: "Familie Glatzel & Buschle"
-            },
-            pubKeyCredParams: [{ alg: -7, type: "public-key" }, { alg: -257, type: "public-key" }],
-            authenticatorSelection: {
-              authenticatorAttachment: "platform",
-              userVerification: "required"
-            },
-            timeout: 60000
-          }
-        });
-        if (cred && cred.rawId) {
-          const b64 = btoa(String.fromCharCode(...new Uint8Array(cred.rawId)));
-          localStorage.setItem(BIO_KEY, b64);
-          bioBtn.style.display = "block";
-        }
-      } catch (e) {
-        // Falls Gerät/Browser keine Passkey-Erstellung zulässt, bleibt Passwort aktiv
-      }
-    }
-
-    async function unlockWithBiometric() {
-      const savedId = localStorage.getItem(BIO_KEY);
-      if (!savedId || !window.PublicKeyCredential || !navigator.credentials) return;
-      try {
-        const rawId = Uint8Array.from(atob(savedId), c => c.charCodeAt(0));
-        const challenge = crypto.getRandomValues(new Uint8Array(32));
-        const assertion = await navigator.credentials.get({
-          publicKey: {
-            challenge,
-            allowCredentials: [{ id: rawId, type: "public-key" }],
-            userVerification: "required",
-            timeout: 60000
-          }
-        });
-        if (assertion) {
-          showApp();
-        }
-      } catch (e) {
-        lockError.textContent = "Biometrie abgebrochen oder fehlgeschlagen. Bitte Passwort nutzen.";
-      }
-    }
-
-    togglePwBtn.addEventListener("click", () => {
-      pwInput.type = pwInput.type === "password" ? "text" : "password";
-    });
-
-    unlockBtn.addEventListener("click", async () => {
-      if (pwInput.value.trim() === PASS_CODE) {
-        if (enableBioCheckbox.checked) {
-          await registerBiometric();
-        }
-        showApp();
-      } else {
-        lockError.textContent = "Falsches Passwort. Bitte erneut versuchen.";
-      }
-    });
-
-    pwInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") unlockBtn.click();
-    });
-
-    bioBtn.addEventListener("click", unlockWithBiometric);
-    lockBtn.addEventListener("click", lockApp);
-
-    if (localStorage.getItem(BIO_KEY) && window.PublicKeyCredential) {
-      bioBtn.style.display = "block";
-    }
-
-    if (sessionStorage.getItem(UNLOCK_KEY) === "1") {
-      lockScreen.classList.add("hidden");
-    }
-
-    themeBtn.addEventListener("click", () => {
-      document.body.classList.toggle("light");
-    });
-
-    shareBtn.addEventListener("click", async () => {
-      const url = window.location.href;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "Glatzel - Buschle Urlaub 2027", url });
-          return;
-        } catch
-
-                    return;
-        } catch (err) {}
-      }
-      if (navigator.clipboard) {
-        await navigator.clipboard.writeText(url);
-        alert("Link kopiert: " + url);
-      }
-    });
-  }
-
-  document.querySelectorAll(".nav-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      document.querySelectorAll(".nav-btn").forEach(function (b) { b.classList.remove("active"); });
-      document.querySelectorAll(".page").forEach(function (p) { p.classList.remove("active"); });
-      btn.classList.add("active");
-      const target = document.getElementById("page-" + btn.dataset.page);
-      if (target) target.classList.add("active");
-    });
-  });
-
-  const startDate = new Date("2027-05-15T00:00:00");
-  const diffDays = Math.ceil((startDate - new Date()) / (1000 * 60 * 60 * 24));
-  const countdownPill = document.getElementById("countdownPill");
-  if (countdownPill && diffDays > 0) {
-    countdownPill.textContent = "Noch " + diffDays + " Tage bis zum Start";
-  }
-
-  const expTitle = document.getElementById("expTitle");
-  const expAmount = document.getElementById("expAmount");
-  const expPayer = document.getElementById("expPayer");
-  const addExpBtn = document.getElementById("addExpBtn");
-  const expSummary = document.getElementById("expSummary");
-  const expList = document.getElementById("expList");
-
-  function loadExpenses() {
-    try {
-      return JSON.parse(localStorage.getItem(EXP_KEY) || "[]");
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function saveExpenses(items) {
-    try {
-      localStorage.setItem(EXP_KEY, JSON.stringify(items));
-    } catch (e) {}
-  }
-
-  function renderExpenses() {
-    if (!expSummary || !expList) return;
-    const items = loadExpenses();
-    let sumGlatzel = 0;
-    let sumBuschle = 0;
-    items.forEach(function (i) {
-      if (i.payer === "Glatzel") sumGlatzel += Number(i.amount) || 0;
-      else sumBuschle += Number(i.amount) || 0;
-    });
-    const total = sumGlatzel + sumBuschle;
-    const diff = sumGlatzel - (total / 2);
-
-    let balanceText = "Ausgeglichen";
-    if (diff > 0.01) balanceText = "Buschle schuldet Glatzel " + diff.toFixed(2) + " €";
-    else if (diff < -0.01) balanceText = "Glatzel schuldet Buschle " + Math.abs(diff).toFixed(2) + " €";
-
-    expSummary.innerHTML =
-      '<span class="pill">Gesamt: ' + total.toFixed(2) + " €</span>" +
-      '<span class="pill">Glatzel: ' + sumGlatzel.toFixed(2) + " €</span>" +
-      '<span class="pill">Buschle: ' + sumBuschle.toFixed(2) + " €</span>" +
-      '<span class="pill accent">' + balanceText + "</span>";
-
-    expList.innerHTML = items.map(function (i) {
-      return '<div class="list-item"><strong>' + i.title + " · " + (Number(i.amount) || 0).toFixed(2) + ' €</strong><span class="muted">Bezahlt von: ' + i.payer + "</span></div>";
-    }).join("");
-  }
-
-  if (addExpBtn) {
-    addExpBtn.addEventListener("click", function () {
-      const title = expTitle ? expTitle.value.trim() : "";
-      const amount = expAmount ? parseFloat(expAmount.value) : NaN;
-      if (!title || isNaN(amount) || amount <= 0) return;
-      const items = loadExpenses();
-      items.unshift({ title: title, amount: amount, payer: expPayer ? expPayer.value : "Glatzel" });
-      saveExpenses(items);
-      if (expTitle) expTitle.value = "";
-      if (expAmount) expAmount.value = "";
-      renderExpenses();
-    });
-  }
-
-  renderExpenses();
-})();
-  </script>
+const getE=()=>JSON.parse(localStorage.getItem(EXP_K)||"[]");
+function drawE(){
+  const e=getE();let g=0,bu=0;e.forEach(x=>x.who==="Glatzel"?g+=x.a:bu+=x.a);
+  const d=g-(g+bu)/2;
+  document.getElementById("sum").textContent=`Gesamt ${(g+bu).toFixed(2)} € · `+ (d>.01?`Buschle schuldet Glatzel ${d.toFixed(2)} €`:d<-.01?`Glatzel schuldet Buschle ${(-d).toFixed(2)} €`:"Ausgeglichen");
+  document.getElementById("list").innerHTML=e.map(x=>`<p class="muted">${x.t}: ${x.a.toFixed(2)} € (${x.who})</p>`).join("");
+}
+document.getElementById("add").onclick=()=>{
+  const t=document.getElementById("t").value.trim(),a=parseFloat(document.getElementById("a").value);
+  if(!t||isNaN(a))return;const e=getE();e.unshift({t,a,who:document.getElementById("who").value});
+  localStorage.setItem(EXP_K,JSON.stringify(e));drawE();
+};
+drawE();
+</script>
 </body>
 </html>
