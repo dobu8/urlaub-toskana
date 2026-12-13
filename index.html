@@ -1,1519 +1,687 @@
 <!DOCTYPE html>
-<html lang="de" data-theme="dark">
+<html lang="de">
 <head>
-  <link rel="manifest" href="manifest.json">
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#0b0d11" />
-  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b0c0e" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="GB 2027" />
+  <link rel="manifest" href="manifest.json" />
   <title>Glatzel - Buschle Urlaub 2027</title>
-
-  <!-- Inline SVG App-Icon (für iOS Homescreen & PWA Manifest) -->
-  <link id="appleTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23181c26'/%3E%3Cstop offset='100%25' stop-color='%230b0d11'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%23d4af66' stroke-width='10' stroke-opacity='0.45'/%3E%3Ccircle cx='256' cy='158' r='44' fill='%23d4af66'/%3E%3Cpath d='M92 356 Q190 268 286 336 T420 318 L420 404 L92 404 Z' fill='%23d4af66' fill-opacity='0.28'/%3E%3Ctext x='256' y='282' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='96' fill='%23f6f7f9'%3EGB%3C/text%3E%3Ctext x='256' y='358' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='44' letter-spacing='6' fill='%23d4af66'%3E2027%3C/text%3E%3C/svg%3E" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2314171e'/%3E%3Ctext x='256' y='295' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='150' fill='%23d4af66'%3EGB%3C/text%3E%3C/svg%3E" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-
   <style>
     :root {
-      --bg: #0b0d11;
-      --bg-grad-1: rgba(212, 175, 102, 0.14);
-      --bg-grad-2: rgba(114, 137, 170, 0.09);
-      --surface: rgba(20, 23, 30, 0.8);
-      --surface-solid: #14171e;
-      --surface-2: rgba(31, 36, 47, 0.88);
-      --text: #f6f7f9;
-      --muted: #9ca3b4;
-      --accent: #d4af66;
-      --accent-fg: #111215;
-      --accent-soft: rgba(212, 175, 102, 0.16);
+      --bg: #0b0c0e;
+      --surface: #14171c;
+      --surface-2: #1c2028;
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --accent: #e5b54b;
+      --accent-soft: rgba(229, 181, 75, 0.14);
+      --ok: #2ecc71;
+      --ok-soft: rgba(46, 204, 113, 0.14);
       --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(212, 175, 102, 0.36);
-      --ok: #34c759;
-      --ok-soft: rgba(52, 199, 89, 0.15);
-      --warn: #ffb340;
-      --warn-soft: rgba(255, 179, 64, 0.16);
-      --shadow: 0 20px 45px -18px rgba(0, 0, 0, 0.65);
+      --nav-bg: rgba(20, 23, 28, 0.94);
     }
 
-    html[data-theme="light"] {
-      --bg: #f5f2eb;
-      --bg-grad-1: rgba(176, 134, 54, 0.12);
-      --bg-grad-2: rgba(120, 140, 118, 0.1);
-      --surface: rgba(255, 255, 255, 0.88);
-      --surface-solid: #ffffff;
-      --surface-2: rgba(242, 238, 229, 0.94);
-      --text: #15171c;
-      --muted: #5d6473;
-      --accent: #a67d2e;
-      --accent-fg: #ffffff;
-      --accent-soft: rgba(166, 125, 46, 0.14);
-      --border: rgba(21, 23, 28, 0.09);
-      --border-strong: rgba(166, 125, 46, 0.34);
-      --ok: #1f9d44;
-      --ok-soft: rgba(31, 157, 68, 0.13);
-      --warn: #c77b0a;
-      --warn-soft: rgba(199, 123, 10, 0.13);
-      --shadow: 0 18px 40px -18px rgba(32, 26, 14, 0.14);
+    body.light {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-2: #eceff4;
+      --text: #14171c;
+      --muted: #5c6575;
+      --accent: #b88214;
+      --accent-soft: rgba(184, 130, 20, 0.12);
+      --ok: #1e9e54;
+      --ok-soft: rgba(30, 158, 84, 0.12);
+      --border: rgba(20, 23, 28, 0.1);
+      --nav-bg: rgba(255, 255, 255, 0.95);
     }
 
-    /* Marie: Babyrosa & Beige (Dark) */
-    html[data-theme="marie"] {
-      --bg: #22171c;
-      --bg-grad-1: rgba(244, 182, 204, 0.18);
-      --bg-grad-2: rgba(235, 213, 195, 0.1);
-      --surface: rgba(46, 30, 38, 0.84);
-      --surface-solid: #2e1e26;
-      --surface-2: rgba(64, 42, 53, 0.9);
-      --text: #fdf4f7;
-      --muted: #e2c5d1;
-      --accent: #f4b6cc;
-      --accent-fg: #26161d;
-      --accent-soft: rgba(244, 182, 204, 0.2);
-      --border: rgba(244, 182, 204, 0.18);
-      --border-strong: rgba(244, 182, 204, 0.42);
-      --shadow: 0 20px 45px -18px rgba(15, 7, 11, 0.7);
-    }
-
-    /* Marie: Babyrosa & Beige (Light) */
-    html[data-theme="marie-light"] {
-      --bg: #f8efe9;
-      --bg-grad-1: rgba(232, 148, 180, 0.22);
-      --bg-grad-2: rgba(235, 217, 198, 0.35);
-      --surface: rgba(255, 249, 251, 0.9);
-      --surface-solid: #fff9fb;
-      --surface-2: rgba(246, 232, 237, 0.94);
-      --text: #2c1d24;
-      --muted: #6f535f;
-      --accent: #d47498;
-      --accent-fg: #ffffff;
-      --accent-soft: rgba(212, 116, 152, 0.16);
-      --border: rgba(44, 29, 36, 0.09);
-      --border-strong: rgba(212, 116, 152, 0.38);
-      --shadow: 0 18px 40px -18px rgba(84, 42, 60, 0.14);
-    }
-
-    /* Pippa: Babyblau & Beige (Dark) */
-    html[data-theme="pippa"] {
-      --bg: #141e27;
-      --bg-grad-1: rgba(159, 211, 245, 0.18);
-      --bg-grad-2: rgba(232, 220, 202, 0.1);
-      --surface: rgba(27, 41, 54, 0.84);
-      --surface-solid: #1b2936;
-      --surface-2: rgba(38, 56, 73, 0.9);
-      --text: #f2f8fc;
-      --muted: #bfd4e5;
-      --accent: #9fd3f5;
-      --accent-fg: #121d26;
-      --accent-soft: rgba(159, 211, 245, 0.2);
-      --border: rgba(159, 211, 245, 0.18);
-      --border-strong: rgba(159, 211, 245, 0.42);
-      --shadow: 0 20px 45px -18px rgba(7, 13, 19, 0.7);
-    }
-
-    /* Pippa: Babyblau & Beige (Light) */
-    html[data-theme="pippa-light"] {
-      --bg: #f5f0e6;
-      --bg-grad-1: rgba(125, 186, 228, 0.24);
-      --bg-grad-2: rgba(235, 223, 202, 0.35);
-      --surface: rgba(246, 251, 255, 0.9);
-      --surface-solid: #f6fbff;
-      --surface-2: rgba(230, 242, 251, 0.94);
-      --text: #162430;
-      --muted: #4e667a;
-      --accent: #5298c9;
-      --accent-fg: #ffffff;
-      --accent-soft: rgba(82, 152, 201, 0.16);
-      --border: rgba(22, 36, 48, 0.09);
-      --border-strong: rgba(82, 152, 201, 0.38);
-      --shadow: 0 18px 40px -18px rgba(28, 58, 82, 0.14);
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 12% 8%, var(--bg-grad-1), transparent 42%),
-        radial-gradient(circle at 88% 22%, var(--bg-grad-2), transparent 45%);
-      background-attachment: fixed;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(98px + env(safe-area-inset-bottom));
-      transition: background-color 0.28s ease, color 0.28s ease;
-      overflow-x: hidden;
-      overscroll-behavior-y: contain;
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
     }
 
-    h1, h2, h3, .font-display {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-    }
-
-    .glass-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      background: color-mix(in srgb, var(--bg) 80%, transparent);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .bento-card {
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.28s ease;
-    }
-
-    .bento-card-highlight {
-      background: linear-gradient(145deg, var(--surface), var(--surface-2));
-      border: 1px solid var(--border-strong);
-      border-radius: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .surface-sub {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-    }
-
-    .btn-modern {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      text-decoration: none;
-      transition: transform 0.14s ease, opacity 0.15s ease, border-color 0.2s ease;
-    }
-
-    .btn-modern:hover {
-      border-color: var(--border-strong);
-    }
-
-    .btn-modern:active {
-      transform: scale(0.97);
-    }
-
-    .btn-accent {
-      background: var(--accent);
-      color: var(--accent-fg);
-      border: 1px solid transparent;
-      border-radius: 14px;
-      padding: 10px 16px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      text-decoration: none;
-      transition: transform 0.14s ease, filter 0.15s ease;
-    }
-
-    .btn-accent:hover {
-      filter: brightness(1.06);
-    }
-
-    .btn-accent:active {
-      transform: scale(0.97);
-    }
-
-    .pill-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .pill-ok {
-      background: var(--ok-soft);
-      color: var(--ok);
-    }
-
-    .pill-warn {
-      background: var(--warn-soft);
-      color: var(--warn);
-    }
-
-    .input-modern {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s ease;
-    }
-
-    .input-modern:focus {
-      border-color: var(--accent);
-    }
-
-    /* Floating Pill Navigation */
-    .floating-nav-wrap {
-      position: fixed;
-      bottom: calc(12px + env(safe-area-inset-bottom));
-      left: 0;
-      right: 0;
-      z-index: 50;
-      display: flex;
-      justify-content: center;
-      padding: 0 12px;
-      pointer-events: none;
-    }
-
-    .floating-nav {
-      pointer-events: auto;
-      max-width: 100%;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding: 6px;
-      border-radius: 22px;
-      background: color-mix(in srgb, var(--surface-solid) 90%, transparent);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid var(--border-strong);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.38);
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .floating-nav::-webkit-scrollbar {
-      display: none;
-    }
-
-    .nav-item {
-      flex: 0 0 auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 13px;
-      border-radius: 16px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .nav-item.active {
-      background: var(--accent);
-      color: var(--accent-fg);
-      font-weight: 700;
-    }
-
-    .section {
-      display: none;
-      animation: fadeUp 0.24s ease;
-    }
-
-    .section.active {
-      display: block;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-8px); }
-      40%, 80% { transform: translateX(8px); }
-    }
-
-    .shake {
-      animation: shake 0.36s ease;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      top: calc(72px + env(safe-area-inset-top));
-      left: 50%;
-      transform: translateX(-50%) translateY(-16px);
-      z-index: 120;
-      background: var(--surface-solid);
-      color: var(--text);
-      border: 1px solid var(--accent);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-      white-space: nowrap;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* Lock Screen */
-    .lock-overlay {
+    .lock-screen {
       position: fixed;
       inset: 0;
-      z-index: 100;
+      z-index: 999;
+      background: var(--bg);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 20% 15%, var(--bg-grad-1), transparent 48%),
-        radial-gradient(circle at 80% 80%, var(--bg-grad-2), transparent 50%);
     }
 
-    .lock-overlay.hidden-lock {
+    .lock-screen.hidden {
       display: none;
     }
 
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: rgba(0, 0, 0, 0.74);
-      backdrop-filter: blur(8px);
-      display: none;
+    .lock-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .lock-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .lock-card h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+
+    .lock-card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    input, select, button {
+      font: inherit;
+    }
+
+    input[type="password"], input[type="text"], input[type="number"], select {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 15px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111317;
+      border-color: transparent;
+      width: 100%;
+    }
+
+    .btn-bio {
+      width: 100%;
+      margin-top: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(229, 181, 75, 0.35);
+    }
+
+    .error-msg {
+      color: #ff6b6b;
+      font-size: 13px;
+      min-height: 18px;
+      margin: 6px 0 10px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--accent);
+      color: #111317;
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
       padding: 16px;
     }
 
-    .modal-backdrop.open {
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .pill-row {
       display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .pill.ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .pill.accent {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    p {
+      margin: 0 0 10px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .code-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--accent);
+      font-weight: 700;
+      margin: 8px 0;
+    }
+
+    .list-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .list-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 7px 4px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    @media (max-width: 520px) {
+      .stats-grid, .form-grid {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
 <body>
+  <div id="lockScreen" class="lock-screen">
+    <div class="lock-card">
+      <div class="lock-badge">Familienbereich · Geschützt</div>
+      <h2>GB 2027 Toskana</h2>
+      <p>Bitte gib das Familien-Passwort ein oder entsperre die App per Biometrie.</p>
 
-  <!-- Toast Feedback -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <!-- ==================== FAMILIEN-SPERRBILDSCHIRM ==================== -->
-  <div id="lockScreen" class="lock-overlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
-    <div id="lockCard" class="bento-card-highlight max-w-md w-full p-7 sm:p-8 text-center space-y-5">
-      <div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center font-extrabold text-xl shadow-lg" style="background: var(--accent); color: var(--accent-fg);">
-        GB 27
+      <div class="input-row">
+        <input id="pwInput" type="password" placeholder="Passwort eingeben" autocomplete="current-password" />
+        <button id="togglePwBtn" type="button" class="btn" aria-label="Passwort anzeigen">👁</button>
       </div>
 
-      <div>
-        <span class="pill-badge mb-2">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          Privater Familien-Zugang
-        </span>
-        <h1 id="lockTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight">Glatzel - Buschle Urlaub 2027</h1>
-        <p class="text-sm mt-1.5" style="color: var(--muted);">
-          Bitte gib das Familien-Passwort ein, um Buchungsdaten, Ausgaben und Reisepläne zu öffnen.
-        </p>
-      </div>
+      <div id="lockError" class="error-msg"></div>
+      <button id="unlockBtn" type="button" class="btn btn-primary">Entsperren</button>
+      <button id="bioBtn" type="button" class="btn btn-bio" style="display:none;">👆 Mit Biometrie entsperren</button>
 
-      <form onsubmit="handleUnlock(event)" class="space-y-3 text-left">
-        <div>
-          <label for="unlockPasswordInput" class="sr-only">Familien-Passwort</label>
-          <input
-            id="unlockPasswordInput"
-            type="password"
-            autocomplete="current-password"
-            class="input-modern text-center font-semibold tracking-wide"
-            placeholder="Familien-Passwort eingeben..."
-            required
-          />
-        </div>
-        <p id="lockErrorMsg" class="text-xs font-semibold text-center hidden" style="color: var(--warn);">
-          Passwort nicht korrekt. Bitte erneut versuchen.
-        </p>
-        <button type="submit" class="btn-accent w-full !py-3 !text-base">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
-          <span>App entsperren</span>
-        </button>
-      </form>
-
-      <div class="text-xs pt-1" style="color: var(--muted);">
-        Einmal entsperrt, bleibt die App auf diesem Gerät dauerhaft freigeschaltet.
-      </div>
+      <label style="display:flex;align-items:center;gap:8px;margin-top:14px;font-size:13px;color:var(--muted);">
+        <input id="enableBioCheckbox" type="checkbox" style="width:auto;" />
+        Biometrie auf diesem Gerät nach Passwort-Login aktivieren
+      </label>
     </div>
   </div>
 
-  <!-- ==================== HAUPT-APP (WIRD ERST NACH ENTSPERREN BEFÜLLT) ==================== -->
-  <div id="appShell" style="display: none;">
-    <!-- Top App Bar -->
-    <header class="glass-header">
-      <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('home')">
-          <div class="w-9 h-9 rounded-xl flex items-center justify-center font-extrabold text-sm shrink-0" style="background: var(--accent); color: var(--accent-fg);">
-            GB
-          </div>
-          <div>
-            <div class="text-xs font-extrabold tracking-widest uppercase" style="color: var(--accent);">GB 2027 · TOSKANA</div>
-            <div class="text-[11px]" style="color: var(--muted);">15.05. – 25.05.2027 · 10 Tage</div>
-          </div>
+  <div id="appContent">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">GB</div>
+        <div>
+          <div class="brand-title">GB 2027 · Toskana</div>
+          <div class="brand-sub">15.05. – 25.05.2027 · 10 Tage</div>
         </div>
-
-        <div class="flex items-center gap-1.5 sm:gap-2">
-          <!-- Copy Full HTML Code Button for Easy GitHub Mobile Updates -->
-          <button type="button" onclick="copyAppSourceCode()" class="btn-modern !py-2 !px-2.5 !text-xs" title="Kompletten App-Code für GitHub kopieren">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-            <span class="hidden md:inline">Code kopieren</span>
-          </button>
-
-          <!-- Theme Toggle -->
-          <button id="themeToggle" type="button" class="btn-modern !py-2 !px-2.5 !text-xs" aria-label="Farbmodus wechseln">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-            </svg>
-            <span id="themeLabel" class="hidden sm:inline">Light Mode</span>
-          </button>
-
-          <!-- Lock App Button -->
-          <button type="button" onclick="lockApp()" class="btn-modern !py-2 !px-2.5 !text-xs" title="App sperren">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            <span class="hidden sm:inline">Sperren</span>
-          </button>
-
-          <!-- Share Button -->
-          <button id="shareBtn" type="button" class="btn-accent !py-2 !px-3 !text-xs">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
-              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
-              <polyline points="16 6 12 2 8 6"></polyline>
-              <line x1="12" y1="2" x2="12" y2="15"></line>
-            </svg>
-            <span>Teilen</span>
-          </button>
-        </div>
+      </div>
+      <div class="top-actions">
+        <button id="themeBtn" type="button" class="icon-btn" title="Design wechseln">☀/☾</button>
+        <button id="lockBtn" type="button" class="icon-btn" title="App sperren">🔒</button>
+        <button id="shareBtn" type="button" class="icon-btn">Teilen</button>
       </div>
     </header>
 
-    <main class="max-w-5xl mx-auto px-4 pt-5 space-y-5">
-
-      <!-- ==================== 1. STARTSEITE ==================== -->
-      <section id="sec-home" class="section active space-y-5">
-        <!-- Hero Bento -->
-        <div class="bento-card-highlight p-6 sm:p-8 relative overflow-hidden">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="pill-badge">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              15.05.2027 · 10 TAGE
-            </span>
-            <span id="countdownText" class="pill-badge pill-ok">Countdown läuft...</span>
+    <main class="container">
+      <section id="page-start" class="page active">
+        <div class="card">
+          <div class="pill-row">
+            <span class="pill accent">15.05.2027 · 10 TAGE</span>
+            <span class="pill ok" id="countdownPill">Toskana 2027</span>
           </div>
-
-          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2">
-            Glatzel - Buschle Urlaub 2027
-          </h1>
-          <p class="text-sm sm:text-base max-w-2xl" style="color: var(--muted);">
-            Gemeinsamer Toskana-Reiseplaner für Familie Glatzel und Familie Buschle: Bestätigte Airbnb-Unterkunft <strong style="color: var(--text);">Lunario</strong> in Lajatico, An- &amp; Abreise-Etappen, Splitwise-Kostenausgleich, Ausflüge sowie Spezialbereiche für Marie und Pippa.
-          </p>
-
-          <!-- Quick Stats Strip -->
-          <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mt-5">
-            <div class="surface-sub p-3 sm:p-4">
-              <div class="text-xs uppercase tracking-wider font-semibold" style="color: var(--muted);">Hauptaufenthalt</div>
-              <div class="text-base sm:text-xl font-extrabold mt-0.5">8 Nächte</div>
-              <div class="text-xs" style="color: var(--accent);">16. – 24. Mai</div>
+          <h1>Glatzel – Buschle Urlaub 2027</h1>
+          <p class="muted">Gemeinsamer Toskana-Reiseplaner für Familie Glatzel und Familie Buschle: Unterkunft Lunario in Lajatico, Route, Ausgaben-Rechner, Ausflüge sowie Spezialbereiche für Marie und Pippa.</p>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Hauptaufenthalt</div>
+              <div class="stat-value">8 Nächte</div>
+              <div class="stat-sub">16. – 24. Mai</div>
             </div>
-            <div class="surface-sub p-3 sm:p-4">
-              <div class="text-xs uppercase tracking-wider font-semibold" style="color: var(--muted);">Reisedauer</div>
-              <div class="text-base sm:text-xl font-extrabold mt-0.5">10 Tage</div>
-              <div class="text-xs" style="color: var(--accent);">Ab 15.05.2027</div>
+            <div class="stat-box">
+              <div class="stat-label">Reisedauer</div>
+              <div class="stat-value">10 Tage</div>
+              <div class="stat-sub">Ab 15.05.2027</div>
             </div>
-            <div class="surface-sub p-3 sm:p-4">
-              <div class="text-xs uppercase tracking-wider font-semibold" style="color: var(--muted);">Basis-Ort</div>
-              <div class="text-base sm:text-xl font-extrabold mt-0.5">Lajatico</div>
-              <div class="text-xs" style="color: var(--accent);">Toskana, Italien</div>
+            <div class="stat-box">
+              <div class="stat-label">Basis-Ort</div>
+              <div class="stat-value">Lajatico</div>
+              <div class="stat-sub">Toskana, Italien</div>
             </div>
           </div>
         </div>
 
-        <!-- Dynamic Verified Airbnb Container (Injected only after Unlock) -->
-        <div id="lunarioHomeSlot"></div>
-
-        <!-- Bento Grid Shortcuts -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <div class="bento-card p-5 flex flex-col justify-between">
-            <div>
-              <span class="pill-badge mb-2.5">Für Marie</span>
-              <h3 class="text-lg font-bold mb-1">Pferdeställe &amp; Ausritte</h3>
-              <p class="text-xs sm:text-sm mb-4" style="color: var(--muted);">Reithöfe &amp; Ausritte rund um Lajatico im eigenen Babyrosa- &amp; Beige-Look.</p>
-            </div>
-            <button type="button" class="btn-modern w-full" onclick="switchTab('marie')">Bereich öffnen</button>
+        <div class="card">
+          <div class="pill-row">
+            <span class="pill ok">✓ Airbnb gebucht · Bestätigt</span>
+            <span class="pill">Buchung von Dominik</span>
           </div>
-
-          <div class="bento-card p-5 flex flex-col justify-between">
-            <div>
-              <span class="pill-badge mb-2.5">Für Pippa</span>
-              <h3 class="text-lg font-bold mb-1">Glutenfrei in Italien</h3>
-              <p class="text-xs sm:text-sm mb-4" style="color: var(--muted);">AIC-Siegel, Supermärkte &amp; Kellner-Karte im Babyblau- &amp; Beige-Look.</p>
-            </div>
-            <button type="button" class="btn-modern w-full" onclick="switchTab('pippa')">Bereich öffnen</button>
-          </div>
-
-          <div class="bento-card p-5 flex flex-col justify-between">
-            <div>
-              <span class="pill-badge pill-warn mb-2.5">Offene Etappen</span>
-              <h3 class="text-lg font-bold mb-1">An- &amp; Abreise Hotels</h3>
-              <p class="text-xs sm:text-sm mb-4" style="color: var(--muted);">Zwischenübernachtung am 15.05. &amp; Rückreise-Stopp ab 24.05. verwalten.</p>
-            </div>
-            <button type="button" class="btn-modern w-full" onclick="switchTab('route')">Route &amp; Hotels</button>
-          </div>
-
-          <div class="bento-card p-5 flex flex-col justify-between">
-            <div>
-              <span class="pill-badge mb-2.5">Splitwise-Style</span>
-              <h3 class="text-lg font-bold mb-1">Ausgaben-Ausgleich</h3>
-              <p class="text-xs sm:text-sm mb-4" style="color: var(--muted);">Gemeinsame Kosten zwischen Glatzel &amp; Buschle fair 50/50 verrechnen.</p>
-            </div>
-            <button type="button" class="btn-modern w-full" onclick="switchTab('expenses')">Zu den Ausgaben</button>
-          </div>
+          <h2>Lunario · Lajatico</h2>
+          <p class="muted">Strada Comunale Bellavista, 8, 56030 Lajatico, Toskana, Italien</p>
+          <div class="code-box">BESTÄTIGUNGSCODE: HMM988DQBP</div>
+          <p class="muted">Check-in: So., 16. Mai 2027 ab 14:00 Uhr · Check-out: Mo., 24. Mai 2027</p>
         </div>
+      </section>
 
-        <!-- App Settings / Password & PWA Info Card -->
-        <div class="bento-card p-5 sm:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div>
-              <span class="pill-badge mb-1">App-Einstellungen &amp; Sicherheit</span>
-              <h3 class="text-lg font-bold">Familien-Passwort &amp; Handy-App</h3>
-            </div>
-            <button type="button" onclick="lockApp()" class="btn-modern !py-2 !px-3 !text-xs">Jetzt sperren</button>
+      <section id="page-route" class="page">
+        <div class="card">
+          <h2>Route & Unterkunft</h2>
+          <div class="list-item">
+            <strong>15.05.2027 – Anreise & Zwischenetappe</strong>
+            <span class="muted">Start der 10-tägigen Toskana-Reise mit Familie Glatzel & Buschle.</span>
           </div>
-          <p class="text-xs sm:text-sm mb-3" style="color: var(--muted);">
-            Standard-Familienpasswort: <strong style="color: var(--text);">Toskana2027</strong>. Du kannst das Passwort auf diesem Gerät individuell anpassen oder die App jederzeit sperren.
-          </p>
-          <div class="flex flex-col sm:flex-row gap-2.5">
-            <input id="newPasswordInput" type="text" class="input-modern" placeholder="Neues Passwort für dieses Gerät festlegen..." />
-            <button type="button" onclick="changeLocalPassword()" class="btn-accent shrink-0">Passwort speichern</button>
+          <div class="list-item">
+            <strong>16.05. – 24.05.2027 – Lunario in Lajatico (8 Nächte)</strong>
+            <span class="muted">Strada Comunale Bellavista, 8, 56030 Lajatico · Code: HMM988DQBP</span>
+          </div>
+          <div class="list-item">
+            <strong>24.05. – 25.05.2027 – Rückreise / Abschluss</strong>
+            <span class="muted">Gemeinsamer Ausklang und Heimreise bis 25.05.2027.</span>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 2. ROUTE & HOTELS ==================== -->
-      <section id="sec-route" class="section space-y-5">
-        <div class="bento-card-highlight p-6">
-          <span class="pill-badge mb-2">REISEROUTE &amp; UNTERKÜNFTE</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold">Etappen &amp; Hotels 2027</h2>
-          <p class="text-sm mt-1" style="color: var(--muted);">
-            Überblick über alle 10 Reisetage: Bestätigte Airbnb-Buchung für Lunario sowie die noch zu buchenden Zwischenübernachtungen.
-          </p>
-        </div>
-
-        <!-- Dynamic Verified Airbnb Container for Route Tab (Injected only after Unlock) -->
-        <div id="lunarioRouteSlot"></div>
-
-        <!-- Dynamic Additional Stages / Hotels -->
-        <div id="hotelList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-
-        <!-- Add New Stop Form -->
-        <div class="bento-card p-5 sm:p-6">
-          <h3 class="text-lg font-bold mb-3">Weitere Etappe / Hotel hinzufügen</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <input id="hotelStage" class="input-modern" type="text" placeholder="Etappe (z. B. Zwischenstopp Südtirol)" />
-            <input id="hotelName" class="input-modern" type="text" placeholder="Hotelname oder Notiz" />
-            <input id="hotelMaps" class="input-modern" type="text" placeholder="Ort für Google Maps (z. B. Bozen)" />
-          </div>
-          <button class="btn-accent mt-3" type="button" onclick="addHotel()">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            <span>Etappe speichern</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- ==================== 3. AUSGABEN (SPLITWISE) ==================== -->
-      <section id="sec-expenses" class="section space-y-5">
-        <div class="bento-card-highlight p-6">
-          <span class="pill-badge mb-2">SPLITWISE-AUSGLEICH</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold">Gemeinsame Ausgaben</h2>
-          <p class="text-sm mt-1" style="color: var(--muted);">
-            Erfasse Ausgaben für Unterkunft, Einkäufe, Restaurantbesuche oder Eintritte – die App berechnet sofort den 50/50-Ausgleich zwischen Familie Glatzel und Familie Buschle.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-          <div class="bento-card p-4">
-            <div class="text-xs uppercase font-bold tracking-wider" style="color: var(--muted);">Gesamtausgaben</div>
-            <div id="totalExpensesVal" class="text-2xl font-extrabold mt-1">0,00 €</div>
-          </div>
-          <div class="bento-card p-4">
-            <div class="text-xs uppercase font-bold tracking-wider" style="color: var(--muted);">Bezahlt Glatzel</div>
-            <div id="glatzelPaidVal" class="text-2xl font-extrabold mt-1">0,00 €</div>
-          </div>
-          <div class="bento-card p-4">
-            <div class="text-xs uppercase font-bold tracking-wider" style="color: var(--muted);">Bezahlt Buschle</div>
-            <div id="buschlePaidVal" class="text-2xl font-extrabold mt-1">0,00 €</div>
-          </div>
-        </div>
-
-        <div id="balanceSummary" class="bento-card-highlight p-5 font-bold text-base sm:text-lg flex items-center gap-3"></div>
-
-        <div class="bento-card p-5 sm:p-6 space-y-4">
-          <h3 class="text-lg font-bold">Neue Ausgabe eintragen</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <input id="expTitle" class="input-modern" type="text" placeholder="Zweck (z. B. Abendessen Volterra)" />
-            <input id="expAmount" class="input-modern" type="number" step="0.01" min="0" placeholder="Betrag in € (z. B. 85.50)" />
-            <select id="expPayer" class="input-modern">
-              <option value="Glatzel">Bezahlt von: Familie Glatzel</option>
-              <option value="Buschle">Bezahlt von: Familie Buschle</option>
+      <section id="page-expenses" class="page">
+        <div class="card">
+          <h2>Ausgaben-Rechner (Splitwise-Stil)</h2>
+          <p class="muted">Gemeinsame Ausgaben eintragen und fair auf Glatzel & Buschle aufteilen.</p>
+          <div class="form-grid">
+            <input id="expTitle" type="text" placeholder="z. B. Einkauf oder Abendessen" />
+            <input id="expAmount" type="number" step="0.01" placeholder="Betrag in €" />
+            <select id="expPayer">
+              <option value="Glatzel">Bezahlt von: Glatzel</option>
+              <option value="Buschle">Bezahlt von: Buschle</option>
             </select>
+            <button id="addExpBtn" type="button" class="btn btn-primary">Ausgabe hinzufügen</button>
           </div>
-          <button class="btn-accent" type="button" onclick="addExpense()">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            <span>Ausgabe hinzufügen</span>
-          </button>
+          <div id="expSummary" class="pill-row"></div>
+          <div id="expList"></div>
+        </div>
+      </section>
 
-          <div class="overflow-x-auto pt-2">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr style="border-bottom: 1px solid var(--border); color: var(--muted);">
-                  <th class="py-2.5 px-2">Beschreibung</th>
-                  <th class="py-2.5 px-2">Familie</th>
-                  <th class="py-2.5 px-2 text-right">Betrag</th>
-                  <th class="py-2.5 px-2 text-right">Aktion</th>
-                </tr>
-              </thead>
-              <tbody id="expenseRows"></tbody>
-            </table>
+      <section id="page-trips" class="page">
+        <div class="card">
+          <h2>Ausflüge in der Toskana</h2>
+          <div class="list-item">
+            <strong>Siena</strong>
+            <span class="muted">Piazza del Campo, Dom und Altstadtbummel.</span>
+          </div>
+          <div class="list-item">
+            <strong>Florenz</strong>
+            <span class="muted">Kunst, Plätze, Ponte Vecchio und kulinarische Stopps.</span>
+          </div>
+          <div class="list-item">
+            <strong>Volterra & Umgebung</strong>
+            <span class="muted">Etruskische Gassen, Ausblicke über die Hügel und entspannte Nachmittage.</span>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 4. AUSFLÜGE & 20 KM ==================== -->
-      <section id="sec-trips" class="section space-y-5">
-        <div class="bento-card-highlight p-6">
-          <span class="pill-badge mb-2">AUSFLÜGE &amp; ENTDECKUNGEN</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold">Tagesausflüge &amp; 20 km um Lajatico</h2>
-          <p class="text-sm mt-1" style="color: var(--muted);">
-            Komplett geplante Tagestouren nach Siena und Florenz (inklusive ZTL-Parkhinweisen) sowie Highlights wie Volterra, San Gimignano, Montepulciano und Restaurants im 20-km-Radius.
-          </p>
+      <section id="page-specials" class="page">
+        <div class="card">
+          <h2>Marie · Pferdeställe & Reiten</h2>
+          <p class="muted">Ideen und Notizen rund um Höfe, Ausritte und Pferde in der Region Lajatico / Volterra.</p>
         </div>
-
-        <!-- Full Day Trip: Siena -->
-        <div class="bento-card p-5 sm:p-6 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="pill-badge">Komplett geplanter Tag</span>
-            <span class="text-xs font-semibold" style="color: var(--muted);">ca. 1 Std. 15 Min. ab Lunario</span>
+        <div class="card">
+          <h2>Pippa · Glutenfrei in Italien</h2>
+          <div class="list-item">
+            <strong>„Sono celiaca / Ho bisogno di cibo senza glutine.“</strong>
+            <span class="muted">Ich habe Zöliakie / Ich brauche glutenfreies Essen.</span>
           </div>
-          <h3 class="text-xl font-extrabold">Tagesausflug nach Siena</h3>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-            <div class="surface-sub p-3.5">
-              <div class="font-bold mb-1" style="color: var(--accent);">1. Anfahrt &amp; Parken</div>
-              <p style="color: var(--muted);">Ab Strada Comunale Bellavista 8 Richtung Süden über Colle di Val d'Elsa. Wegen der ZTL am Altstadtrand parken (z. B. <em>Parcheggio Il Campo</em> oder <em>San Prospero</em>).</p>
-            </div>
-            <div class="surface-sub p-3.5">
-              <div class="font-bold mb-1" style="color: var(--accent);">2. Sehenswürdigkeiten</div>
-              <p style="color: var(--muted);">Vormittags muschelförmige Piazza del Campo, Palazzo Pubblico &amp; Torre del Mangia; nachmittags Dom von Siena (Piccolomini-Bibliothek) und Spaziergang durch die Contrade.</p>
-            </div>
-            <div class="surface-sub p-3.5">
-              <div class="font-bold mb-1" style="color: var(--accent);">3. Kulinarik</div>
-              <p style="color: var(--muted);">Mittags oder abends in einer Osteria Pici all'aglione oder toskanische Antipasti genießen (vorher reservieren empfehlenswert).</p>
-            </div>
+          <div class="list-item">
+            <strong>„Avete pizza o pasta senza glutine?“</strong>
+            <span class="muted">Haben Sie glutenfreie Pizza oder Pasta?</span>
           </div>
-          <div class="pt-1">
-            <a class="btn-accent" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Strada+Comunale+Bellavista+8+56030+Lajatico&destination=Siena">Route nach Siena starten</a>
-          </div>
-        </div>
-
-        <!-- Full Day Trip: Florenz -->
-        <div class="bento-card p-5 sm:p-6 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="pill-badge">Komplett geplanter Tag</span>
-            <span class="text-xs font-semibold" style="color: var(--muted);">ca. 1 Std. 15 Min. ab Lunario</span>
-          </div>
-          <h3 class="text-xl font-extrabold">Tagesausflug nach Florenz</h3>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-            <div class="surface-sub p-3.5">
-              <div class="font-bold mb-1" style="color: var(--accent);">1. Anfahrt &amp; ZTL-Tipp</div>
-              <p style="color: var(--muted);">Strenge Video-ZTL im Zentrum vermeiden: Am besten am Stadtrand parken (z. B. <em>Villa Costanza</em> an der A1) und bequem mit der Tramvia T1 direkt ins Zentrum fahren.</p>
-            </div>
-            <div class="surface-sub p-3.5">
-              <div class="font-bold mb-1" style="color: var(--accent);">2. Sehenswürdigkeiten</div>
-              <p style="color: var(--muted);">Kathedrale Santa Maria del Fiore (Domplatz), Piazza della Signoria und Ponte Vecchio; zum Abschluss Panoramablick vom Piazzale Michelangelo.</p>
-            </div>
-            <div class="surface-sub p-3.5">
-              <div class="font-bold mb-1" style="color: var(--accent);">3. Viertel &amp; Genuss</div>
-              <p style="color: var(--muted);">Rund um Santo Spirito / Oltrarno entspannte Trattorien entdecken. Tickets für Domkuppel oder Uffizien frühzeitig online buchen.</p>
-            </div>
-          </div>
-          <div class="pt-1">
-            <a class="btn-accent" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Strada+Comunale+Bellavista+8+56030+Lajatico&destination=Florence">Route nach Florenz starten</a>
-          </div>
-        </div>
-
-        <!-- Regional Highlights Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="bento-card p-5 flex flex-col justify-between">
-            <div>
-              <span class="pill-badge mb-2">ca. 25 Min. entfernt</span>
-              <h3 class="text-lg font-bold mb-1">Volterra</h3>
-              <p class="text-sm mb-4" style="color: var(--muted);">Etruskische Stadtmauern, römisches Theater, traditionelle Alabaster-Werkstätten und weite Panoramablicke über die Hügel.</p>
-            </div>
-            <a class="btn-modern w-full" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Strada+Comunale+Bellavista+8+56030+Lajatico&destination=Volterra">Route nach Volterra</a>
-          </div>
-
-          <div class="bento-card p-5 flex flex-col justify-between">
-            <div>
-              <span class="pill-badge mb-2">ca. 45 Min. entfernt</span>
-              <h3 class="text-lg font-bold mb-1">San Gimignano</h3>
-              <p class="text-sm mb-4" style="color: var(--muted);">Die „Stadt der Türme“ mit mittelalterlicher Skyline, Piazza della Cisterna, Vernaccia-Wein und preisgekröntem Gelato.</p>
-            </div>
-            <a class="btn-modern w-full" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Strada+Comunale+Bellavista+8+56030+Lajatico&destination=San+Gimignano">Route nach San Gimignano</a>
-          </div>
-
-          <div class="bento-card p-5 flex flex-col justify-between">
-            <div>
-              <span class="pill-badge mb-2">Südliche Toskana</span>
-              <h3 class="text-lg font-bold mb-1">Montepulciano</h3>
-              <p class="text-sm mb-4" style="color: var(--muted);">Elegante Renaissance-Paläste, historische Weinkeller (Vino Nobile) und Ausblicke ins Val d'Orcia.</p>
-            </div>
-            <a class="btn-modern w-full" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=Strada+Comunale+Bellavista+8+56030+Lajatico&destination=Montepulciano">Route nach Montepulciano</a>
-          </div>
-
-          <div class="bento-card p-5 flex flex-col justify-between">
-            <div>
-              <span class="pill-badge mb-2">Nahbereich · 20 km</span>
-              <h3 class="text-lg font-bold mb-1">20 km rund um Lajatico</h3>
-              <p class="text-sm mb-4" style="color: var(--muted);">Peccioli (Kunst &amp; Aussichtsterrasse), Terricciola (Weindorf) und Casciana Terme für kurze Nachmittagsausflüge und Abendessen.</p>
-            </div>
-            <a class="btn-modern w-full" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=ristoranti+vicino+Lajatico">Restaurants im 20-km-Umkreis</a>
+          <div class="list-item">
+            <strong>„Attenzione alla contaminazione, per favore.“</strong>
+            <span class="muted">Bitte auf Kreuzkontamination achten.</span>
           </div>
         </div>
       </section>
-
-      <!-- ==================== 5. FÜR MARIE ==================== -->
-      <section id="sec-marie" class="section space-y-5">
-        <div class="bento-card-highlight p-6 sm:p-8">
-          <span class="pill-badge mb-2">SPEZIALBEREICH · BABYROSA &amp; BEIGE</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold">Für Marie – Pferdeställe &amp; Ausritte</h2>
-          <p class="text-sm sm:text-base mt-1" style="color: var(--muted);">
-            Reithöfe, Geländeritte durch die toskanischen Zypressenhügel und Tipps für Reitstunden rund um Lajatico.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bento-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
-            <div>
-              <span class="pill-badge mb-2">Reiten in der Toskana</span>
-              <h3 class="text-xl font-bold mb-2">Pferdeställe &amp; Ausritte bei Lajatico</h3>
-              <p class="text-sm" style="color: var(--muted);">
-                Rund um Lajatico, Volterra, Peccioli und Casciana Terme gibt es mehrere Reitställe (<em>Maneggio</em> / <em>Centro Ippico</em>), die geführte Ausritte durch Olivenhaine und Weinberge sowie Unterricht anbieten.
-              </p>
-            </div>
-            <a class="btn-accent w-full" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=maneggio+equitazione+vicino+Lajatico">
-              Pferdeställe rund um Lajatico suchen
-            </a>
-          </div>
-
-          <div class="bento-card p-5 sm:p-6 space-y-3">
-            <span class="pill-badge mb-1">Planungs-Checkliste</span>
-            <h3 class="text-xl font-bold">Tipps für die Terminbuchung im Mai</h3>
-            <ul class="space-y-2.5 text-sm" style="color: var(--muted);">
-              <li class="surface-sub p-3"><strong style="color: var(--text);">Tageszeit:</strong> Im Mai sind Ausritte am Vormittag (ca. 9:30 Uhr) oder späten Nachmittag (ab 16:30 Uhr) besonders angenehm und lichtstark.</li>
-              <li class="surface-sub p-3"><strong style="color: var(--text);">Ausrüstung:</strong> Vorab klären, ob Reithelme (<em>cap</em>) vor Ort ausgeliehen werden können; lange Hose und geschlossene Schuhe einpacken.</li>
-              <li class="surface-sub p-3"><strong style="color: var(--text);">Voranmeldung:</strong> Am besten 1–2 Wochen vor Abreise per WhatsApp oder Telefon auf Englisch/Italienisch reservieren.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 6. FÜR PIPPA ==================== -->
-      <section id="sec-pippa" class="section space-y-5">
-        <div class="bento-card-highlight p-6 sm:p-8">
-          <span class="pill-badge mb-2">SPEZIALBEREICH · BABYBLAU &amp; BEIGE</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold">Für Pippa – Glutenfrei in Italien</h2>
-          <p class="text-sm sm:text-base mt-1" style="color: var(--muted);">
-            Alles für entspanntes und sicheres glutenfreies Essen in der Toskana: Wichtige Siegel, Supermärkte und italienische Karten zum Vorzeigen am Tisch.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bento-card p-5 sm:p-6 space-y-3">
-            <span class="pill-badge">Wissen &amp; Einkauf</span>
-            <h3 class="text-xl font-bold">Siegel &amp; Supermärkte</h3>
-            <p class="text-sm" style="color: var(--muted);">
-              Italien hat eine der besten Zöliakie-Versorgungen Europas. Achte bei Restaurants und Produkten auf:
-            </p>
-            <div class="surface-sub p-3.5 text-sm space-y-1.5">
-              <div><strong>AIC / AFC-Programm:</strong> Restaurants der <em>Associazione Italiana Celiachia</em> sind speziell auf sichere Zubereitung ohne Kreuzkontamination geschult.</div>
-              <div><strong>Durchgestrichene Ähre &amp; „Senza Glutine“:</strong> Auf Verpackungen in Supermärkten wie <strong>Coop, Conad und Esselunga</strong> gibt es meist eigene, sehr gut sortierte Regale.</div>
-            </div>
-            <a class="btn-accent w-full" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=supermercato+senza+glutine+vicino+Lajatico">
-              Supermärkte &amp; Glutenfrei-Spots suchen
-            </a>
-          </div>
-
-          <div class="bento-card p-5 sm:p-6 space-y-3">
-            <span class="pill-badge">Italienisch-Karten</span>
-            <h3 class="text-xl font-bold">Für Kellnerinnen &amp; Kellner</h3>
-
-            <div class="surface-sub p-3.5">
-              <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent);">Wichtige Begriffe</div>
-              <div class="text-base font-extrabold mt-0.5">senza glutine <span class="font-normal text-sm" style="color: var(--muted);">(glutenfrei)</span></div>
-              <div class="text-base font-extrabold">la celiachia <span class="font-normal text-sm" style="color: var(--muted);">(Zöliakie)</span></div>
-            </div>
-
-            <div class="surface-sub p-4 border-l-4" style="border-left-color: var(--accent);">
-              <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--accent);">Satz für das Restaurant</div>
-              <p class="font-bold text-sm sm:text-base leading-snug">
-                „Mia figlia ha la celiachia e può mangiare solo senza glutine. Quali piatti può mangiare?“
-              </p>
-              <p class="text-xs mt-1.5" style="color: var(--muted);">
-                Deutsch: „Meine Tochter hat Zöliakie und kann nur glutenfrei essen. Welche Gerichte kann sie essen?“
-              </p>
-              <div class="flex flex-wrap gap-2 mt-3">
-                <button type="button" class="btn-accent !py-2 !px-3 !text-xs" onclick="openWaiterModal()">
-                  Groß auf Display zeigen
-                </button>
-                <button type="button" class="btn-modern !py-2 !px-3 !text-xs" onclick="copyText('Mia figlia ha la celiachia e può mangiare solo senza glutine. Quali piatti può mangiare?', 'Italienischer Satz kopiert!')">
-                  Text kopieren
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== 7. WETTER ==================== -->
-      <section id="sec-weather" class="section space-y-5">
-        <div class="bento-card-highlight p-6 sm:p-8">
-          <span class="pill-badge mb-2">KLIMA &amp; VORHERSAGE</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold">Wetter in Lajatico (Mitte Mai)</h2>
-          <p class="text-sm sm:text-base mt-1" style="color: var(--muted);">
-            Reisezeitraum ab dem 15.05.2027: Frühlingshafte bis frühsommerliche Temperaturen in den toskanischen Hügeln.
-          </p>
-          <div class="mt-4">
-            <a class="btn-accent" target="_blank" rel="noopener" href="https://www.google.com/search?q=Wetter+Lajatico+Toskana">
-              Aktuelle 14-Tage-Vorhersage prüfen
-            </a>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="bento-card p-5">
-            <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--muted);">Tagestemperaturen</div>
-            <div class="text-2xl font-extrabold mt-1" style="color: var(--accent);">20 – 24 °C</div>
-            <p class="text-xs mt-1.5" style="color: var(--muted);">Meist sonnig und angenehm warm für Stadtbesichtigungen, Pool &amp; Ausritte.</p>
-          </div>
-          <div class="bento-card p-5">
-            <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--muted);">Abend &amp; Nacht</div>
-            <div class="text-2xl font-extrabold mt-1" style="color: var(--accent);">11 – 14 °C</div>
-            <p class="text-xs mt-1.5" style="color: var(--muted);">In den Hügeln rund um Lajatico kühlt es abends spürbar ab.</p>
-          </div>
-          <div class="bento-card p-5">
-            <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--muted);">Pack-Empfehlung</div>
-            <div class="text-lg font-extrabold mt-1">Zwiebellook</div>
-            <p class="text-xs mt-1.5" style="color: var(--muted);">Sonnencreme, Sonnenbrille, leichte Übergangsjacke oder Strickjacke für die Terrasse am Abend.</p>
-          </div>
-        </div>
-      </section>
-
     </main>
 
-    <!-- Floating Pill Navigation Bar -->
-    <div class="floating-nav-wrap">
-      <nav class="floating-nav" aria-label="Hauptnavigation">
-        <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          <span>Start</span>
-        </button>
-        <button class="nav-item" data-tab="route" onclick="switchTab('route')">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
-          <span>Route &amp; Hotels</span>
-        </button>
-        <button class="nav-item" data-tab="expenses" onclick="switchTab('expenses')">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-          <span>Ausgaben</span>
-        </button>
-        <button class="nav-item" data-tab="trips" onclick="switchTab('trips')">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-          <span>Ausflüge</span>
-        </button>
-        <button class="nav-item" data-tab="marie" onclick="switchTab('marie')">
-          <span>Für Marie</span>
-        </button>
-        <button class="nav-item" data-tab="pippa" onclick="switchTab('pippa')">
-          <span>Für Pippa</span>
-        </button>
-        <button class="nav-item" data-tab="weather" onclick="switchTab('weather')">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-          <span>Wetter</span>
-        </button>
-      </nav>
-    </div>
-  </div>
-
-  <!-- Fullscreen Waiter Card Modal for Pippa -->
-  <div id="waiterModal" class="modal-backdrop" onclick="if(event.target===this) closeWaiterModal()">
-    <div class="bento-card-highlight max-w-lg w-full p-6 sm:p-8 space-y-4">
-      <div class="flex items-center justify-between">
-        <span class="pill-badge">Senza Glutine · Celiachia</span>
-        <button type="button" class="btn-modern !py-1.5 !px-3" onclick="closeWaiterModal()">Schließen</button>
-      </div>
-      <p class="text-xl sm:text-2xl font-extrabold leading-snug">
-        „Mia figlia ha la celiachia e può mangiare solo senza glutine. Quali piatti può mangiare?“
-      </p>
-      <p class="text-sm" style="color: var(--muted);">
-        Meine Tochter hat Zöliakie und kann nur glutenfrei essen. Welche Gerichte kann sie essen?
-      </p>
-    </div>
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-page="start">Start</button>
+      <button class="nav-btn" data-page="route">Route</button>
+      <button class="nav-btn" data-page="expenses">Ausgaben</button>
+      <button class="nav-btn" data-page="trips">Ausflüge</button>
+      <button class="nav-btn" data-page="specials">Marie & Pippa</button>
+    </nav>
   </div>
 
   <script>
-    /* ==================== 1. DYNAMISCHES PWA MANIFEST & SERVICE WORKER ==================== */
-    (function setupPWA() {
-      try {
-        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23181c26'/%3E%3Cstop offset='100%25' stop-color='%230b0d11'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='none' stroke='%23d4af66' stroke-width='10' stroke-opacity='0.45'/%3E%3Ccircle cx='256' cy='158' r='44' fill='%23d4af66'/%3E%3Cpath d='M92 356 Q190 268 286 336 T420 318 L420 404 L92 404 Z' fill='%23d4af66' fill-opacity='0.28'/%3E%3Ctext x='256' y='282' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='96' fill='%23f6f7f9'%3EGB%3C/text%3E%3Ctext x='256' y='358' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='44' letter-spacing='6' fill='%23d4af66'%3E2027%3C/text%3E%3C/svg%3E";
-        const manifestObj = {
-          name: "Glatzel - Buschle Urlaub 2027",
-          short_name: "GB 2027",
-          description: "Privater Toskana-Reiseplaner für Familie Glatzel & Familie Buschle",
-          start_url: window.location.href.split("#")[0],
-          display: "standalone",
-          orientation: "portrait",
-          background_color: "#0b0d11",
-          theme_color: "#0b0d11",
-          icons: [
-            { src: iconSvg, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
-            { src: iconSvg, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
-          ]
-        };
-        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-        const manifestUrl = URL.createObjectURL(manifestBlob);
-        const link = document.createElement("link");
-        link.rel = "manifest";
-        link.href = manifestUrl;
-        document.head.appendChild(link);
-      } catch (e) {
-        console.warn("PWA Manifest konnte nicht dynamisch registriert werden:", e);
-      }
-    })();
+    const PASS_CODE = "Toskana2027";
+    const UNLOCK_KEY = "gb2027_unlocked_v1";
+    const BIO_KEY = "gb2027_bio_cred_v1";
+    const EXP_KEY = "gb2027_expenses_v1";
 
-    /* ==================== 2. STORAGE, AUTH & APP STATE ==================== */
-    const STORAGE_KEY = "gb_2027_travel_app_v3";
-    const DEFAULT_PASSWORD = "Toskana2027";
+    const lockScreen = document.getElementById("lockScreen");
+    const pwInput = document.getElementById("pwInput");
+    const togglePwBtn = document.getElementById("togglePwBtn");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const bioBtn = document.getElementById("bioBtn");
+    const enableBioCheckbox = document.getElementById("enableBioCheckbox");
+    const lockError = document.getElementById("lockError");
+    const lockBtn = document.getElementById("lockBtn");
+    const themeBtn = document.getElementById("themeBtn");
+    const shareBtn = document.getElementById("shareBtn");
 
-    // Obfuscated sensitive booking fragments assembled only after authentication
-    const _bParts = {
-      code: ["HMM", "988", "DQBP"],
-      addr: ["Strada Comunale Bellavista, 8", "56030 Lajatico, Toskana, Italien"],
-      url: ["https://www.airbnb.com", "/l/6lBNHES8"]
-    };
-
-    const defaultState = {
-      unlocked: false,
-      password: DEFAULT_PASSWORD,
-      isLight: false,
-      activeTab: "home",
-      hotels: [
-        {
-          id: "arrival-stop",
-          stage: "Etappe 1 · Anreise (Sa., 15.05. – So., 16.05.2027)",
-          name: "Zwischenübernachtung auf der Anreise (vor Check-in Lunario 14:00 Uhr)",
-          query: "Hotel Norditalien A22 A1",
-          booked: false
-        },
-        {
-          id: "return-stop",
-          stage: "Etappe 3 · Rückreise (Mo., 24.05. – Di., 25.05.2027)",
-          name: "Zwischenübernachtung auf der Heimreise (nach Check-out Lunario 10:00 Uhr)",
-          query: "Hotel Südtirol Rückreise",
-          booked: false
-        }
-      ],
-      expenses: []
-    };
-
-    let state = loadState();
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(defaultState));
-        const parsed = JSON.parse(raw);
-        return {
-          unlocked: Boolean(parsed.unlocked),
-          password: typeof parsed.password === "string" && parsed.password.trim() ? parsed.password.trim() : DEFAULT_PASSWORD,
-          isLight: Boolean(parsed.isLight),
-          activeTab: parsed.activeTab || "home",
-          hotels: Array.isArray(parsed.hotels) && parsed.hotels.length ? parsed.hotels : JSON.parse(JSON.stringify(defaultState.hotels)),
-          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : []
-        };
-      } catch (e) {
-        return JSON.parse(JSON.stringify(defaultState));
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn("Speichern im LocalStorage nicht möglich:", e);
-      }
-    }
-
-    /* ==================== 3. LOCK / UNLOCK & SENSITIVE DOM INJECTION ==================== */
-    function renderProtectedBookingCards() {
-      const code = _bParts.code.join("");
-      const addr = _bParts.addr.join(", ");
-      const airbnbUrl = _bParts.url.join("");
-      const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`;
-
-      const homeHtml = `
-        <div class="bento-card p-5 sm:p-7" style="border-color: var(--border-strong);">
-          <div class="flex flex-wrap items-start justify-between gap-3 mb-4">
-            <div>
-              <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span class="pill-badge pill-ok">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                  Airbnb gebucht · Bestätigt
-                </span>
-                <span class="pill-badge">Buchung von Dominik</span>
-              </div>
-              <h2 class="text-xl sm:text-2xl font-extrabold">Lunario · Lajatico</h2>
-              <p class="text-sm mt-0.5" style="color: var(--muted);">${addr}</p>
-            </div>
-
-            <button type="button" onclick="copyText('${code}', 'Bestätigungscode ${code} kopiert!')" class="surface-sub px-3.5 py-2.5 text-left hover:opacity-90 transition cursor-pointer">
-              <div class="text-[11px] uppercase tracking-wider font-semibold" style="color: var(--muted);">Bestätigungscode</div>
-              <div class="flex items-center gap-2 font-mono font-extrabold text-sm sm:text-base" style="color: var(--accent);">
-                <span>${code}</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              </div>
-            </button>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-            <div class="surface-sub p-3.5 flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: var(--accent-soft); color: var(--accent);">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-              </div>
-              <div>
-                <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--muted);">Check-in</div>
-                <div class="font-bold text-sm sm:text-base">So., 16. Mai 2027</div>
-                <div class="text-xs font-semibold" style="color: var(--accent);">Ab 14:00 Uhr</div>
-              </div>
-            </div>
-
-            <div class="surface-sub p-3.5 flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background: var(--accent-soft); color: var(--accent);">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-              </div>
-              <div>
-                <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--muted);">Check-out</div>
-                <div class="font-bold text-sm sm:text-base">Mo., 24. Mai 2027</div>
-                <div class="text-xs font-semibold" style="color: var(--accent);">Bis 10:00 Uhr (8 Nächte)</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="flex flex-wrap gap-2.5">
-            <a class="btn-accent" target="_blank" rel="noopener" href="${mapsUrl}">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>Google Maps Route</span>
-            </a>
-            <a class="btn-modern" target="_blank" rel="noopener" href="${airbnbUrl}">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              <span>Airbnb-Buchung öffnen</span>
-            </a>
-            <button type="button" class="btn-modern" onclick="copyText('${addr}', 'Adresse für Navi kopiert!')">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span>Adresse kopieren</span>
-            </button>
-          </div>
-        </div>
-      `;
-
-      const routeHtml = `
-        <div class="bento-card p-5 sm:p-6" style="border-color: var(--border-strong);">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <div class="flex items-center gap-2">
-              <span class="pill-badge pill-ok">Hauptaufenthalt · Gebucht</span>
-              <span class="pill-badge">16.05. – 24.05.2027</span>
-            </div>
-            <button type="button" onclick="copyText('${code}', 'Bestätigungscode ${code} kopiert!')" class="pill-badge cursor-pointer">
-              Code: ${code} (Kopieren)
-            </button>
-          </div>
-          <h3 class="text-xl font-extrabold">Lunario (Airbnb Buchung von Dominik)</h3>
-          <p class="text-sm mt-1" style="color: var(--muted);">
-            <strong>Adresse:</strong> ${addr}<br />
-            <strong>Check-in:</strong> Sonntag, 16. Mai 2027, ab 14:00 Uhr · <strong>Check-out:</strong> Montag, 24. Mai 2027, bis 10:00 Uhr (8 Nächte)
-          </p>
-          <div class="flex flex-wrap gap-2.5 mt-4">
-            <a class="btn-accent" target="_blank" rel="noopener" href="${mapsUrl}">Auf Google Maps</a>
-            <a class="btn-modern" target="_blank" rel="noopener" href="${airbnbUrl}">Airbnb-Link öffnen</a>
-          </div>
-        </div>
-      `;
-
-      document.getElementById("lunarioHomeSlot").innerHTML = homeHtml;
-      document.getElementById("lunarioRouteSlot").innerHTML = routeHtml;
-    }
-
-    function clearProtectedBookingCards() {
-      document.getElementById("lunarioHomeSlot").innerHTML = "";
-      document.getElementById("lunarioRouteSlot").innerHTML = "";
-    }
-
-    function handleUnlock(event) {
-      event.preventDefault();
-      const inputEl = document.getElementById("unlockPasswordInput");
-      const entered = inputEl.value.trim();
-      const expected = state.password || DEFAULT_PASSWORD;
-
-      if (entered.toLowerCase() === expected.toLowerCase()) {
-        state.unlocked = true;
-        saveState();
-        document.getElementById("lockErrorMsg").classList.add("hidden");
-        inputEl.value = "";
-        showUnlockedApp();
-        showToast("Willkommen im Urlaubsplaner 2027!");
-      } else {
-        const err = document.getElementById("lockErrorMsg");
-        err.classList.remove("hidden");
-        const card = document.getElementById("lockCard");
-        card.classList.remove("shake");
-        void card.offsetWidth;
-        card.classList.add("shake");
-      }
-    }
-
-    function showUnlockedApp() {
-      document.getElementById("lockScreen").classList.add("hidden-lock");
-      document.getElementById("appShell").style.display = "block";
-      renderProtectedBookingCards();
-      updateCountdown();
-      renderHotels();
-      renderExpenses();
-      switchTab(state.activeTab);
+    function showApp() {
+      sessionStorage.setItem(UNLOCK_KEY, "1");
+      lockScreen.classList.add("hidden");
+      lockError.textContent = "";
     }
 
     function lockApp() {
-      state.unlocked = false;
-      saveState();
-      clearProtectedBookingCards();
-      document.getElementById("appShell").style.display = "none";
-      document.getElementById("lockScreen").classList.remove("hidden-lock");
-      document.documentElement.setAttribute("data-theme", state.isLight ? "light" : "dark");
-      showToast("App gesperrt");
+      sessionStorage.removeItem(UNLOCK_KEY);
+      pwInput.value = "";
+      lockScreen.classList.remove("hidden");
     }
 
-    function changeLocalPassword() {
-      const inp = document.getElementById("newPasswordInput");
-      const val = inp.value.trim();
-      if (val.length < 4) {
-        showToast("Bitte mindestens 4 Zeichen eingeben.");
-        return;
-      }
-      state.password = val;
-      saveState();
-      inp.value = "";
-      showToast("Neues Passwort gespeichert!");
-    }
-
-    /* ==================== 4. UI HELPERS, CLIPBOARD & THEME ==================== */
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
-    }
-
-    function copyText(text, feedback) {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
+    async function registerBiometric() {
+      if (!window.PublicKeyCredential || !navigator.credentials) return;
       try {
-        document.execCommand("copy");
-        showToast(feedback || "In die Zwischenablage kopiert!");
-      } catch (err) {
-        showToast("Kopieren nicht unterstützt");
+        const challenge = crypto.getRandomValues(new Uint8Array(32));
+        const userId = crypto.getRandomValues(new Uint8Array(16));
+        const cred = await navigator.credentials.create({
+          publicKey: {
+            challenge,
+            rp: { name: "GB 2027 Toskana" },
+            user: {
+              id: userId,
+              name: "familie@toskana2027.local",
+              displayName: "Familie Glatzel & Buschle"
+            },
+            pubKeyCredParams: [{ alg: -7, type: "public-key" }, { alg: -257, type: "public-key" }],
+            authenticatorSelection: {
+              authenticatorAttachment: "platform",
+              userVerification: "required"
+            },
+            timeout: 60000
+          }
+        });
+        if (cred && cred.rawId) {
+          const b64 = btoa(String.fromCharCode(...new Uint8Array(cred.rawId)));
+          localStorage.setItem(BIO_KEY, b64);
+          bioBtn.style.display = "block";
+        }
+      } catch (e) {
+        // Falls Gerät/Browser keine Passkey-Erstellung zulässt, bleibt Passwort aktiv
       }
-      document.body.removeChild(textarea);
     }
 
-    function copyAppSourceCode() {
-      const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-      copyText(fullHtml, "Kompletter HTML-Code kopiert! Bereit für GitHub.");
-    }
-
-    function applyTheme() {
-      const tab = state.activeTab;
-      const light = state.isLight;
-      let themeName = light ? "light" : "dark";
-      if (tab === "marie") {
-        themeName = light ? "marie-light" : "marie";
-      } else if (tab === "pippa") {
-        themeName = light ? "pippa-light" : "pippa";
+    async function unlockWithBiometric() {
+      const savedId = localStorage.getItem(BIO_KEY);
+      if (!savedId || !window.PublicKeyCredential || !navigator.credentials) return;
+      try {
+        const rawId = Uint8Array.from(atob(savedId), c => c.charCodeAt(0));
+        const challenge = crypto.getRandomValues(new Uint8Array(32));
+        const assertion = await navigator.credentials.get({
+          publicKey: {
+            challenge,
+            allowCredentials: [{ id: rawId, type: "public-key" }],
+            userVerification: "required",
+            timeout: 60000
+          }
+        });
+        if (assertion) {
+          showApp();
+        }
+      } catch (e) {
+        lockError.textContent = "Biometrie abgebrochen oder fehlgeschlagen. Bitte Passwort nutzen.";
       }
-      document.documentElement.setAttribute("data-theme", themeName);
-      const labelEl = document.getElementById("themeLabel");
-      if (labelEl) labelEl.textContent = light ? "Dark Mode" : "Light Mode";
     }
 
-    function switchTab(tabId) {
-      state.activeTab = tabId;
-      saveState();
-
-      document.querySelectorAll(".section").forEach((sec) => sec.classList.remove("active"));
-      const target = document.getElementById("sec-" + tabId);
-      if (target) target.classList.add("active");
-
-      document.querySelectorAll(".nav-item").forEach((btn) => {
-        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId);
-      });
-
-      applyTheme();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    document.getElementById("themeToggle").addEventListener("click", () => {
-      state.isLight = !state.isLight;
-      saveState();
-      applyTheme();
+    togglePwBtn.addEventListener("click", () => {
+      pwInput.type = pwInput.type === "password" ? "text" : "password";
     });
 
-    document.getElementById("shareBtn").addEventListener("click", async () => {
-      const shareData = {
-        title: "Glatzel - Buschle Urlaub 2027",
-        text: "Unsere Toskana-Urlaubs-App 2027 (15.05. – 25.05.2027). Familien-Passwort: " + state.password,
-        url: window.location.href
-      };
+    unlockBtn.addEventListener("click", async () => {
+      if (pwInput.value.trim() === PASS_CODE) {
+        if (enableBioCheckbox.checked) {
+          await registerBiometric();
+        }
+        showApp();
+      } else {
+        lockError.textContent = "Falsches Passwort. Bitte erneut versuchen.";
+      }
+    });
+
+    pwInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlockBtn.click();
+    });
+
+    bioBtn.addEventListener("click", unlockWithBiometric);
+    lockBtn.addEventListener("click", lockApp);
+
+    if (localStorage.getItem(BIO_KEY) && window.PublicKeyCredential) {
+      bioBtn.style.display = "block";
+    }
+
+    if (sessionStorage.getItem(UNLOCK_KEY) === "1") {
+      lockScreen.classList.add("hidden");
+    }
+
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+    });
+
+    shareBtn.addEventListener("click", async () => {
+      const url = window.location.href;
       if (navigator.share) {
         try {
-          await navigator.share(shareData);
+          await navigator.share({ title: "Glatzel - Buschle Urlaub 2027", url });
           return;
-        } catch (err) {
-          // User cancelled or fallback
-        }
-      }
-      copyText(window.location.href, "App-Link zum Teilen kopiert!");
-    });
-
-    function updateCountdown() {
-      const tripStart = new Date("2027-05-15T06:00:00");
-      const now = new Date();
-      const diffMs = tripStart - now;
-      const el = document.getElementById("countdownText");
-      if (diffMs <= 0) {
-        el.textContent = "Urlaub läuft / gestartet!";
-        return;
-      }
-      const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-      el.textContent = `Noch ${days} Tage bis zum Start`;
-    }
-
-    /* ==================== 5. ROUTE & HOTELS ==================== */
-    function renderHotels() {
-      const container = document.getElementById("hotelList");
-      container.innerHTML = "";
-      state.hotels.forEach((h, idx) => {
-        const card = document.createElement("div");
-        card.className = "bento-card p-5 flex flex-col justify-between space-y-4";
-        const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.query || h.name)}`;
-        card.innerHTML = `
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="pill-badge ${h.booked ? "pill-ok" : "pill-warn"}">
-                ${h.booked ? "Gebucht" : "Noch zu buchen"}
-              </span>
-              ${idx >= 2 ? `<button type="button" onclick="deleteHotel(${idx})" class="text-xs font-semibold opacity-70 hover:opacity-100 cursor-pointer">Entfernen</button>` : ""}
-            </div>
-            <div class="text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--accent);">${escapeHtml(h.stage)}</div>
-            <h3 class="text-lg font-bold">${escapeHtml(h.name)}</h3>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" class="btn-modern !py-2 !px-3 !text-xs" onclick="toggleHotelBooked(${idx})">
-              ${h.booked ? "Als offen markieren" : "Als gebucht markieren"}
-            </button>
-            <a class="btn-modern !py-2 !px-3 !text-xs" target="_blank" rel="noopener" href="${mapsUrl}">
-              Google Maps
-            </a>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function toggleHotelBooked(idx) {
-      state.hotels[idx].booked = !state.hotels[idx].booked;
-      saveState();
-      renderHotels();
-      showToast(state.hotels[idx].booked ? "Als gebucht markiert!" : "Status auf offen gesetzt");
-    }
-
-    function addHotel() {
-      const stage = document.getElementById("hotelStage").value.trim();
-      const name = document.getElementById("hotelName").value.trim();
-      const query = document.getElementById("hotelMaps").value.trim();
-      if (!stage || !name) {
-        showToast("Bitte Etappe und Hotel/Notiz eingeben.");
-        return;
-      }
-      state.hotels.push({
-        id: "custom-" + Date.now(),
-        stage,
-        name,
-        query: query || name,
-        booked: false
-      });
-      document.getElementById("hotelStage").value = "";
-      document.getElementById("hotelName").value = "";
-      document.getElementById("hotelMaps").value = "";
-      saveState();
-      renderHotels();
-      showToast("Neue Etappe gespeichert!");
-    }
-
-    function deleteHotel(idx) {
-      state.hotels.splice(idx, 1);
-      saveState();
-      renderHotels();
-      showToast("Etappe entfernt");
-    }
-
-    /* ==================== 6. EXPENSES (SPLITWISE) ==================== */
-    function formatEuro(val) {
-      return val.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
-    }
-
-    function renderExpenses() {
-      let glatzel = 0;
-      let buschle = 0;
-      const tbody = document.getElementById("expenseRows");
-      tbody.innerHTML = "";
-
-      if (state.expenses.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="4" class="py-4 px-2 text-center" style="color: var(--muted);">Noch keine Ausgaben eingetragen.</td></tr>`;
-      }
-
-      state.expenses.forEach((item, idx) => {
-        if (item.payer === "Glatzel") glatzel += item.amount;
-        else buschle += item.amount;
-
-        const tr = document.createElement("tr");
-        tr.style.borderBottom = "1px solid var(--border)";
-        tr.innerHTML = `
-          <td class="py-3 px-2 font-semibold">${escapeHtml(item.title)}</td>
-          <td class="py-3 px-2"><span class="pill-badge">${escapeHtml(item.payer)}</span></td>
-          <td class="py-3 px-2 text-right font-mono font-bold">${formatEuro(item.amount)}</td>
-          <td class="py-3 px-2 text-right">
-            <button type="button" onclick="deleteExpense(${idx})" class="text-xs font-semibold opacity-75 hover:opacity-100 cursor-pointer" style="color: var(--warn);">Löschen</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-
-      const total = glatzel + buschle;
-      const half = total / 2;
-      document.getElementById("totalExpensesVal").textContent = formatEuro(total);
-      document.getElementById("glatzelPaidVal").textContent = formatEuro(glatzel);
-      document.getElementById("buschlePaidVal").textContent = formatEuro(buschle);
-
-      const summaryEl = document.getElementById("balanceSummary");
-      const diff = glatzel - half;
-      if (Math.abs(diff) < 0.01) {
-        summaryEl.innerHTML = `<span class="pill-badge pill-ok">Ausgeglichen</span> <span>Aktuell bestehen keine offenen Schulden zwischen Glatzel und Buschle.</span>`;
-      } else if (diff > 0) {
-        summaryEl.innerHTML = `<span class="pill-badge">Ausgleich</span> <span>Familie Buschle schuldet Familie Glatzel <strong style="color: var(--accent);">${formatEuro(diff)}</strong>.</span>`;
-      } else {
-        summaryEl.innerHTML = `<span class="pill-badge">Ausgleich</span> <span>Familie Glatzel schuldet Familie Buschle <strong style="color: var(--accent);">${formatEuro(Math.abs(diff))}</strong>.</span>`;
-      }
-    }
-
-    function addExpense() {
-      const title = document.getElementById("expTitle").value.trim();
-      const amount = parseFloat(document.getElementById("expAmount").value.replace(",", "."));
-      const payer = document.getElementById("expPayer").value;
-
-      if (!title || isNaN(amount) || amount <= 0) {
-        showToast("Bitte Beschreibung und gültigen Betrag eingeben.");
-        return;
-      }
-
-      state.expenses.unshift({ title, amount, payer });
-      document.getElementById("expTitle").value = "";
-      document.getElementById("expAmount").value = "";
-      saveState();
-      renderExpenses();
-      showToast("Ausgabe hinzugefügt!");
-    }
-
-    function deleteExpense(idx) {
-      state.expenses.splice(idx, 1);
-      saveState();
-      renderExpenses();
-      showToast("Ausgabe gelöscht");
-    }
-
-    /* ==================== 7. WAITER MODAL & ESCAPING ==================== */
-    function openWaiterModal() {
-      document.getElementById("waiterModal").classList.add("open");
-    }
-
-    function closeWaiterModal() {
-      document.getElementById("waiterModal").classList.remove("open");
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    /* ==================== 8. BOOTSTRAP ==================== */
-    if (state.unlocked) {
-      showUnlockedApp();
-    } else {
-      document.documentElement.setAttribute("data-theme", state.isLight ? "light" : "dark");
-    }
-  </script>
-</body>
-</html>
-```
+        } catch
