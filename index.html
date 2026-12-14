@@ -12,13 +12,25 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
 <title>GB 2027 Toskana</title>
 <style>
-body{margin:0;font-family:sans-serif;background:#0b0c0e;color:#f3f5f8;padding-bottom:75px}
+*{box-sizing:border-box}
+body{margin:0;font-family:sans-serif;background:#0b0c0e;color:#f3f5f8;padding-bottom:84px}
+h1,h2,h3{margin:0 0 8px}
+h1{font-size:22px}
+h2{font-size:18px}
+h3{font-size:15px;color:#e5b54b}
 .card{background:#14171c;border:1px solid #262b34;border-radius:16px;padding:16px;margin:12px}
-.muted{color:#9aa3b2;font-size:14px}
-input,select,button{font:inherit;border-radius:10px;border:1px solid #2c323d;padding:10px;background:#1c2028;color:#f3f5f8}
-button.pri{background:#e5b54b;color:#111;border:0;font-weight:700;cursor:pointer}
-.row{display:flex;gap:8px;margin-bottom:8px}
+.subcard{background:#191d24;border:1px solid #262b34;border-radius:12px;padding:12px;margin-top:10px}
+.muted{color:#9aa3b2;font-size:14px;line-height:1.45}
+.pill{display:inline-block;background:#232833;color:#e5b54b;font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px;margin-bottom:8px}
+input,select,button,textarea{font:inherit;border-radius:10px;border:1px solid #2c323d;padding:10px;background:#1c2028;color:#f3f5f8}
+textarea{width:100%;min-height:74px;resize:vertical}
+button{cursor:pointer}
+button.pri{background:#e5b54b;color:#111;border:0;font-weight:700}
+button.sm{padding:6px 10px;font-size:12px}
+.row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #232832}
 .page{display:none}.page.on{display:block}
+a{color:#e5b54b;text-decoration:none}
 nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:#14171c;border-top:1px solid #262b34;padding:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
 nav button{border:0;background:none;color:#9aa3b2;font-size:11px;font-weight:600;padding:8px 2px}
 nav button.on{color:#e5b54b}
@@ -28,7 +40,7 @@ nav button.on{color:#e5b54b}
 <body>
 <div id="lock">
   <div class="card" style="width:100%;max-width:360px">
-    <h2 style="margin:0 0 8px">GB 2027 Toskana</h2>
+    <h2>GB 2027 Toskana</h2>
     <p class="muted">Passwort eingeben oder Biometrie nutzen.</p>
     <div class="row">
       <input id="pw" type="password" placeholder="Passwort" style="flex:1"/>
@@ -46,29 +58,103 @@ nav button.on{color:#e5b54b}
 <main>
   <section id="p-start" class="page on">
     <div class="card">
+      <span class="pill">15.05. – 25.05.2027 · 10 Tage</span>
       <h1>Glatzel – Buschle 2027</h1>
-      <p class="muted">15.05. – 25.05.2027 · 10 Tage · Lajatico</p>
-      <p><b>Lunario:</b> Strada Comunale Bellavista, 8, 56030 Lajatico</p>
-      <p><b>Code:</b> <span style="color:#e5b54b">HMM988DQBP</span></p>
-      <button id="lockNow" type="button">🔒 Sperren</button>
+      <p class="muted">Gemeinsamer Toskana-Urlaub mit Basis in Lajatico.</p>
+      <div class="subcard">
+        <h3>Unterkunft: Lunario</h3>
+        <p class="muted" style="margin:0 0 6px">Strada Comunale Bellavista, 8, 56030 Lajatico</p>
+        <p style="margin:0 0 8px"><b>Zugangscode:</b> <span style="color:#e5b54b">HMM988DQBP</span></p>
+        <a href="https://maps.google.com/?q=Strada+Comunale+Bellavista,+8,+56030+Lajatico" target="_blank" rel="noopener">📍 In Karten öffnen</a>
+      </div>
+      <div class="row" style="margin-top:12px;margin-bottom:0">
+        <button id="lockNow" type="button">🔒 Sperren</button>
+      </div>
     </div>
   </section>
+
   <section id="p-route" class="page">
-    <div class="card"><h2>Route</h2><p class="muted">15.05. Start · 16.–24.05. Lunario (8 Nächte) · 25.05. Heimreise</p></div>
+    <div class="card">
+      <h2>Route & Ablauf</h2>
+      <p class="muted">Überblick über Anreise, Aufenthalt in Lajatico und Heimreise.</p>
+      <div class="subcard">
+        <h3>15.05.2027 – Start / Anreise</h3>
+        <p class="muted" style="margin:0">Aufbruch Richtung Toskana · Zwischenstopps & entspannte Ankunft einplanen.</p>
+      </div>
+      <div class="subcard">
+        <h3>16.05. – 24.05.2027 – Lunario (8 Nächte)</h3>
+        <p class="muted" style="margin:0">Basis in Lajatico · Tagesausflüge, Hof-/Reitzeit für Marie und glutenfreie Spots für Pippa.</p>
+      </div>
+      <div class="subcard">
+        <h3>25.05.2027 – Heimreise</h3>
+        <p class="muted" style="margin:0">Check-out am Lunario und Rückfahrt.</p>
+      </div>
+    </div>
   </section>
+
   <section id="p-exp" class="page">
     <div class="card">
       <h2>Ausgaben</h2>
-      <div class="row"><input id="t" placeholder="Was" style="flex:2"/><input id="a" type="number" step="0.01" placeholder="€" style="flex:1"/></div>
-      <div class="row"><select id="who" style="flex:1"><option>Glatzel</option><option>Buschle</option></select><button id="add" class="pri" style="flex:1">OK</button></div>
-      <div id="sum" class="muted"></div><div id="list"></div>
+      <div class="row">
+        <input id="t" placeholder="Was (z. B. Abendessen)" style="flex:2"/>
+        <input id="a" type="number" step="0.01" placeholder="€" style="flex:1"/>
+      </div>
+      <div class="row">
+        <select id="cat" style="flex:1">
+          <option>Essen</option>
+          <option>Unterkunft</option>
+          <option>Ausflüge</option>
+          <option>Sonstiges</option>
+        </select>
+        <select id="who" style="flex:1">
+          <option>Glatzel</option>
+          <option>Buschle</option>
+        </select>
+        <button id="add" class="pri">OK</button>
+      </div>
+      <div id="sum" class="muted" style="margin-top:8px"></div>
+      <div id="list" style="margin-top:8px"></div>
     </div>
   </section>
+
   <section id="p-trips" class="page">
-    <div class="card"><h2>Ausflüge</h2><p class="muted">Siena · Florenz · Volterra</p></div>
+    <div class="card">
+      <h2>Ausflüge</h2>
+      <p class="muted">Ziele rund um Lajatico und Ideen für unterwegs.</p>
+      <div class="subcard">
+        <h3>Siena</h3>
+        <p class="muted" style="margin:0">Piazza del Campo, Altstadtbummel und entspannte Pausen.</p>
+      </div>
+      <div class="subcard">
+        <h3>Florenz</h3>
+        <p class="muted" style="margin:0">Historisches Zentrum, Brücken und Tagesausflug mit guter Planung.</p>
+      </div>
+      <div class="subcard">
+        <h3>Volterra</h3>
+        <p class="muted" style="margin:0">Nahe Lajatico gelegen · Altstadt, Aussichtspunkte und Alabaster-Handwerk.</p>
+      </div>
+      <div class="subcard">
+        <h3>Eigene Ausflugsideen & Notizen</h3>
+        <textarea id="tripNotes" placeholder="Hier Ideen, Zeiten oder Tipps eintragen..."></textarea>
+        <button id="saveTrips" class="pri sm" style="margin-top:8px">Notizen speichern</button>
+        <span id="tripSaved" class="muted" style="margin-left:8px"></span>
+      </div>
+    </div>
   </section>
+
   <section id="p-spec" class="page">
-    <div class="card"><h2>Marie & Pippa</h2><p class="muted">Marie: Reiten & Höfe · Pippa: Senza glutine (glutenfrei)</p></div>
+    <div class="card">
+      <h2>Marie & Pippa</h2>
+      <div class="subcard">
+        <h3>Marie – Reiten & Höfe</h3>
+        <p class="muted" style="margin:0">Reitstunden, Pferdehöfe und tiernahe Ausflüge in der Umgebung von Lajatico.</p>
+      </div>
+      <div class="subcard">
+        <h3>Pippa – Senza glutine (glutenfrei)</h3>
+        <p class="muted" style="margin:0 0 8px">In Italien ist <b>„senza glutine“</b> weit verbreitet. Vor Ort nach zertifizierten Angeboten und getrennter Zubereitung fragen.</p>
+        <p class="muted" style="margin:0"><b>Wichtige Phrasen:</b><br/>• „È possibile avere qualcosa senza glutine?“ (Ist etwas glutenfrei möglich?)<br/>• „Celiachia / senza glutine, per favore.“ (Zöliakie / glutenfrei, bitte.)</p>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -81,7 +167,7 @@ nav button.on{color:#e5b54b}
 </nav>
 
 <script>
-const PASS="Toskana2027",BIO_K="gb27_bio",EXP_K="gb27_exp";
+const PASS="Toskana2027",BIO_K="gb27_bio",EXP_K="gb27_exp",TRIP_K="gb27_trips";
 const lock=document.getElementById("lock"),pw=document.getElementById("pw"),err=document.getElementById("err"),bioBtn=document.getElementById("bio");
 document.getElementById("eye").onclick=()=>pw.type=pw.type==="password"?"text":"password";
 document.getElementById("lockNow").onclick=()=>{pw.value="";lock.style.display="flex"};
@@ -112,22 +198,45 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
 });
 
 const getE=()=>JSON.parse(localStorage.getItem(EXP_K)||"[]");
+const saveE=(e)=>localStorage.setItem(EXP_K,JSON.stringify(e));
 function drawE(){
-  const e=getE();let g=0,bu=0;e.forEach(x=>x.who==="Glatzel"?g+=x.a:bu+=x.a);
+  const e=getE();let g=0,bu=0;
+  e.forEach(x=>x.who==="Glatzel"?g+=x.a:bu+=x.a);
   const d=g-(g+bu)/2;
-  document.getElementById("sum").textContent=`Gesamt ${(g+bu).toFixed(2)} € · `+ (d>.01?`Buschle schuldet Glatzel ${d.toFixed(2)} €`:d<-.01?`Glatzel schuldet Buschle ${(-d).toFixed(2)} €`:"Ausgeglichen");
-  document.getElementById("list").innerHTML=e.map(x=>`<p class="muted">${x.t}: ${x.a.toFixed(2)} € (${x.who})</p>`).join("");
+  document.getElementById("sum").textContent=`Gesamt ${(g+bu).toFixed(2)} € · `+(d>.01?`Buschle schuldet Glatzel ${d.toFixed(2)} €`:d<-.01?`Glatzel schuldet Buschle ${(-d).toFixed(2)} €`:"Ausgeglichen");
+  document.getElementById("list").innerHTML=e.length?e.map((x,i)=>`
+    <div class="item">
+      <div>
+        <div><b>${x.t}</b> · ${x.a.toFixed(2)} €</div>
+        <div class="muted">${x.cat||"Sonstiges"} · ${x.who}</div>
+      </div>
+      <button type="button" class="sm" onclick="delE(${i})">🗑</button>
+    </div>
+  `).join(""):`<p class="muted">Noch keine Ausgaben eingetragen.</p>`;
 }
+window.delE=(i)=>{const e=getE();e.splice(i,1);saveE(e);drawE();};
 document.getElementById("add").onclick=()=>{
   const t=document.getElementById("t").value.trim(),a=parseFloat(document.getElementById("a").value);
-  if(!t||isNaN(a))return;const e=getE();e.unshift({t,a,who:document.getElementById("who").value});
-  localStorage.setItem(EXP_K,JSON.stringify(e));
-  document.getElementById("t").value="";document.getElementById("a").value="";
+  if(!t||isNaN(a))return;
+  const e=getE();
+  e.unshift({t,a,cat:document.getElementById("cat").value,who:document.getElementById("who").value});
+  saveE(e);
+  document.getElementById("t").value="";
+  document.getElementById("a").value="";
   drawE();
 };
 drawE();
 
-if ('serviceWorker' in navigator) {
+const tripInput=document.getElementById("tripNotes");
+tripInput.value=localStorage.getItem(TRIP_K)||"";
+document.getElementById("saveTrips").onclick=()=>{
+  localStorage.setItem(TRIP_K,tripInput.value);
+  const el=document.getElementById("tripSaved");
+  el.textContent="Gespeichert";
+  setTimeout(()=>el.textContent="",1500);
+};
+
+if('serviceWorker' in navigator){
   navigator.serviceWorker.register('./sw.js');
 }
 </script>
