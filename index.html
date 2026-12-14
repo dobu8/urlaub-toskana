@@ -12,34 +12,154 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png"/>
 <title>GB 2027 Toskana</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:sans-serif;background:#0b0c0e;color:#f3f5f8;padding-bottom:84px}
-h1,h2,h3{margin:0 0 8px}
-h1{font-size:22px}
-h2{font-size:18px}
-h3{font-size:15px;color:#e5b54b}
-.card{background:#14171c;border:1px solid #262b34;border-radius:16px;padding:16px;margin:12px}
-.subcard{background:#191d24;border:1px solid #262b34;border-radius:12px;padding:12px;margin-top:10px}
-.muted{color:#9aa3b2;font-size:14px;line-height:1.45}
-.pill{display:inline-block;background:#232833;color:#e5b54b;font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px;margin-bottom:8px}
-input,select,button,textarea{font:inherit;border-radius:10px;border:1px solid #2c323d;padding:10px;background:#1c2028;color:#f3f5f8}
-textarea{width:100%;min-height:74px;resize:vertical}
-button{cursor:pointer}
-button.pri{background:#e5b54b;color:#111;border:0;font-weight:700}
-button.sm{padding:6px 10px;font-size:12px}
-.row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
-.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #232832}
-.page{display:none}.page.on{display:block}
-a{color:#e5b54b;text-decoration:none}
-nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:#14171c;border-top:1px solid #262b34;padding:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
-nav button{border:0;background:none;color:#9aa3b2;font-size:11px;font-weight:600;padding:8px 2px}
-nav button.on{color:#e5b54b}
-#lock{position:fixed;inset:0;z-index:99;background:#0b0c0e;display:flex;align-items:center;justify-content:center;padding:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#090a0d;
+  --card:rgba(24,27,34,0.86);
+  --sub:rgba(33,38,48,0.78);
+  --border:rgba(255,255,255,0.09);
+  --text:#f5f6f8;
+  --muted:#9ba3b4;
+  --gold:#e5b54b;
+  --gold-soft:rgba(229,181,75,0.16);
+}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(circle at top right,#1c212c 0%,#090a0d 55%);
+  color:var(--text);
+  padding-bottom:92px;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0 0 8px;letter-spacing:-0.02em}
+h1{font-size:26px;font-weight:700}
+h2{font-size:20px;font-weight:700}
+h3{font-size:15px;font-weight:600;color:var(--gold)}
+.card{
+  background:var(--card);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:18px;
+  margin:14px;
+  box-shadow:0 12px 32px rgba(0,0,0,0.35);
+}
+.subcard{
+  background:var(--sub);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:14px;
+  margin-top:12px;
+}
+.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--gold-soft);color:var(--gold);
+  font-size:12px;font-weight:600;
+  padding:5px 11px;border-radius:999px;margin-bottom:10px;
+}
+input,select,button,textarea{
+  font:inherit;border-radius:12px;
+  border:1px solid rgba(255,255,255,0.12);
+  padding:11px 12px;background:#1a1e26;color:var(--text);
+}
+textarea{width:100%;min-height:76px;resize:vertical}
+button{cursor:pointer;transition:transform .12s ease,opacity .15s ease}
+button:active{transform:scale(0.98)}
+button.pri{background:linear-gradient(135deg,#f0c563,#d9a336);color:#111;border:0;font-weight:700}
+button.sm{padding:7px 11px;font-size:12px;border-radius:10px}
+.row{display:flex;gap:8px;margin-bottom:10px;align-items:center}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--border)}
+.page{display:none;animation:fadeIn .22s ease}.page.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+a{color:var(--gold);text-decoration:none;font-weight:500}
+
+/* Hero & Countdown */
+.hero{
+  position:relative;overflow:hidden;border-radius:24px;margin:14px;
+  border:1px solid var(--border);
+  background:linear-gradient(180deg,rgba(12,14,18,0.25) 0%,rgba(12,14,18,0.92) 72%),
+    url('https://images.unsplash.com/photo-1523531294919-4bcd7c65e216?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+  padding:22px 18px 18px;
+  box-shadow:0 16px 40px rgba(0,0,0,0.45);
+}
+.cd-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;
+}
+.cd-box{
+  background:rgba(15,17,22,0.78);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(229,181,75,0.32);
+  border-radius:16px;padding:10px 4px;text-align:center;
+}
+.cd-num{font-size:22px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.cd-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+
+/* Themen-Kacheln auf Startseite */
+.topic-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px;
+}
+.topic-tile{
+  position:relative;height:122px;border-radius:20px;overflow:hidden;
+  border:1px solid var(--border);padding:14px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  text-align:left;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,0.3);
+}
+.topic-tile::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,0.08) 10%,rgba(9,10,13,0.88) 95%);
+  z-index:1;
+}
+.topic-tile span,.topic-tile strong{position:relative;z-index:2}
+.topic-tile span{font-size:11px;color:var(--gold);font-weight:600}
+.topic-tile strong{font-size:15px;font-weight:700;margin-top:2px}
+
+/* Unterkunft Galerie */
+.gallery{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px;
+}
+.gallery img{
+  width:100%;height:110px;object-fit:cover;border-radius:12px;
+  border:1px solid var(--border);background:#1b2029;
+}
+
+/* Stat-Boxen Ausgaben */
+.stat-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;
+}
+.stat-box{
+  background:#181c24;border:1px solid var(--border);border-radius:14px;padding:10px;text-align:center;
+}
+.stat-box small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
+.stat-box strong{font-size:14px;color:var(--text)}
+
+/* Navigation */
+nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  display:flex;overflow-x:auto;gap:2px;
+  background:rgba(16,18,24,0.92);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+}
+nav::-webkit-scrollbar{display:none}
+nav button{
+  flex:1 0 auto;min-width:62px;border:0;background:none;
+  color:var(--muted);font-size:11px;font-weight:600;padding:8px 6px;border-radius:12px;
+}
+nav button.on{color:var(--gold);background:rgba(229,181,75,0.12)}
+
+#lock{position:fixed;inset:0;z-index:99;background:#090a0d;display:flex;align-items:center;justify-content:center;padding:16px}
+.badge{display:inline-block;padding:3px 8px;border-radius:8px;font-size:11px;font-weight:600;background:rgba(255,255,255,0.08);color:var(--text);margin-right:4px;margin-bottom:4px}
 </style>
 </head>
 <body>
+
 <div id="lock">
   <div class="card" style="width:100%;max-width:360px">
+    <span class="pill">Privater Reisebereich</span>
     <h2>GB 2027 Toskana</h2>
     <p class="muted">Passwort eingeben oder Biometrie nutzen.</p>
     <div class="row">
@@ -49,196 +169,214 @@ nav button.on{color:#e5b54b}
     <div id="err" style="color:#ff6b6b;font-size:13px;min-height:18px"></div>
     <button id="go" class="pri" style="width:100%">Entsperren</button>
     <button id="bio" type="button" style="display:none;width:100%;margin-top:8px">👆 Biometrie</button>
-    <label style="display:flex;gap:6px;margin-top:10px;font-size:13px;color:#9aa3b2">
+    <label style="display:flex;gap:6px;margin-top:10px;font-size:13px;color:var(--muted)">
       <input id="bioSet" type="checkbox"/> Biometrie aktivieren
     </label>
   </div>
 </div>
 
 <main>
+  <!-- ENTRY / START -->
   <section id="p-start" class="page on">
-    <div class="card">
-      <span class="pill">15.05. – 25.05.2027 · 10 Tage</span>
+    <div class="hero">
+      <span class="pill">15.05. – 25.05.2027 · 10 Tage Toskana</span>
       <h1>Glatzel – Buschle 2027</h1>
-      <p class="muted">Gemeinsamer Toskana-Urlaub mit Basis in Lajatico.</p>
-      <div class="subcard">
-        <h3>Unterkunft: Lunario</h3>
-        <p class="muted" style="margin:0 0 6px">Strada Comunale Bellavista, 8, 56030 Lajatico</p>
-        <p style="margin:0 0 8px"><b>Zugangscode:</b> <span style="color:#e5b54b">HMM988DQBP</span></p>
-        <a href="https://maps.google.com/?q=Strada+Comunale+Bellavista,+8,+56030+Lajatico" target="_blank" rel="noopener">📍 In Karten öffnen</a>
+      <p class="muted" style="margin:0;color:#d6dbe5">Countdown bis zur Abreise nach Lajatico</p>
+      <div class="cd-grid" id="countdown">
+        <div class="cd-box"><div class="cd-num" id="cd-d">--</div><div class="cd-lbl">Tage</div></div>
+        <div class="cd-box"><div class="cd-num" id="cd-h">--</div><div class="cd-lbl">Std</div></div>
+        <div class="cd-box"><div class="cd-num" id="cd-m">--</div><div class="cd-lbl">Min</div></div>
+        <div class="cd-box"><div class="cd-num" id="cd-s">--</div><div class="cd-lbl">Sek</div></div>
       </div>
-      <div class="row" style="margin-top:12px;margin-bottom:0">
-        <button id="lockNow" type="button">🔒 Sperren</button>
+    </div>
+
+    <!-- Visuelle Themen-Kacheln -->
+    <div class="topic-grid">
+      <button type="button" class="topic-tile" data-jump="lajatico" style="background:url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=700&q=80') center/cover">
+        <span>Dorf, Höfe & Reiten</span>
+        <strong>Lajatico & Umgebung</strong>
+      </button>
+      <button type="button" class="topic-tile" data-jump="trips" style="background:url('https://images.unsplash.com/photo-1534445867742-43195f401b6c?auto=format&fit=crop&w=700&q=80') center/cover">
+        <span>Städte & Kulinarik</span>
+        <strong>Ausflüge & Tagestrips</strong>
+      </button>
+      <button type="button" class="topic-tile" data-jump="gluten" style="background:url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=80') center/cover">
+        <span>Zöliakie-Guide Italien</span>
+        <strong>Strettamente senza glutine</strong>
+      </button>
+      <button type="button" class="topic-tile" data-jump="weather" style="background:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=700&q=80') center/cover">
+        <span>Klima & Vorhersage</span>
+        <strong>Wetter Toskana</strong>
+      </button>
+      <button type="button" class="topic-tile" data-jump="route" style="background:url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=700&q=80') center/cover">
+        <span>15.05. – 25.05.2027</span>
+        <strong>Route & Ablauf</strong>
+      </button>
+      <button type="button" class="topic-tile" data-jump="exp" style="background:url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=700&q=80') center/cover">
+        <span>Aufteilung & Kasse</span>
+        <strong>Ausgaben-Rechner</strong>
+      </button>
+    </div>
+
+    <!-- Unterkunft Lunario -->
+    <div class="card">
+      <span class="pill">Unsere Basis · 8 Nächte</span>
+      <h2>Unterkunft: Lunario</h2>
+      <p class="muted" style="margin:0 0 8px">Strada Comunale Bellavista, 8, 56030 Lajatico (PI), Toskana</p>
+      <p style="margin:0 0 10px"><b>Zugangscode:</b> <span style="color:var(--gold);font-weight:700">HMM988DQBP</span></p>
+      <div class="row" style="flex-wrap:wrap">
+        <a href="https://www.airbnb.de/rooms/1509618338648861016?unique_share_id=05b0db22-c623-43da-8a3d-4981a05399ff&viralityEntryPoint=1&s=76" target="_blank" rel="noopener" style="background:var(--gold-soft);padding:8px 12px;border-radius:10px">🏡 Airbnb Inserat öffnen</a>
+        <a href="https://maps.google.com/?q=Strada+Comunale+Bellavista,+8,+56030+Lajatico" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.07);padding:8px 12px;border-radius:10px">📍 Google Maps</a>
+      </div>
+
+      <div class="subcard">
+        <h3>Eindrücke & Bilder der Unterkunft</h3>
+        <p class="muted" style="margin:0 0 8px">Toskanisches Landhaus-Flair in Panoramalage bei Lajatico. Über den Button unten könnt ihr zusätzliche direkte Bild-URLs aus dem Inserat speichern.</p>
+        <div class="gallery" id="lunarioGallery"></div>
+        <div class="row" style="margin-top:10px;margin-bottom:0">
+          <input id="imgUrlInput" placeholder="Bild-URL hinzufügen (https://...)" style="flex:1;font-size:13px"/>
+          <button type="button" id="addImgBtn" class="sm pri">+ Bild</button>
+        </div>
+      </div>
+
+      <div style="margin-top:14px">
+        <button id="lockNow" type="button" class="sm">🔒 App sperren</button>
       </div>
     </div>
   </section>
 
+  <!-- ROUTE -->
   <section id="p-route" class="page">
     <div class="card">
       <h2>Route & Ablauf</h2>
-      <p class="muted">Überblick über Anreise, Aufenthalt in Lajatico und Heimreise.</p>
+      <p class="muted">Reiseplan vom 15.05. bis 25.05.2027.</p>
       <div class="subcard">
         <h3>15.05.2027 – Start / Anreise</h3>
         <p class="muted" style="margin:0">Aufbruch Richtung Toskana · Zwischenstopps & entspannte Ankunft einplanen.</p>
       </div>
       <div class="subcard">
         <h3>16.05. – 24.05.2027 – Lunario (8 Nächte)</h3>
-        <p class="muted" style="margin:0">Basis in Lajatico · Tagesausflüge, Hof-/Reitzeit für Marie und glutenfreie Spots für Pippa.</p>
+        <p class="muted" style="margin:0">Basis in Lajatico (`Strada Comunale Bellavista, 8`). Ausflüge nach Volterra, San Gimignano, Siena und Florenz sowie Reiten & Genuss vor Ort.</p>
       </div>
       <div class="subcard">
         <h3>25.05.2027 – Heimreise</h3>
-        <p class="muted" style="margin:0">Check-out am Lunario und Rückfahrt.</p>
+        <p class="muted" style="margin:0">Check-out im Lunario und Rückfahrt.</p>
       </div>
     </div>
   </section>
 
-  <section id="p-exp" class="page">
+  <!-- LAJATICO -->
+  <section id="p-lajatico" class="page">
     <div class="card">
-      <h2>Ausgaben</h2>
-      <div class="row">
-        <input id="t" placeholder="Was (z. B. Abendessen)" style="flex:2"/>
-        <input id="a" type="number" step="0.01" placeholder="€" style="flex:1"/>
+      <span class="pill">Valdera · Provinz Pisa</span>
+      <h2>Lajatico & Umgebung (20 km)</h2>
+      <div class="subcard">
+        <h3>Historie & Andrea Bocelli</h3>
+        <p class="muted" style="margin:0">Lajatico liegt malerisch in den Hügeln des Valdera und hat mittelalterliche Wurzeln (ursprünglich langobardisch, später unter Einfluss von Volterra, Pisa und Florenz). Weltbekannt wurde das Dorf durch seinen berühmtesten Sohn, den Tenor <b>Andrea Bocelli</b>, der hier aufwuchs und 2006 das Freilichttheater <b>Teatro del Silenzio</b> direkt vor den Toren des Ortes mitbegründete.</p>
       </div>
-      <div class="row">
-        <select id="cat" style="flex:1">
-          <option>Essen</option>
-          <option>Unterkunft</option>
-          <option>Ausflüge</option>
-          <option>Sonstiges</option>
-        </select>
-        <select id="who" style="flex:1">
-          <option>Glatzel</option>
-          <option>Buschle</option>
-        </select>
-        <button id="add" class="pri">OK</button>
+
+      <div class="subcard">
+        <h3>Restaurants in Lajatico & Umgebung</h3>
+        <p class="muted" style="margin:0">
+          • <b>Da Nello (Lajatico):</b> Klassische toskanische Küche direkt im Ort, ideal für einen entspannten Abend.<br/>
+          • <b>La Vallata (Lajatico):</b> Bodenständige Trattoria mit regionalen Gerichten und schönem Blick ins Tal.<br/>
+          • <b>Osteria La Sosta del Rossellino (Lajatico):</b> Gemütliches Lokal im Ortskern mit Pasta, Fleischgerichten und lokalen Weinen.<br/>
+          • <b>Ristorante Il Gallo (Orciatico, ca. 5 km):</b> Sehr beliebt für hausgemachte Pasta und Wildgerichte in den Hügeln.
+        </p>
       </div>
-      <div id="sum" class="muted" style="margin-top:8px"></div>
-      <div id="list" style="margin-top:8px"></div>
+
+      <div class="subcard">
+        <h3>Supermärkte & Einkaufen (Umkreis 20 km)</h3>
+        <p class="muted" style="margin:0">
+          • <b>Alimentari & Minimarket im Ortskern Lajatico:</b> Für frisches Brot, Obst, Käse und den täglichen Bedarf.<br/>
+          • <b>Conad / Coop in Peccioli & Terricciola (ca. 10–13 km):</b> Gut sortierte Supermärkte mit Frischetheke und meist eigener <i>Senza-Glutine</i>-Ecke.<br/>
+          • <b>Coop & Lidl in Ponsacco / Pontedera (ca. 18–20 km):</b> Große Vollsortimenter für den kompletten Wocheneinkauf und große Auswahl an glutenfreien Produkten.
+        </p>
+      </div>
+
+      <div class="subcard">
+        <h3>🐎 Reitmöglichkeiten in der Umgebung</h3>
+        <p class="muted" style="margin:0">
+          • <b>Centro Ippico Valdera / Höfe rund um Lajatico & Peccioli:</b> Geführte Ausritte durch Weinberge, Olivenhaine und Zypressenalleen (für Anfänger und Fortgeschrittene).<br/>
+          • <b>Agriturismi mit Pferden (Raum Volterra / Montaione, ca. 15–20 km):</b> Viele Landgüter bieten Reitstunden auf dem Platz oder 1–2-stündige Panorama-Ausritte an – am besten 2–3 Tage vorher telefonisch oder per WhatsApp reservieren.
+        </p>
+      </div>
     </div>
   </section>
 
+  <!-- AUSFLÜGE -->
   <section id="p-trips" class="page">
     <div class="card">
-      <h2>Ausflüge</h2>
-      <p class="muted">Ziele rund um Lajatico und Ideen für unterwegs.</p>
+      <h2>Ausflüge & Tagestrips</h2>
+      <p class="muted">Halbtags- und Ganztagestouren ab Lajatico mit dem Auto.</p>
+
       <div class="subcard">
-        <h3>Siena</h3>
-        <p class="muted" style="margin:0">Piazza del Campo, Altstadtbummel und entspannte Pausen.</p>
+        <h3>1. Halbtagestrip: Volterra (ca. 25 Min. Fahrt)</h3>
+        <p class="muted" style="margin:0 0 6px"><b>Sehenswürdigkeiten:</b> Piazza dei Priori, Römisches Theater, etruskisches Museum Guarnacci, Stadtmauer & Alabaster-Werkstätten.</p>
+        <p class="muted" style="margin:0"><b>Restaurant-Tipps:</b> <i>Osteria Fornelli</i> (klein, authentisch, reservieren) oder <i>Trattoria Albana</i> für klassische toskanische Pasta.</p>
       </div>
+
       <div class="subcard">
-        <h3>Florenz</h3>
-        <p class="muted" style="margin:0">Historisches Zentrum, Brücken und Tagesausflug mit guter Planung.</p>
+        <h3>2. Ausflug: San Gimignano (ca. 45 Min. Fahrt)</h3>
+        <p class="muted" style="margin:0 0 6px"><b>Sehenswürdigkeiten:</b> Die mittelalterlichen Geschlechtertürme, Piazza della Cisterna, Torre Grossa (bester Rundblick) und Vernaccia-Weinverkostung.</p>
+        <p class="muted" style="margin:0"><b>Restaurant- & Eis-Tipps:</b> <i>Gelateria Dondoli</i> an der Piazza della Cisterna (Weltmeister-Eis, auch glutenfreie Sorten/Becher) sowie <i>Cum Quibus</i> oder <i>Osteria delle Catene</i>.</p>
       </div>
+
       <div class="subcard">
-        <h3>Volterra</h3>
-        <p class="muted" style="margin:0">Nahe Lajatico gelegen · Altstadt, Aussichtspunkte und Alabaster-Handwerk.</p>
+        <h3>3. Tagestrip mit dem Auto: Siena (ca. 1 Std. 15 Min.)</h3>
+        <p class="muted" style="margin:0 0 6px"><b>Sehenswürdigkeiten:</b> Muschelförmige Piazza del Campo, Torre del Mangia, der prachtvolle Dom von Siena (Duomo) und Bummel durch die Contrade-Gassen. Parken z. B. am <i>Parcheggio Il Campo</i> oder <i>Santa Caterina</i>.</p>
+        <p class="muted" style="margin:0"><b>Restaurant-Tipps:</b> <i>Osteria Le Logge</i> (Traditionshaus nahe Piazza del Campo) oder <i>La Taverna di San Giuseppe</i> (historische Gewölbekeller).</p>
       </div>
+
+      <div class="subcard">
+        <h3>4. Tagestrip mit dem Auto: Florenz (ca. 1 Std. 15 Min.)</h3>
+        <p class="muted" style="margin:0 0 6px"><b>Tipp zur Anreise:</b> Entweder Parkhaus am Rand (z. B. <i>Villa Costanza</i> direkt an der Autobahn A1 mit direkter Straßenbahn T1 ins Zentrum) oder Zug ab Pontedera (entspannt ohne ZTL-Fahrverbotszonen!).<br/><b>Sehenswürdigkeiten:</b> Ponte Vecchio, Dom Santa Maria del Fiore, Piazza della Signoria, Uffizien & Sonnenuntergang am Piazzale Michelangelo.</p>
+        <p class="muted" style="margin:0"><b>Restaurant-Tipps:</b> <i>Trattoria Zà Zà</i> am Mercato Centrale, <i>Il Latini</i> oder glutenfreie Spezialitäten bei <i>Starbene Senza Glutine</i> / <i>Ciro and Sons</i>.</p>
+      </div>
+
       <div class="subcard">
         <h3>Eigene Ausflugsideen & Notizen</h3>
-        <textarea id="tripNotes" placeholder="Hier Ideen, Zeiten oder Tipps eintragen..."></textarea>
+        <textarea id="tripNotes" placeholder="Hier eigene Ideen, Parkplätze oder Reservierungen eintragen..."></textarea>
         <button id="saveTrips" class="pri sm" style="margin-top:8px">Notizen speichern</button>
         <span id="tripSaved" class="muted" style="margin-left:8px"></span>
       </div>
     </div>
   </section>
 
-  <section id="p-spec" class="page">
+  <!-- STRETTAMENTE SENZA GLUTINE -->
+  <section id="p-gluten" class="page">
     <div class="card">
-      <h2>Marie & Pippa</h2>
+      <span class="pill">Zöliakie-Guide Italien</span>
+      <h2>Strettamente senza glutine</h2>
+      <p class="muted">Italien gehört zu den besten Reiseländern für Menschen mit Zöliakie: Das Bewusstsein in Gastronomie, Apotheken und Supermärkten ist sehr hoch.</p>
+
       <div class="subcard">
-        <h3>Marie – Reiten & Höfe</h3>
-        <p class="muted" style="margin:0">Reitstunden, Pferdehöfe und tiernahe Ausflüge in der Umgebung von Lajatico.</p>
+        <h3>Welche Siegel & Kennzeichnungen gibt es?</h3>
+        <p class="muted" style="margin:0">
+          • <b>Spiga Barrata (Durchgestrichene Ähre):</b> Das offizielle Zöliakie-Symbol – garantiert unter 20 ppm Gluten.<br/>
+          • <b>AIC (Associazione Italiana Celiachia):</b> Restaurants, Eisdielen und Hotels mit dem Aufkleber <i>„Alimentazione Fuori Casa – AIC“</i> sind geschult und arbeiten streng getrennt gegen Kontamination.<br/>
+          • <b>Senza Glutine / Prodotto erogabile:</b> Kennzeichnung auf Verpackungen und in Apotheken.
+        </p>
       </div>
+
       <div class="subcard">
-        <h3>Pippa – Senza glutine (glutenfrei)</h3>
-        <p class="muted" style="margin:0 0 8px">In Italien ist <b>„senza glutine“</b> weit verbreitet. Vor Ort nach zertifizierten Angeboten und getrennter Zubereitung fragen.</p>
-        <p class="muted" style="margin:0"><b>Wichtige Phrasen:</b><br/>• „È possibile avere qualcosa senza glutine?“ (Ist etwas glutenfrei möglich?)<br/>• „Celiachia / senza glutine, per favore.“ (Zöliakie / glutenfrei, bitte.)</p>
+        <h3>Wo kann man glutenfreie Waren kaufen?</h3>
+        <p class="muted" style="margin:0">
+          • <b>Farmacia (Apotheke):</b> Fast jede italienische Apotheke führt ein großes Sortiment an Brot, Pasta, Keksen, Mehl und Snacks – oft von Marken wie <i>Schär</i>, <i>Nutrifree</i> oder <i>BiAglut</i>.<br/>
+          • <b>Supermärkte (Coop, Conad, Esselunga, Lidl):</b> Haben fast immer ein eigenes Regal mit der Aufschrift <i>„Senza Glutine“</i>.
+        </p>
       </div>
-    </div>
-  </section>
-</main>
 
-<nav>
-  <button class="on" data-p="start">Start</button>
-  <button data-p="route">Route</button>
-  <button data-p="exp">Ausgaben</button>
-  <button data-p="trips">Ausflüge</button>
-  <button data-p="spec">Marie/Pippa</button>
-</nav>
-
-<script>
-const PASS="Toskana2027",BIO_K="gb27_bio",EXP_K="gb27_exp",TRIP_K="gb27_trips";
-const lock=document.getElementById("lock"),pw=document.getElementById("pw"),err=document.getElementById("err"),bioBtn=document.getElementById("bio");
-document.getElementById("eye").onclick=()=>pw.type=pw.type==="password"?"text":"password";
-document.getElementById("lockNow").onclick=()=>{pw.value="";lock.style.display="flex"};
-
-async function regBio(){
-  if(!window.PublicKeyCredential)return;
-  try{
-    const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(16)),rp:{name:"GB 2027"},user:{id:crypto.getRandomValues(new Uint8Array(8)),name:"gb",displayName:"GB 2027"},pubKeyCredParams:[{alg:-7,type:"public-key"},{alg:-257,type:"public-key"}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"}}});
-    if(c&&c.rawId){localStorage.setItem(BIO_K,btoa(String.fromCharCode(...new Uint8Array(c.rawId))));bioBtn.style.display="block"}
-  }catch(e){}
-}
-bioBtn.onclick=async()=>{
-  const s=localStorage.getItem(BIO_K);if(!s)return;
-  try{
-    const id=Uint8Array.from(atob(s),x=>x.charCodeAt(0));
-    if(await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(16)),allowCredentials:[{id,type:"public-key"}],userVerification:"required"}}))lock.style.display="none";
-  }catch(e){err.textContent="Biometrie fehlgeschlagen"}
-};
-document.getElementById("go").onclick=async()=>{
-  if(pw.value.trim()===PASS){if(document.getElementById("bioSet").checked)await regBio();lock.style.display="none";err.textContent=""}
-  else err.textContent="Falsches Passwort";
-};
-if(localStorage.getItem(BIO_K)&&window.PublicKeyCredential)bioBtn.style.display="block";
-
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll("nav button,.page").forEach(x=>x.classList.remove("on"));
-  b.classList.add("on");document.getElementById("p-"+b.dataset.p).classList.add("on");
-});
-
-const getE=()=>JSON.parse(localStorage.getItem(EXP_K)||"[]");
-const saveE=(e)=>localStorage.setItem(EXP_K,JSON.stringify(e));
-function drawE(){
-  const e=getE();let g=0,bu=0;
-  e.forEach(x=>x.who==="Glatzel"?g+=x.a:bu+=x.a);
-  const d=g-(g+bu)/2;
-  document.getElementById("sum").textContent=`Gesamt ${(g+bu).toFixed(2)} € · `+(d>.01?`Buschle schuldet Glatzel ${d.toFixed(2)} €`:d<-.01?`Glatzel schuldet Buschle ${(-d).toFixed(2)} €`:"Ausgeglichen");
-  document.getElementById("list").innerHTML=e.length?e.map((x,i)=>`
-    <div class="item">
-      <div>
-        <div><b>${x.t}</b> · ${x.a.toFixed(2)} €</div>
-        <div class="muted">${x.cat||"Sonstiges"} · ${x.who}</div>
+      <div class="subcard">
+        <h3>Situation in Restaurants & Eisdielen</h3>
+        <p class="muted" style="margin:0">
+          • Viele Pizzerien und Trattorien bieten glutenfreie Pasta (<i>pasta senza glutine</i>) oder eigene glutenfreie Pizza-Böden an.<br/>
+          • <b>Wichtig:</b> Immer vorab dazusagen, dass es sich um <b>Zöliakie (Celiachia)</b> handelt und nicht nur um eine Vorliebe, damit auf getrennte Töpfe, Schneidebretter und Backbleche geachtet wird.<br/>
+          • In Eisdielen (<i>Gelaterie</i>) immer nach einem neuen sauberen Eislöffel und einem Becher (<i>coppetta</i>) fragen, falls keine glutenfreien Waffeln (<i>coni senza glutine</i>) vorhanden sind.
+        </p>
       </div>
-      <button type="button" class="sm" onclick="delE(${i})">🗑</button>
-    </div>
-  `).join(""):`<p class="muted">Noch keine Ausgaben eingetragen.</p>`;
-}
-window.delE=(i)=>{const e=getE();e.splice(i,1);saveE(e);drawE();};
-document.getElementById("add").onclick=()=>{
-  const t=document.getElementById("t").value.trim(),a=parseFloat(document.getElementById("a").value);
-  if(!t||isNaN(a))return;
-  const e=getE();
-  e.unshift({t,a,cat:document.getElementById("cat").value,who:document.getElementById("who").value});
-  saveE(e);
-  document.getElementById("t").value="";
-  document.getElementById("a").value="";
-  drawE();
-};
-drawE();
 
-const tripInput=document.getElementById("tripNotes");
-tripInput.value=localStorage.getItem(TRIP_K)||"";
-document.getElementById("saveTrips").onclick=()=>{
-  localStorage.setItem(TRIP_K,tripInput.value);
-  const el=document.getElementById("tripSaved");
-  el.textContent="Gespeichert";
-  setTimeout(()=>el.textContent="",1500);
-};
-
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js');
-}
-</script>
-</body>
-</html>
+      <div class="subcard">
+        <h3>🇮🇹 Wichtige Sätze auf Italienisch</h3>
+        <p class="muted" style="margin:0">
+          • <b>„Mia figlia è celiaca e non può mangiare assolutamente glutine. Cosa potet
