@@ -29,7 +29,7 @@ button{cursor:pointer}button.pri{background:linear-gradient(135deg,#f0c563,#d9a3
 .page{display:none;animation:fadeIn .22s ease}.page.on{display:block}
 @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 a{color:var(--gold);text-decoration:none;font-weight:500}
-.hero{position:relative;overflow:hidden;border-radius:24px;margin:14px;border:1px solid var(--border);background:linear-gradient(180deg,rgba(10,12,16,0.22) 0%,rgba(10,12,16,0.92) 76%),url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;padding:24px 18px 18px;box-shadow:0 16px 40px rgba(0,0,0,0.45)}
+.hero{position:relative;overflow:hidden;border-radius:24px;margin:14px;border:1px solid var(--border);background:linear-gradient(180deg,rgba(10,12,16,0.22) 0%,rgba(10,12,16,0.92) 76%),url('image.jpg') center/cover no-repeat;padding:24px 18px 18px;box-shadow:0 16px 40px rgba(0,0,0,0.45)}
 .cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
 .cd-box{background:rgba(15,17,22,0.8);backdrop-filter:blur(12px);border:1px solid rgba(229,181,75,0.35);border-radius:16px;padding:10px 4px;text-align:center}
 .cd-num{font-size:22px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
@@ -61,7 +61,7 @@ nav button.on{color:var(--gold);background:rgba(229,181,75,0.14)}
     <p class="muted">Passwort eingeben oder Biometrie nutzen.</p>
     <div class="row"><input id="pw" type="password" placeholder="Passwort" style="flex:1"/><button id="eye" type="button">👁</button></div>
     <div id="err" style="color:#ff6b6b;font-size:13px;min-height:18px"></div>
-    <button id="go" type="button" class="pri" style="width:100%">Entsperren</button>
+    <button id="go" type="button" class="pri" style="width:100%">Urlaub Starten</button>
     <button id="bio" type="button" style="display:none;width:100%;margin-top:8px">👆 Biometrie</button>
     <label style="display:flex;gap:6px;margin-top:10px;font-size:13px;color:var(--muted)"><input id="bioSet" type="checkbox"/> Biometrie aktivieren</label>
   </div>
@@ -92,7 +92,7 @@ nav button.on{color:var(--gold);background:rgba(229,181,75,0.14)}
       <button type="button" class="topic-tile" data-jump="lajatico" style="background:url('laja.png') center/cover"><span>Dorf, Wein & Reiten</span><strong>Lajatico</strong></button>
       <button type="button" class="topic-tile" data-jump="trips" style="background:url('Volterra.jpg') center/cover"><span>Karte & Städttrips</span><strong>Ausflüge</strong></button>
       <button type="button" class="topic-tile" data-jump="cal" style="background:url('san.jpg') center/cover"><span>Gemeinsamer Plan</span><strong>Reise-Kalender</strong></button>
-      <button type="button" class="topic-tile" data-jump="gluten" style="background:url('pasta.jpg') center/cover"><span>Zöliakie-Guide</span><strong>Senza Glutine</strong></button>
+      <button type="button" class="topic-tile" data-jump="gluten" style="background:url('pasta.jpg') center/cover"><span>Zöliakie-Guide</span><strong>Strictamente Senza Glutine</strong></button>
       <button type="button" class="topic-tile" data-jump="weather" style="background:url('sol.jpg') center/cover"><span>Klima & Vorhersage</span><strong>Wetter Toskana</strong></button>
       <button type="button" class="topic-tile" data-jump="exp" style="background:url('pesci.jpg') center/cover"><span>% Teilung & Saldo</span><strong>Ausgaben</strong></button>
     </div>
