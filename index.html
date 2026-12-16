@@ -495,6 +495,8 @@ loadWeather();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
 </script>
+  
+
   <script>
 (function () {
   const btn = document.getElementById('shareAppBtn');
@@ -504,14 +506,13 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').cat
   btn.addEventListener('click', async () => {
     const shareData = {
       title: 'Glatzel - Buschle Urlaub 2027',
-      text: 'Unsere Toskana-Reise-App (im Browser öffnen und „Zum Home-Bildschirm / Startbildschirm hinzufügen“ wählen):',
-      url: 'https://dobu8.github.io/urlaub-toskana/'
+      text: 'Unsere Reise-App für die Toskana (15.05. – 25.05.2027).'
     };
 
     if (navigator.share) {
       try {
         await navigator.share(shareData);
-        if (msg) msg.textContent = 'Teilen-Menü geöffnet – Tipp: Im Browser „Zum Home-Bildschirm“ wählen.';
+        if (msg) msg.textContent = 'Teilen-Menü geöffnet.';
       } catch (err) {
         if (msg && err && err.name !== 'AbortError') {
           msg.textContent = 'Teilen konnte nicht gestartet werden.';
@@ -519,11 +520,9 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').cat
       }
     } else if (navigator.clipboard) {
       try {
-        await navigator.clipboard.writeText(shareData.url);
-        if (msg) msg.textContent = 'App-Link kopiert – im Browser „Zum Home-Bildschirm“ wählen.';
-      } catch (err) {
-        if (msg) msg.textContent = shareData.url;
-      }
+        await navigator.clipboard.writeText(shareData.text);
+        if (msg) msg.textContent = 'Text in die Zwischenablage kopiert.';
+      } catch (err) {}
     }
   });
 })();
