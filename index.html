@@ -374,18 +374,6 @@ function openPage(id){
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>openPage(b.dataset.p));
 document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>openPage(b.dataset.jump));
 
-/* App teilen */
-if(document.getElementById("shareAppBtn")){
-  document.getElementById("shareAppBtn").onclick=async()=>{
-    const url=location.href,msgEl=document.getElementById("shareMsg");
-    if(navigator.share){
-      try{await navigator.share({title:"GB 2027 Toskana",text:"Unsere Reise-App für die Toskana (15.–25.05.2027)",url});return;}catch(e){}
-    }
-    try{await navigator.clipboard.writeText(url);if(msgEl)msgEl.textContent="Link in die Zwischenablage kopiert: "+url;}
-    catch(e){if(msgEl)msgEl.textContent=url;}
-  };
-}
-
 /* Countdown bis 15.05.2027 08:00 */
 const targetDate=new Date("2027-05-15T08:00:00").getTime();
 function updateCountdown(){
