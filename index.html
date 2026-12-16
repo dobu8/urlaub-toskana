@@ -490,10 +490,13 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').cat
   const msg = document.getElementById('shareMsg');
   if (!btn) return;
 
+  const appUrl = 'https://dobu8.github.io/urlaub-toskana/';
+  const shareText = `Unsere Reise-App für die Toskana (15.05. – 25.05.2027): ${appUrl}`;
+
   btn.addEventListener('click', async () => {
     const shareData = {
       title: 'GB 2027 Toskana',
-      text: 'Unsere Reise-App für die Toskana (15.05. – 25.05.2027).'
+      text: shareText
     };
 
     if (navigator.share) {
@@ -507,13 +510,14 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').cat
       }
     } else if (navigator.clipboard) {
       try {
-        await navigator.clipboard.writeText(shareData.text);
-        if (msg) msg.textContent = 'Text in die Zwischenablage kopiert.';
+        await navigator.clipboard.writeText(shareText);
+        if (msg) msg.textContent = 'Text und Link in die Zwischenablage kopiert.';
       } catch (err) {}
     }
   });
 })();
   </script>
+  
   
 </body>
 </html>
