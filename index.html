@@ -31,7 +31,9 @@ button{cursor:pointer}button.pri{background:linear-gradient(135deg,#f0c563,#d9a3
 .page{display:none;animation:fadeIn .22s ease}.page.on{display:block}
 @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 a{color:var(--gold);text-decoration:none;font-weight:500}
-.hero{position:relative;overflow:hidden;border-radius:24px;margin:14px;border:1px solid var(--border);background:linear-gradient(180deg,rgba(10,12,16,0.22) 0%,rgba(10,12,16,0.92) 76%);padding:24px 18px 18px;box-shadow:0 16px 40px rgba(0,0,0,0.45)}
+.hero{position:relative;overflow:hidden;border-radius:24px;margin:14px;border:1px solid var(--border);background:#0c0e13;color:#f5f7fa;padding:24px 18px 18px;box-shadow:0 16px 40px rgba(0,0,0,0.45)}
+.hero h1,.hero p{color:#f5f7fa}
+  
 .cd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
 .cd-box{background:rgba(15,17,22,0.8);backdrop-filter:blur(12px);border:1px solid rgba(229,181,75,0.35);border-radius:16px;padding:10px 4px;text-align:center}
 .cd-num{font-size:22px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
@@ -53,6 +55,8 @@ nav::-webkit-scrollbar{display:none}
 nav button{flex:1 0 auto;min-width:64px;border:0;background:none;color:var(--muted);font-size:11px;font-weight:600;padding:8px 6px;border-radius:12px}
 nav button.on{color:var(--gold);background:rgba(229,181,75,0.14)}
 #lock{position:fixed;inset:0;z-index:99;background:#090a0d;display:flex;align-items:center;justify-content:center;padding:16px}
+body{margin:0;min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;background:#050608;color:#f5f7fa;padding-bottom:calc(84px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+  
 </style>
 </head>
 <body>
