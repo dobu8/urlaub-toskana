@@ -623,152 +623,26 @@ drawE();
 
   
   /* Routenkarte & Live-Standort (ohne Google-Account) */
-let routeMapInstance = null;
-let routeBounds = null;
-let userMarker = null;
-let userAccuracyCircle = null;
-let watchId = null;
-
-const routeStops = [
-  { name: "Start: Heidelberg", coords: [49.3988, 8.6724], info: "Abfahrt" },
-  { name: "Bellavista Swiss Quality Hotel", coords: [46.1277, 8.8186], info: "Gambarogno · 15.05.–16.05.2027" },
-  { name: "Lunario (Lajatico)", coords: [43.4714, 10.7289], info: "Lajatico · 16.05.–24.05.2027" },
-  { name: "Hotel Lac (Melide)", coords: [45.9536, 8.9519], info: "Melide · 24.05.–25.05.2027" }
-];
-
-function initRouteMap() {
-  const el = document.getElementById("routeMap");
-  if (!el || typeof L === "undefined" || routeMapInstance) return;
-
-  routeMapInstance = L.map("routeMap", { zoomControl: true });
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 19,
-    attribution: "&copy; OpenStreetMap"
-  }).addTo(routeMapInstance);
-
-  const latLngs = [];
-  routeStops.forEach((stop) => {
-    latLngs.push(stop.coords);
-    L.circleMarker(stop.coords, {
-      radius: 7,
-      color: "#111",
-      weight: 2,
-      fillColor: "#e5b54b",
-      fillOpacity: 1
-    })
-      .addTo(routeMapInstance)
-      .bindPopup(`<b>${stop.name}</b><br>${stop.info}`);
-  });
-
-  // Verbindungsstrecke inkl. Rückweg nach Heidelberg
-  const loopCoords = [...latLngs, routeStops[0].coords];
-  L.polyline(loopCoords, {
-    color: "#e5b54b",
-    weight: 3,
-    dashArray: "6,6",
-    opacity: 0.9
-  }).addTo(routeMapInstance);
-
-  routeBounds = L.latLngBounds(latLngs);
-  routeMapInstance.fitBounds(routeBounds, { padding: [28, 28] });
+/* Google Maps Einbettung */
+const gMapFrame = document.getElementById("googleRouteMap");
+function setGoogleMapQuery(query) {
+  if (!gMapFrame) return;
+  gMapFrame.src = `https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;
 }
 
-function fitAllRouteStops() {
-  initRouteMap();
-  if (routeMapInstance && routeBounds) {
-    routeMapInstance.invalidateSize();
-    routeMapInstance.fitBounds(routeBounds, { padding: [28, 28] });
-  }
+if (document.getElementById("mapStopHeidelberg")) {
+  document.getElementById("mapStopHeidelberg").onclick = () => setGoogleMapQuery("Heidelberg");
+}
+if (document.getElementById("mapStopBellavista")) {
+  document.getElementById("mapStopBellavista").onclick = () => setGoogleMapQuery("Bellavista Swiss Quality Hotel Gambarogno");
+}
+if (document.getElementById("mapStopLunario")) {
+  document.getElementById("mapStopLunario").onclick = () => setGoogleMapQuery("Lunario Lajatico");
+}
+if (document.getElementById("mapStopMelide")) {
+  document.getElementById("mapStopMelide").onclick = () => setGoogleMapQuery("Hotel Lac Melide");
 }
 
-function startLiveLocation(centerOnUser = false) {
-  initRouteMap();
-  const statusEl = document.getElementById("liveLocationStatus");
-  if (!navigator.geolocation) {
-    if (statusEl) statusEl.textContent = "Standortbestimmung wird von diesem Browser nicht unterstützt.";
-    return;
-  }
-  if (statusEl) statusEl.textContent = "Suche aktuellen Standort...";
-
-  if (watchId !== null) {
-    navigator.geolocation.clearWatch(watchId);
-  }
-
-  watchId = navigator.geolocation.watchPosition(
-    (pos) => {
-      const { latitude, longitude, accuracy } = pos.coords;
-      const current = [latitude, longitude];
-      if (!routeMapInstance) return;
-
-      if (!userMarker) {
-        userMarker = L.circleMarker(current, {
-          radius: 8,
-          color: "#ffffff",
-          weight: 2.5,
-          fillColor: "#3b82f6",
-          fillOpacity: 1
-        })
-          .addTo(routeMapInstance)
-          .bindPopup("Aktueller Standort");
-      } else {
-        userMarker.setLatLng(current);
-      }
-
-      if (!userAccuracyCircle) {
-        userAccuracyCircle = L.circle(current, {
-          radius: accuracy || 30,
-          color: "#3b82f6",
-          fillColor: "#3b82f6",
-          fillOpacity: 0.15,
-          weight: 1
-        }).addTo(routeMapInstance);
-      } else {
-        userAccuracyCircle.setLatLng(current).setRadius(accuracy || 30);
-      }
-
-      if (centerOnUser) {
-        routeMapInstance.setView(current, Math.max(routeMapInstance.getZoom(), 11));
-      }
-      if (statusEl) {
-        statusEl.textContent = `Live-Standort aktiv (±${Math.round(accuracy)} m) · ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
-      }
-    },
-    (err) => {
-      if (statusEl) {
-        statusEl.textContent =
-          err.code === 1
-            ? "Standortfreigabe abgelehnt – bitte Standortzugriff im Browser erlauben."
-            : "Aktueller Standort konnte aktuell nicht ermittelt werden.";
-      }
-    },
-    { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 }
-  );
-}
-
-const origOpenPage = typeof openPage === "function" ? openPage : null;
-if (origOpenPage) {
-  window.openPage = function (id) {
-    origOpenPage(id);
-    if (id === "route") {
-      setTimeout(() => {
-        initRouteMap();
-        if (routeMapInstance) {
-          routeMapInstance.invalidateSize();
-          if (!userMarker && routeBounds) {
-            routeMapInstance.fitBounds(routeBounds, { padding: [28, 28] });
-          }
-        }
-        startLiveLocation(false);
-      }, 80);
-    }
-  };
-}
-
-if (document.getElementById("centerRouteBtn")) {
-  document.getElementById("centerRouteBtn").onclick = fitAllRouteStops;
-}
-if (document.getElementById("locateMeBtn")) {
-  document.getElementById("locateMeBtn").onclick = () => startLiveLocation(true);
 }
 
   </script>
