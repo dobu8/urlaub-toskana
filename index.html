@@ -474,7 +474,8 @@ function syncPct(){
 }
 if(pctGInput)pctGInput.oninput=syncPct;
 
-const getE=()=>JSON.parse(localStorage.getItem(EXP_K)||"[]"),saveE=(e)=>localStorage.setItem(EXP_K,JSON.stringify(e));
+  
+  const getE=()=>JSON.parse(localStorage.getItem(EXP_K)||"[]"),saveE=(e)=>localStorage.setItem(EXP_K,JSON.stringify(e));
 function drawE(){
   const e=getE();let paidG=0,paidB=0,shareG=0,shareB=0;
   e.forEach(x=>{const pG=(typeof x.pG==="number"&&!isNaN(x.pG))?x.pG:50,sG=x.a*(pG/100);shareG+=sG;shareB+=x.a-sG;if(x.who==="Glatzel")paidG+=x.a;else paidB+=x.a});
@@ -489,11 +490,11 @@ window.delE=(i)=>{const e=getE();e.splice(i,1);saveE(e);drawE()};
 if(document.getElementById("add"))document.getElementById("add").onclick=()=>{
   const t=document.getElementById("t").value.trim(),a=parseFloat(document.getElementById("a").value);if(!t||isNaN(a)||a<=0)return;
   let pG=parseFloat(pctGInput.value);if(isNaN(pG))pG=50;pG=Math.max(0,Math.min(100,pG));
-  const e=getE();e.unshift({t,a,cat:document.getElementById("cat").value,who:document.getElementById("who").value,pG});
-  saveE(e);document.getElementById("t").value="";document.getElementById("a").value="";pctGInput.value="50";syncPct();drawE();
+  const e=getE();e.unshift({t,a,cat:document.getElementById("cat").value,who:document.getElementById("who").value,pG});saveE(e);document.getElementById("t").value="";document.getElementById("a").value="";pctGInput.value="50";syncPct();drawE();
 };
 drawE();
 
+  
 /* Notizen & Wetter */
 const tripInput=document.getElementById("tripNotes");
 if(tripInput){tripInput.value=localStorage.getItem(TRIP_K)||"";}
@@ -602,7 +603,24 @@ function syncPct(){
 if(pctGInput)pctGInput.oninput=syncPct;
 
 const getE=()=>JSON.parse(localStorage.getItem(EXP_K)||"[]"),saveE=(e)=>localStorage.setItem(EXP_K,JSON.stringify(e));
-fu<script>
+function drawE(){
+  const e=getE();let paidG=0,paidB=0,shareG=0,shareB=0;
+  e.forEach(x=>{const pG=(typeof x.pG==="number"&&!isNaN(x.pG))?x.pG:50,sG=x.a*(pG/100);shareG+=sG;shareB+=x.a-sG;if(x.who==="Glatzel")paidG+=x.a;else paidB+=x.a});
+  const diff=paidG-shareG;
+  if(document.getElementById("totAll"))document.getElementById("totAll").textContent=`${(paidG+paidB).toFixed(2)} €`;
+  if(document.getElementById("shareG"))document.getElementById("shareG").textContent=`${shareG.toFixed(2)} €`;
+  if(document.getElementById("shareB"))document.getElementById("shareB").textContent=`${shareB.toFixed(2)} €`;
+  if(document.getElementById("sum"))document.getElementById("sum").textContent=diff>0.01?`Buschle schuldet Glatzel ${diff.toFixed(2)} €`:diff<-0.01?`Glatzel schuldet Buschle ${(-diff).toFixed(2)} €`:"Ausgeglichen (0,00 €)";
+  if(document.getElementById("list"))document.getElementById("list").innerHTML=e.length?e.map((x,i)=>{const pG=(typeof x.pG==="number"&&!isNaN(x.pG))?x.pG:50;return`<div class="item"><div><div><b>${x.t}</b> · ${x.a.toFixed(2)} €</div><div class="muted">${x.cat||"Sonstiges"} · Bezahlt: ${x.who} · Teilung ${pG}% / ${100-pG}%</div></div><button type="button" class="sm" onclick="delE(${i})">🗑</button></div>`}).join(""):`<p class="muted">Noch keine Ausgaben eingetragen.</p>`;
+}
+window.delE=(i)=>{const e=getE();e.splice(i,1);saveE(e);drawE()};
+if(document.getElementById("add"))document.getElementById("add").onclick=()=>{
+  const t=document.getElementById("t").value.trim(),a=parseFloat(document.getElementById("a").value);if(!t||isNaN(a)||a<=0)return;
+  let pG=parseFloat(pctGInput.value);if(isNaN(pG))pG=50;pG=Math.max(0,Math.min(100,pG));
+  const e=getE();e.unshift({t,a,cat:document.getElementById("cat").value,who:document.getElementById("who").value,pG});saveE(e);document.getElementById("t").value="";document.getElementById("a").value="";pctGInput.value="50";syncPct();drawE();
+};
+drawE();
+
   
   /* Routenkarte & Live-Standort (ohne Google-Account) */
 let routeMapInstance = null;
