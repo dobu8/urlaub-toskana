@@ -683,6 +683,52 @@ if (document.getElementById("mapStopMelide")) {
     document.getElementById("mapStopMelide").onclick = () => setGoogleMapQuery("Hotel Lac Melide");
   }
 </script>
+/* Zurück-Button auf allen Unterseiten automatisch oben einblenden */
+(function () {
+  function ensureBackToHomeButtons() {
+    const pages = document.querySelectorAll("section.page");
+    pages.forEach((sec) => {
+      // Hauptseite selbst auslassen (meist id="p-start" oder "p-home")
+      if (sec.id === "p-start" || sec.id === "p-home") return;
+      if (sec.querySelector(".back-home-btn")) return;
+
+      const card = sec.querySelector(".card") || sec;
+      const bar = document.createElement("div");
+      bar.className = "back-home-wrap";
+      bar.style.cssText = "display:flex;justify-content:flex-start;margin-bottom:10px;";
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sm back-home-btn";
+      btn.textContent = "← Hauptseite";
+      btn.onclick = () => {
+        if (typeof openPage === "function") {
+          openPage("start");
+        } else {
+          const homeNav = document.querySelector('nav button[data-p="start"], nav button[data-p="home"]');
+          if (homeNav) homeNav.click();
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      bar.appendChild(btn);
+      card.insertBefore(bar, card.firstChild);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", ensureBackToHomeButtons);
+  if (document.readyState !== "loading") ensureBackToHomeButtons();
+
+  // Falls openPage() in deiner App existiert, nach jedem Seitenwechsel kurz prüfen
+  if (typeof window.openPage === "function") {
+    const origOpenPage = window.openPage;
+    window.openPage = function (...args) {
+      const res = origOpenPage.apply(this, args);
+      ensureBackToHomeButtons();
+      return res;
+    };
+  }
+})();
 
 </body>
 </html>
