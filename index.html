@@ -143,32 +143,56 @@ body{margin:0;min-height:100vh;min-height:100dvh;font-family:-apple-system,Blink
       </div>
         </div>
           
-      
-  </section>
+      <section id="p-route" class="page">
+  <div class="card">
+    <h2>Route, Anfahrt & Verkehr</h2>
+    <p class="muted">15.05. Start · 16.–24.05. Lunario (8 Nächte) · 24.–25.05. Hotel Lac · 25.05. Heimreise</p>
 
-  <section id="p-route" class="page">
-    <div class="card">
-      <h2>Route, Anfahrt & Verkehr</h2>
-      <p class="muted">15.05. Start · 16.–24.05. Lunario (8 Nächte) · 25.05. Heimreise</p>
-      <div class="subcard">
-        <h3>Anfahrtsweg nach Lajatico</h3>
-        <p class="muted" style="margin:0 0 8px">Über die Alpen / Schweiz (Gotthard oder San Bernardino) bzw. Österreich (Brenner) Richtung Norditalien, weiter über Parma / La Spezia oder Bologna / Florenz Richtung Pisa / Pontedera und von dort über die Landstraßen (SP/SR) hinauf nach <b>Strada Comunale Bellavista, 8, 56030 Lajatico</b>.</p>
-        <div class="map-box">
-          <div class="muted" style="font-size:12px;color:var(--gold)">Routenkorridor: Start → A1 / A15 / FI-PI-LI → Lajatico</div>
-          <p class="muted" style="margin:6px 0 8px;font-size:13px">1. Alpenquerung & Autobahn in Italien<br/>2. Richtung Pisa / Pontedera bzw. Volterra<br/>3. Panoramastraße nach Lajatico (Lunario)</p>
-          <a href="https://www.google.com/maps/dir/?api=1&destination=Strada+Comunale+Bellavista,+8,+56030+Lajatico,+Italy" target="_blank" rel="noopener">🧭 Live-Route in Google Maps starten</a>
+    <div class="subcard">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <h3 style="margin:0">Interaktive Routenkarte & Live-Standort</h3>
+        <div style="display:flex;gap:6px">
+          <button type="button" id="centerRouteBtn" class="sm">🗺️ Gesamtroutensicht</button>
+          <button type="button" id="locateMeBtn" class="sm pri">📍 Mein Standort</button>
         </div>
       </div>
-      <div class="subcard">
-        <h3>Verkehrsmeldungen & Hinweise auf der Route</h3>
-        <p class="muted" style="margin:0 0 8px">Auf der Anfahrt in die Toskana sind vor allem Baustellen und Spurwechsel auf den Autobahnen, Wochenende-Verkehr sowie kurvige Landstraßen rund um Lajatico und Volterra typisch. Vor Abfahrt aktuelle Staus und Sperrungen prüfen:</p>
-        <div class="row" style="flex-wrap:wrap;margin-bottom:0">
-          <a href="https://www.google.com/maps/@43.4714,10.7289,9z/data=!5m1!1e1" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.07);padding:8px 12px;border-radius:10px">🚦 Google Maps Verkehrsebene</a>
-          <a href="https://www.autostrade.it/it/viabilita" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.07);padding:8px 12px;border-radius:10px">🛣️ Autostrade per l'Italia</a>
-        </div>
+
+      <div id="routeMap"></div>
+      <div id="liveLocationStatus" class="live-badge">Standort wird noch nicht verfolgt – „Mein Standort“ tippen oder GPS freigeben.</div>
+
+      <div class="route-legend">
+        <span class="route-chip">🚗 Start: Heidelberg</span>
+        <span class="route-chip">🏨 15.–16.05.: Bellavista (Gambarogno)</span>
+        <span class="route-chip">🏡 16.–24.05.: Lunario (Lajatico)</span>
+        <span class="route-chip">🏨 24.–25.05.: Hotel Lac (Melide)</span>
+        <span class="route-chip">🔵 Live-Position</span>
       </div>
     </div>
-  </section>  <section id="p-lajatico" class="page">
+
+    <div class="subcard">
+      <h3>Anfahrtsweg nach Lajatico</h3>
+      <p class="muted" style="margin:0 0 8px">Von Heidelberg über die Schweiz / Gotthard Richtung Tessin (Bellavista / Gambarogno), weiter nach Norditalien und über Parma / La Spezia oder Florenz Richtung Pisa / Pontedera hinauf nach <b>Strada Comunale Bellavista, 8, 56030 Lajatico</b> – auf dem Rückweg über <b>Melide (Hotel Lac)</b>.</p>
+      <div class="map-box">
+        <div class="muted" style="font-size:12px;color:var(--gold)">Routenkorridor: Heidelberg → Gambarogno → Lajatico → Melide → Heidelberg</div>
+        <p class="muted" style="margin:6px 0 8px;font-size:13px">1. Start in Heidelberg & Zwischenstopp Gambarogno<br/>2. Weiterfahrt ins Lunario nach Lajatico<br/>3. Rückreise über Hotel Lac in Melide</p>
+        <a href="https://www.google.com/maps/dir/?api=1&origin=Heidelberg&destination=Heidelberg&waypoints=Bellavista+Swiss+Quality+Hotel+Gambarogno|Strada+Comunale+Bellavista,+8,+56030+Lajatico,+Italy|Hotel+Lac+Melide" target="_blank" rel="noopener">🧭 Route in Google Maps öffnen</a>
+      </div>
+    </div>
+
+    <div class="subcard">
+      <h3>Verkehrsmeldungen & Hinweise auf der Route</h3>
+      <p class="muted" style="margin:0 0 8px">Auf der Strecke sind Gotthard-/Tessin-Verkehr, Baustellen auf den Autobahnen sowie kurvige Landstraßen rund um Lajatico und Volterra typisch. Vor Abfahrt aktuelle Staus und Sperrungen prüfen:</p>
+      <div class="row" style="flex-wrap:wrap;margin-bottom:0">
+        <a href="https://www.google.com/maps/@43.4714,10.7289,9z/data=!5m1!1e1" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.07);padding:8px 12px;border-radius:10px">🚦 Google Maps Verkehrsebene</a>
+        <a href="https://www.autostrade.it/it/viabilita" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.07);padding:8px 12px;border-radius:10px">🛣️ Autostrade per l'Italia</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  
+      
+  <section id="p-lajatico" class="page">
     <div class="card">
       <span class="pill">Valdera · Toskana</span>
       <h2>Lajatico & Umgebung (20 km)</h2>
@@ -524,7 +548,157 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').cat
   });
 })();
   </script>
+  <script>
   
+  /* Routenkarte & Live-Standort (ohne Google-Account) */
+let routeMapInstance = null;
+let routeBounds = null;
+let userMarker = null;
+let userAccuracyCircle = null;
+let watchId = null;
+
+const routeStops = [
+  { name: "Start: Heidelberg", coords: [49.3988, 8.6724], info: "Abfahrt" },
+  { name: "Bellavista Swiss Quality Hotel", coords: [46.1277, 8.8186], info: "Gambarogno · 15.05.–16.05.2027" },
+  { name: "Lunario (Lajatico)", coords: [43.4714, 10.7289], info: "Lajatico · 16.05.–24.05.2027" },
+  { name: "Hotel Lac (Melide)", coords: [45.9536, 8.9519], info: "Melide · 24.05.–25.05.2027" }
+];
+
+function initRouteMap() {
+  const el = document.getElementById("routeMap");
+  if (!el || typeof L === "undefined" || routeMapInstance) return;
+
+  routeMapInstance = L.map("routeMap", { zoomControl: true });
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap"
+  }).addTo(routeMapInstance);
+
+  const latLngs = [];
+  routeStops.forEach((stop) => {
+    latLngs.push(stop.coords);
+    L.circleMarker(stop.coords, {
+      radius: 7,
+      color: "#111",
+      weight: 2,
+      fillColor: "#e5b54b",
+      fillOpacity: 1
+    })
+      .addTo(routeMapInstance)
+      .bindPopup(`<b>${stop.name}</b><br>${stop.info}`);
+  });
+
+  // Verbindungsstrecke inkl. Rückweg nach Heidelberg
+  const loopCoords = [...latLngs, routeStops[0].coords];
+  L.polyline(loopCoords, {
+    color: "#e5b54b",
+    weight: 3,
+    dashArray: "6,6",
+    opacity: 0.9
+  }).addTo(routeMapInstance);
+
+  routeBounds = L.latLngBounds(latLngs);
+  routeMapInstance.fitBounds(routeBounds, { padding: [28, 28] });
+}
+
+function fitAllRouteStops() {
+  initRouteMap();
+  if (routeMapInstance && routeBounds) {
+    routeMapInstance.invalidateSize();
+    routeMapInstance.fitBounds(routeBounds, { padding: [28, 28] });
+  }
+}
+
+function startLiveLocation(centerOnUser = false) {
+  initRouteMap();
+  const statusEl = document.getElementById("liveLocationStatus");
+  if (!navigator.geolocation) {
+    if (statusEl) statusEl.textContent = "Standortbestimmung wird von diesem Browser nicht unterstützt.";
+    return;
+  }
+  if (statusEl) statusEl.textContent = "Suche aktuellen Standort...";
+
+  if (watchId !== null) {
+    navigator.geolocation.clearWatch(watchId);
+  }
+
+  watchId = navigator.geolocation.watchPosition(
+    (pos) => {
+      const { latitude, longitude, accuracy } = pos.coords;
+      const current = [latitude, longitude];
+      if (!routeMapInstance) return;
+
+      if (!userMarker) {
+        userMarker = L.circleMarker(current, {
+          radius: 8,
+          color: "#ffffff",
+          weight: 2.5,
+          fillColor: "#3b82f6",
+          fillOpacity: 1
+        })
+          .addTo(routeMapInstance)
+          .bindPopup("Aktueller Standort");
+      } else {
+        userMarker.setLatLng(current);
+      }
+
+      if (!userAccuracyCircle) {
+        userAccuracyCircle = L.circle(current, {
+          radius: accuracy || 30,
+          color: "#3b82f6",
+          fillColor: "#3b82f6",
+          fillOpacity: 0.15,
+          weight: 1
+        }).addTo(routeMapInstance);
+      } else {
+        userAccuracyCircle.setLatLng(current).setRadius(accuracy || 30);
+      }
+
+      if (centerOnUser) {
+        routeMapInstance.setView(current, Math.max(routeMapInstance.getZoom(), 11));
+      }
+      if (statusEl) {
+        statusEl.textContent = `Live-Standort aktiv (±${Math.round(accuracy)} m) · ${latitude.toFixed(4)}, ${longitude.toFixed(4)}`;
+      }
+    },
+    (err) => {
+      if (statusEl) {
+        statusEl.textContent =
+          err.code === 1
+            ? "Standortfreigabe abgelehnt – bitte Standortzugriff im Browser erlauben."
+            : "Aktueller Standort konnte aktuell nicht ermittelt werden.";
+      }
+    },
+    { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 }
+  );
+}
+
+const origOpenPage = typeof openPage === "function" ? openPage : null;
+if (origOpenPage) {
+  window.openPage = function (id) {
+    origOpenPage(id);
+    if (id === "route") {
+      setTimeout(() => {
+        initRouteMap();
+        if (routeMapInstance) {
+          routeMapInstance.invalidateSize();
+          if (!userMarker && routeBounds) {
+            routeMapInstance.fitBounds(routeBounds, { padding: [28, 28] });
+          }
+        }
+        startLiveLocation(false);
+      }, 80);
+    }
+  };
+}
+
+if (document.getElementById("centerRouteBtn")) {
+  document.getElementById("centerRouteBtn").onclick = fitAllRouteStops;
+}
+if (document.getElementById("locateMeBtn")) {
+  document.getElementById("locateMeBtn").onclick = () => startLiveLocation(true);
+}
+
   
 </body>
 </html>
