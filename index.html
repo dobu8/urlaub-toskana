@@ -514,11 +514,10 @@ loadWeather();
 
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
 </script>
-  
-  <script>
+
+<script>
 (function () {
   const btn = document.getElementById('shareAppBtn');
-  const msg = document.getElementById('shareMsg');
   if (!btn) return;
 
   const appUrl = 'https://dobu8.github.io/urlaub-toskana/';
@@ -533,22 +532,76 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').cat
     if (navigator.share) {
       try {
         await navigator.share(shareData);
-        if (msg) msg.textContent = 'Teilen-Menü geöffnet.';
-      } catch (err) {
-        if (msg && err && err.name !== 'AbortError') {
-          msg.textContent = 'Teilen konnte nicht gestartet werden.';
-        }
-      }
+      } catch (err) {}
     } else if (navigator.clipboard) {
       try {
         await navigator.clipboard.writeText(shareText);
-        if (msg) msg.textContent = 'Text und Link in die Zwischenablage kopiert.';
       } catch (err) {}
     }
   });
 })();
-  </script>
-  <script>
+</script>
+<script>
+
+/* Reiseplan-Kalender */
+const getC=()=>JSON.parse(localStorage.getItem(CAL_K)||'[{"date":"2027-05-15","place":"Anreise","title":"Start Richtung Lajatico"},{"date":"2027-05-16","place":"Lunario","title":"Ankunft & Einleben in Lajatico"}]');
+const saveC=(c)=>localStorage.setItem(CAL_K,JSON.stringify(c));
+let editIdx=null;
+function drawC(){
+  const listEl=document.getElementById("calList");if(!listEl)return;
+  const c=getC().sort((a,b)=>a.date.localeCompare(b.date));
+  listEl.innerHTML=c.length?c.map((x,i)=>`
+    <div class="subcard" style="margin-top:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div>
+          <span class="pill" style="margin-bottom:4px">📍 ${x.date} · ${x.place||"Toskana"}</span>
+          <div style="font-weight:600">${x.title}</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="sm" onclick="editC(${i})">✏️</button>
+          <button type="button" class="sm" onclick="delC(${i})">🗑</button>
+        </div>
+      </div>
+    </div>
+  `).join(""):`<p class="muted">Noch keine Kalendereinträge vorhanden.</p>`;
+}
+window.editC=(i)=>{
+  const c=getC().sort((a,b)=>a.date.localeCompare(b.date)),item=c[i];if(!item)return;
+  document.getElementById("calDate").value=item.date;
+  document.getElementById("calPlace").value=item.place||"";
+  document.getElementById("calTitle").value=item.title||"";
+  editIdx=i;
+  document.getElementById("calSaveBtn").textContent="Speichern";
+};
+window.delC=(i)=>{
+  const c=getC().sort((a,b)=>a.date.localeCompare(b.date));
+  c.splice(i,1);saveC(c);drawC();
+};
+if(document.getElementById("calSaveBtn")){
+  document.getElementById("calSaveBtn").onclick=()=>{
+    const date=document.getElementById("calDate").value,place=document.getElementById("calPlace").value.trim(),title=document.getElementById("calTitle").value.trim();
+    if(!date||!title)return;
+    const c=getC().sort((a,b)=>a.date.localeCompare(b.date));
+    if(editIdx!==null&&c[editIdx]){c[editIdx]={date,place,title};editIdx=null;document.getElementById("calSaveBtn").textContent="+ Eintrag";}
+    else c.push({date,place,title});
+    saveC(c);
+    document.getElementById("calTitle").value="";
+    drawC();
+  };
+}
+drawC();
+
+/* Ausgaben-Rechner */
+const pctGInput=document.getElementById("pctG"),pctBInfo=document.getElementById("pctBInfo");
+function syncPct(){
+  if(!pctGInput||!pctBInfo)return;
+  let v=parseFloat(pctGInput.value);if(isNaN(v))v=50;v=Math.max(0,Math.min(100,v));
+  pctBInfo.textContent=`Buschle: ${(100-v).toFixed(0)} %`;
+}
+if(pctGInput)pctGInput.oninput=syncPct;
+
+const getE=()=>JSON.parse(localStorage.getItem(EXP_K)||"[]"),saveE=(e)=>localStorage.setItem(EXP_K,JSON.stringify(e));
+fu<script>
   
   /* Routenkarte & Live-Standort (ohne Google-Account) */
 let routeMapInstance = null;
