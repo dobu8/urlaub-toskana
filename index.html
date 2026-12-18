@@ -792,33 +792,194 @@ if (document.getElementById("mapStopMelide")) {
   }, { passive: true });
 })();
 </script>
+  <script>
+/* Zurück-Button + Submenü oben in einer sticky Leiste bündeln */
+(function () {
+  function findSubnavInPage(sec) {
+    const known = sec.querySelector(
+      ".tabs, .subnav, .sub-nav, .seg, .segmented, .pills, .pillbar, [role='tablist']"
+    );
+    if (known && !known.closest("nav:not(.subnav)")) return known;
+
+    const groups = Array.from(sec.querySelectorAll("div, nav"));
+    return groups.find((el) => {
+      if (el.closest(".top-sticky-bar")) return false;
+      if (el.matches("nav") && el.querySelector("button[data-p], a[data-p]")) return false;
+      const items = el.querySelectorAll(":scope > button, :scope > a");
+      if (items.length < 2) return false;
+      const h = el.getBoundingClientRect().height;
+      return h > 0 && h < 110;
+    }) || null;
+  }
+
+  function buildStickyBars() {
+    const pages = document.querySelectorAll("section.page");
+    pages.forEach((sec) => {
+      if (sec.id === "p-start" || sec.id === "p-home") return;
+
+      const host = sec.querySelector(".card") || sec;
+      let bar = sec.querySelector(".top-sticky-bar");
+
+      if (!bar) {
+        bar = document.createElement("div");
+        bar.className = "top-sticky-bar";
+
+        const backBtn = document.createElement("button");
+        backBtn.type = "button";
+        backBtn.className = "sm back-home-btn";
+        backBtn.textContent = "← Hauptseite";
+        backBtn.addEventListener("click", () => {
+          if (typeof window.openPage === "function") {
+            window.openPage("start");
+          } else {
+            const homeNav = document.querySelector('nav button[data-p="start"], nav button[data-p="home"]');
+            if (homeNav) homeNav.click();
+          }
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        const subSlot = document.createElement("div");
+        subSlot.className = "subnav-slot";
+
+        bar.appendChild(backBtn);
+        bar.appendChild(subSlot);
+        host.insertBefore(bar, host.firstChild);
+      }
+
+      const subSlot = bar.querySelector(".subnav-slot");
+      const existingSubnav = findSubnavInPage(sec);
+      if (existingSubnav && subSlot && !subSlot.contains(existingSubnav)) {
+        subSlot.appendChild(existingSubnav);
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", buildStickyBars);
+  if (document.readyState !== "loading") buildStickyBars();
+
+  if (typeof window.openPage === "function") {
+    const origOpenPage = window.openPage;
+    window.openPage = function (...args) {
+      const res = origOpenPage.apply(this, args);
+      buildStickyBars();
+      return res;
+    };
+  }
+})();
+
+/* Swipe-Navigation zwischen den Menüpunkten */
+(function () {
+  let startX = null;
+  let startY = null;
+  const minSwipeDistance = 45;
+
+  function getNavButtons() {
+    return Array.from(document.querySelectorAll("nav button[data-p], nav a[data-p]"));
+  }
+
+  function getCurrentIndex(buttons) {
+    let idx = buttons.findIndex(
+      (el) => el.classList.contains("active") || el.classList.contains("on") || el.getAttribute("aria-current") === "page"
+    );
+    if (idx !== -1) return idx;
+
+    const sections = Array.from(document.querySelectorAll("section.page"));
+    const visible = sections.find((sec) => {
+      const style = window.getComputedStyle(sec);
+      return style.display !== "none" && style.visibility !== "hidden" && sec.offsetHeight > 0;
+    });
+    if (visible) {
+      const key = visible.id.replace(/^p-/, "");
+      idx = buttons.findIndex((el) => el.dataset.p === key);
+    }
+    return idx;
+  }
+
+  document.addEventListener("touchstart", (e) => {
+    if (!e.touches || e.touches.length !== 1) return;
+    if (e.target.closest("iframe, input, textarea, select, [contenteditable='true'], .top-sticky-bar")) {
+      startX = null;
+      return;
+    }
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+  }, { passive: true });
+
+  document.addEventListener("touchend", (e) => {
+    if (startX === null || !e.changedTouches || !e.changedTouches.length) return;
+    const endX = e.changedTouches[0].clientX;
+    const endY = e.changedTouches[0].clientY;
+
+    const diffX = endX - startX;
+    const diffY = endY - startY;
+    startX = null;
+    startY = null;
+
+    if (Math.abs(diffX) < minSwipeDistance) return;
+    if (Math.abs(diffX) < Math.abs(diffY) * 1.2) return;
+
+    const buttons = getNavButtons();
+    if (buttons.length < 2) return;
+
+    const currentIndex = getCurrentIndex(buttons);
+    if (currentIndex === -1) return;
+
+    const nextIndex = diffX > 0 ? currentIndex + 1 : currentIndex - 1;
+    if (nextIndex < 0 || nextIndex >= buttons.length) return;
+
+    const target = buttons[nextIndex];
+    const pageKey = target.dataset.p;
+
+    if (typeof window.openPage === "function" && pageKey) {
+      window.openPage(pageKey);
+    } else {
+      target.click();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, { passive: true });
+})();
+</script>
 
 <style>
-  #p-exp,
-  #p-exp .card,
-  #p-exp .wrap,
-  section.page.active {
-    overflow: visible !important;
-  }
-
-  #p-exp .tabs,
-  #p-exp .subnav,
-  #p-exp .seg,
-  #p-exp [role="tablist"],
-  #p-exp .exp-subnav {
-    position: sticky;
-    top: 8px;
-    z-index: 30;
-    background: var(--card, var(--bg, #141820));
-    padding-top: 6px;
-    padding-bottom: 6px;
-    border-radius: 12px;
-  }
-</style>
-  <style>
   html, body {
     max-width: 100%;
     overflow-x: clip;
+  }
+
+  section.page,
+  section.page.active,
+  section.page .card,
+  section.page .wrap {
+    overflow: visible !important;
+  }
+
+  .top-sticky-bar {
+    position: sticky;
+    top: 6px;
+    z-index: 45;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    background: var(--card, var(--bg, #141820));
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .top-sticky-bar .back-home-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .top-sticky-bar .subnav-slot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex: 1 1 auto;
+    min-width: 0;
   }
 
   #p-exp,
@@ -841,9 +1002,19 @@ if (document.getElementById("mapStopMelide")) {
     max-width: 100%;
     width: 100%;
   }
-  </style>
-  
+</style>
 
 </body>
 </html>
+
+
+<style>
+  #p-exp,
+  #p-exp .card,
+  #p-exp .wrap,
+  section.page.active {
+    overflow: visible !important;
+  }
+
+
 
