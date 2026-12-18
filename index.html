@@ -731,6 +731,66 @@ if (document.getElementById("mapStopMelide")) {
   }
 })();
 </script>
+  <script>
+/* Swipe-Navigation zwischen den Menüpunkten */
+(function () {
+  let startX = 0;
+  let startY = 0;
+  const minSwipeDistance = 70; // Mindestwischstrecke in Pixeln
+
+  document.addEventListener("touchstart", (e) => {
+    // Keine Wischgeste starten, wenn man auf der Karte (iframe) oder in einem Eingabefeld ist
+    if (e.target.closest("iframe, input, textarea, select, nav")) {
+      startX = null;
+      return;
+    }
+    startX = e.changedTouches[0].clientX;
+    startY = e.changedTouches[0].clientY;
+  }, { passive: true });
+
+  document.addEventListener("touchend", (e) => {
+    if (startX === null) return;
+    const endX = e.changedTouches[0].clientX;
+    const endY = e.changedTouches[0].clientY;
+
+    const diffX = endX - startX;
+    const diffY = endY - startY;
+    startX = null;
+
+    // Nur auslösen, wenn deutlich waagerecht gewischt wurde (damit normales Scrollen nicht stört)
+    if (Math.abs(diffX) < minSwipeDistance || Math.abs(diffX) < Math.abs(diffY) * 1.5) return;
+
+    const buttons = Array.from(document.querySelectorAll("nav button[data-p]"));
+    if (buttons.length < 2) return;
+
+    // Aktiven Menüpunkt finden (über Klasse "active" oder sichtbare Section)
+    let currentIndex = buttons.findIndex((btn) => btn.classList.contains("active"));
+    if (currentIndex === -1) {
+      const visiblePage = document.querySelector("section.page.active, section.page[style*='block']");
+      if (visiblePage) {
+        const currentKey = visiblePage.id.replace(/^p-/, "");
+        currentIndex = buttons.findIndex((btn) => btn.dataset.p === currentKey);
+      }
+    }
+    if (currentIndex === -1) return;
+
+    let nextIndex;
+    if (diffX > 0) {
+      // Swipe nach rechts (Finger bewegt sich nach rechts) -> nächster Punkt (z. B. Lajatico -> Ausflüge)
+      nextIndex = currentIndex + 1;
+    } else {
+      // Swipe nach links -> vorheriger Punkt
+      nextIndex = currentIndex - 1;
+    }
+
+    if (nextIndex >= 0 && nextIndex < buttons.length) {
+      buttons[nextIndex].click();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, { passive: true });
+})();
+</script>
+
 </body>
 </html>
 
