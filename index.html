@@ -721,19 +721,7 @@ if (document.getElementById("mapStopMelide")) {
   if (document.readyState !== "loading") ensureBackToHomeButtons();
 
   // Falls openPage() in deiner App existiert, nach jedem Seitenwechsel kurz prüfen
-  if (typeof window.openPage === "function") {
-    const origOpenPage = window.openPage;
-    window.openPage = function (...args) {
-      const res = origOpenPage.apply(this, args);
-      ensureBackToHomeButtons();
-      return res;
-    };
-  }
-})();
-</script>
-  <script>
-  /* Swipe-Navigation zwischen den Menüpunkten (robuster) */
-(function () {
+  function () {
   let startX = null;
   let startY = null;
   const minSwipeDistance = 45;
@@ -743,13 +731,11 @@ if (document.getElementById("mapStopMelide")) {
   }
 
   function getCurrentIndex(buttons) {
-    // 1. Über markierten Button
     let idx = buttons.findIndex(
       (el) => el.classList.contains("active") || el.classList.contains("on") || el.getAttribute("aria-current") === "page"
     );
     if (idx !== -1) return idx;
 
-    // 2. Über sichtbare <section class="page">
     const sections = Array.from(document.querySelectorAll("section.page"));
     const visible = sections.find((sec) => {
       const style = window.getComputedStyle(sec);
@@ -805,10 +791,9 @@ if (document.getElementById("mapStopMelide")) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, { passive: true });
 })();
-      
 </script>
-  <style>
-  /* Sticky-Submenü bei Ausgaben nicht durch overflow blockieren */
+
+<style>
   #p-exp,
   #p-exp .card,
   #p-exp .wrap,
@@ -816,7 +801,6 @@ if (document.getElementById("mapStopMelide")) {
     overflow: visible !important;
   }
 
-  /* Submenü / Tab-Leiste im Ausgaben-Bereich oben festkleben */
   #p-exp .tabs,
   #p-exp .subnav,
   #p-exp .seg,
@@ -832,6 +816,6 @@ if (document.getElementById("mapStopMelide")) {
   }
 </style>
 
-
 </body>
 </html>
+
