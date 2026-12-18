@@ -732,65 +732,106 @@ if (document.getElementById("mapStopMelide")) {
 })();
 </script>
   <script>
-/* Swipe-Navigation zwischen den Menüpunkten */
+  /* Swipe-Navigation zwischen den Menüpunkten (robuster) */
 (function () {
-  let startX = 0;
-  let startY = 0;
-  const minSwipeDistance = 70; // Mindestwischstrecke in Pixeln
+  let startX = null;
+  let startY = null;
+  const minSwipeDistance = 45;
+
+  function getNavButtons() {
+    return Array.from(document.querySelectorAll("nav button[data-p], nav a[data-p]"));
+  }
+
+  function getCurrentIndex(buttons) {
+    // 1. Über markierten Button
+    let idx = buttons.findIndex(
+      (el) => el.classList.contains("active") || el.classList.contains("on") || el.getAttribute("aria-current") === "page"
+    );
+    if (idx !== -1) return idx;
+
+    // 2. Über sichtbare <section class="page">
+    const sections = Array.from(document.querySelectorAll("section.page"));
+    const visible = sections.find((sec) => {
+      const style = window.getComputedStyle(sec);
+      return style.display !== "none" && style.visibility !== "hidden" && sec.offsetHeight > 0;
+    });
+    if (visible) {
+      const key = visible.id.replace(/^p-/, "");
+      idx = buttons.findIndex((el) => el.dataset.p === key);
+    }
+    return idx;
+  }
 
   document.addEventListener("touchstart", (e) => {
-    // Keine Wischgeste starten, wenn man auf der Karte (iframe) oder in einem Eingabefeld ist
-    if (e.target.closest("iframe, input, textarea, select, nav")) {
+    if (!e.touches || e.touches.length !== 1) return;
+    if (e.target.closest("iframe, input, textarea, select, [contenteditable='true']")) {
       startX = null;
       return;
     }
-    startX = e.changedTouches[0].clientX;
-    startY = e.changedTouches[0].clientY;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
   }, { passive: true });
 
   document.addEventListener("touchend", (e) => {
-    if (startX === null) return;
+    if (startX === null || !e.changedTouches || !e.changedTouches.length) return;
     const endX = e.changedTouches[0].clientX;
     const endY = e.changedTouches[0].clientY;
 
     const diffX = endX - startX;
     const diffY = endY - startY;
     startX = null;
+    startY = null;
 
-    // Nur auslösen, wenn deutlich waagerecht gewischt wurde (damit normales Scrollen nicht stört)
-    if (Math.abs(diffX) < minSwipeDistance || Math.abs(diffX) < Math.abs(diffY) * 1.5) return;
+    if (Math.abs(diffX) < minSwipeDistance) return;
+    if (Math.abs(diffX) < Math.abs(diffY) * 1.2) return;
 
-    const buttons = Array.from(document.querySelectorAll("nav button[data-p]"));
+    const buttons = getNavButtons();
     if (buttons.length < 2) return;
 
-    // Aktiven Menüpunkt finden (über Klasse "active" oder sichtbare Section)
-    let currentIndex = buttons.findIndex((btn) => btn.classList.contains("active"));
-    if (currentIndex === -1) {
-      const visiblePage = document.querySelector("section.page.active, section.page[style*='block']");
-      if (visiblePage) {
-        const currentKey = visiblePage.id.replace(/^p-/, "");
-        currentIndex = buttons.findIndex((btn) => btn.dataset.p === currentKey);
-      }
-    }
+    const currentIndex = getCurrentIndex(buttons);
     if (currentIndex === -1) return;
 
-    let nextIndex;
-    if (diffX > 0) {
-      // Swipe nach rechts (Finger bewegt sich nach rechts) -> nächster Punkt (z. B. Lajatico -> Ausflüge)
-      nextIndex = currentIndex + 1;
-    } else {
-      // Swipe nach links -> vorheriger Punkt
-      nextIndex = currentIndex - 1;
-    }
+    const nextIndex = diffX > 0 ? currentIndex + 1 : currentIndex - 1;
+    if (nextIndex < 0 || nextIndex >= buttons.length) return;
 
-    if (nextIndex >= 0 && nextIndex < buttons.length) {
-      buttons[nextIndex].click();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    const target = buttons[nextIndex];
+    const pageKey = target.dataset.p;
+
+    if (typeof window.openPage === "function" && pageKey) {
+      window.openPage(pageKey);
+    } else {
+      target.click();
     }
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, { passive: true });
 })();
+      
 </script>
+  <style>
+  /* Sticky-Submenü bei Ausgaben nicht durch overflow blockieren */
+  #p-exp,
+  #p-exp .card,
+  #p-exp .wrap,
+  section.page.active {
+    overflow: visible !important;
+  }
+
+  /* Submenü / Tab-Leiste im Ausgaben-Bereich oben festkleben */
+  #p-exp .tabs,
+  #p-exp .subnav,
+  #p-exp .seg,
+  #p-exp [role="tablist"],
+  #p-exp .exp-subnav {
+    position: sticky;
+    top: 8px;
+    z-index: 30;
+    background: var(--card, var(--bg, #141820));
+    padding-top: 6px;
+    padding-bottom: 6px;
+    border-radius: 12px;
+  }
+</style>
+
 
 </body>
 </html>
-
