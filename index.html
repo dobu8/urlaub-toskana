@@ -522,12 +522,7 @@ drawE();
 
   
 /* Notizen & Wetter */
-const tripInput=document.getElementById("tripNotes");
-if(tripInput){tripInput.value=localStorage.getItem(TRIP_K)||"";}
-if(document.getElementById("saveTrips"))document.getElementById("saveTrips").onclick=()=>{
-  localStorage.setItem(TRIP_K,tripInput.value);const el=document.getElementById("tripSaved");
-  if(el){el.textContent="Gespeichert";setTimeout(()=>el.textContent="",1500)}
-};
+
 
 async function loadWeather(){
   const box=document.getElementById("weatherBox");if(!box)return;
