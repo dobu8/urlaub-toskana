@@ -181,22 +181,6 @@ body{margin:0;min-height:100vh;min-height:100dvh;font-family:-apple-system,Blink
     </div>
   </div>
 </section>
-
-
-
-      
-
-    <div class="subcard">
-      <h3>Verkehrsmeldungen & Hinweise auf der Route</h3>
-      <p class="muted" style="margin:0 0 8px">Auf der Strecke sind Gotthard-/Tessin-Verkehr, Baustellen auf den Autobahnen sowie kurvige Landstraßen rund um Lajatico und Volterra typisch. Vor Abfahrt aktuelle Staus und Sperrungen prüfen:</p>
-      <div class="row" style="flex-wrap:wrap;margin-bottom:0">
-        <a href="https://www.google.com/maps/@43.4714,10.7289,9z/data=!5m1!1e1" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.07);padding:8px 12px;border-radius:10px">🚦 Google Maps Verkehrsebene</a>
-        <a href="https://www.autostrade.it/it/viabilita" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.07);padding:8px 12px;border-radius:10px">🛣️ Autostrade per l'Italia</a>
-      </div>
-    </div>
-  </div>
-</section>
-
   
       
   <section id="p-lajatico" class="page">
@@ -523,7 +507,12 @@ drawE();
   
 /* Notizen & Wetter */
 
-
+const tripInput=document.getElementById("tripNotes");
+if(tripInput){tripInput.value=localStorage.getItem(TRIP_K)||"";}
+if(document.getElementById("saveTrips"))document.getElementById("saveTrips").onclick=()=>{
+  localStorage.setItem(TRIP_K,tripInput.value);const el=document.getElementById("tripSaved");
+  if(el){el.textContent="Gespeichert";setTimeout(()=>el.textContent="",1500)}
+};
 async function loadWeather(){
   const box=document.getElementById("weatherBox");if(!box)return;
   box.textContent="Lade Wettervorhersage...";
