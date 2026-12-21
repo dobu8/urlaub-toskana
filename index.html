@@ -987,6 +987,140 @@ drawE();
   }
 </style>
 
+  <style>
+  #exp-list-card {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  #exp-list-card h3 {
+    margin: 0 0 10px;
+    font-size: 1rem;
+  }
+  .exp-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .exp-item:last-child {
+    margin-bottom: 0;
+  }
+  .exp-item-left {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .exp-item-title {
+    font-weight: 600;
+    word-break: break-word;
+  }
+  .exp-item-meta {
+    font-size: 12px;
+    opacity: 0.78;
+    margin-top: 3px;
+  }
+  .exp-item-amount {
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--gold, #e5b84b);
+  }
+  .exp-empty {
+    font-size: 13px;
+    opacity: 0.65;
+  }
+</style>
+
+<script>
+(function () {
+  function findExpensesArray() {
+    // 1. Typische globale Variablen prüfen
+    const candidates = [window.expenses, window.ausgaben, window.expList];
+    for (const c of candidates) {
+      if (Array.isArray(c)) return c;
+    }
+    // 2. Fallback: localStorage durchsuchen
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !/exp|ausgab/i.test(k)) continue;
+      try {
+        const parsed = JSON.parse(localStorage.getItem(k));
+        if (Array.isArray(parsed)) return parsed;
+      } catch (e) {}
+    }
+    return [];
+  }
+
+  function renderExpenseList() {
+    const sec = document.querySelector("#p-exp");
+    if (!sec) return;
+    const host = sec.querySelector(".card") || sec;
+
+    let wrap = sec.querySelector("#exp-list-card");
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.id = "exp-list-card";
+      wrap.innerHTML = '<h3>Alle Ausgaben</h3><div id="exp-list-items"></div>';
+      host.appendChild(wrap);
+    }
+
+    const listEl = wrap.querySelector("#exp-list-items");
+    const items = findExpensesArray();
+
+    if (!items.length) {
+      listEl.innerHTML = '<div class="exp-empty">Noch keine Ausgaben gespeichert.</div>';
+      return;
+    }
+
+    listEl.innerHTML = items.map((item) => {
+      const title = item.title || item.desc || item.name || item.what || "Ausgabe";
+      const cat = item.cat || item.category || "";
+      const payer = item.payer || item.paidBy || item.who || item.zahler || "—";
+      const amount = Number(item.amount ?? item.betrag ?? item.value ?? 0);
+
+      // Anteil Glatzel / Buschle berechnen (Default 50 / 50)
+      let gPct = 50;
+      if (typeof item.shareGlatzel === "number") gPct = item.shareGlatzel;
+      else if (typeof item.glatzelPct === "number") gPct = item.glatzelPct;
+      else if (typeof item.split === "number") gPct = item.split;
+      const bPct = 100 - gPct;
+
+      const gEuro = (amount * gPct / 100).toFixed(2);
+      const bEuro = (amount * bPct / 100).toFixed(2);
+
+      return `
+        <div class="exp-item">
+          <div class="exp-item-left">
+            <div class="exp-item-title">${title}${cat ? ` <span style="opacity:.65;font-weight:400">(${cat})</span>` : ""}</div>
+            <div class="exp-item-meta">
+              Gezahlt von: <b>${payer}</b> · Verteilung: Glatzel ${gPct}% (${gEuro} €) / Buschle ${bPct}% (${bEuro} €)
+            </div>
+          </div>
+          <div class="exp-item-amount">${amount.toFixed(2)} €</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  document.addEventListener("DOMContentLoaded", renderExpenseList);
+  if (document.readyState !== "loading") renderExpenseList();
+
+  // Nach Klick auf „Ausgabe hinzufügen“ automatisch neu zeichnen
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("#p-exp button")) {
+      setTimeout(renderExpenseList, 120);
+    }
+  });
+})();
+</script>
+
+
 </body>
 </html>
 
