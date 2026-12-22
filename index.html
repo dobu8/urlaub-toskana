@@ -931,6 +931,7 @@ drawE();
 
   section.page,
   section.page.active,
+    section.page.active,
   section.page .card,
   section.page .wrap {
     overflow: visible !important;
@@ -952,10 +953,21 @@ drawE();
     border: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  .top-sticky-bar .back-home-btn {
+  .top-sticky-bar .back-home-btn,
+  .back-home-btn {
     flex: 0 0 auto;
     white-space: nowrap;
+    background: var(--gold, #e5b84b) !important;
+    color: #141820 !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    font-weight: 700;
   }
+
+  .top-sticky-bar .back-home-btn:hover,
+  .back-home-btn:hover {
+    filter: brightness(1.08);
+  }
+
 
   .top-sticky-bar .subnav-slot {
     display: flex;
@@ -987,7 +999,8 @@ drawE();
   }
 </style>
 
- <style>
+ 
+    <style>
   #exp-list-card {
     margin-top: 14px;
     padding: 12px;
@@ -1002,7 +1015,7 @@ drawE();
   .exp-item {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     gap: 10px;
     padding: 10px;
     margin-bottom: 8px;
@@ -1026,10 +1039,38 @@ drawE();
     opacity: 0.78;
     margin-top: 3px;
   }
+  .exp-item-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
   .exp-item-amount {
     font-weight: 700;
     white-space: nowrap;
     color: var(--gold, #e5b84b);
+  }
+  .exp-actions {
+    display: flex;
+    gap: 6px;
+  }
+  .exp-action-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: inherit;
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    width: auto !important;
+  }
+  .exp-action-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+  .exp-action-btn.del:hover {
+    background: rgba(220, 60, 60, 0.35);
+    border-color: rgba(220, 60, 60, 0.6);
   }
   .exp-empty {
     font-size: 13px;
@@ -1039,20 +1080,33 @@ drawE();
 
 <script>
 (function () {
-  function findExpensesArray() {
-    const candidates = [window.expenses, window.ausgaben, window.expList];
-    for (const c of candidates) {
-      if (Array.isArray(c)) return c;
-    }
+  function getStorageInfo() {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
       if (!k || !/exp|ausgab/i.test(k)) continue;
       try {
         const parsed = JSON.parse(localStorage.getItem(k));
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed)) return { key: k, items: parsed };
       } catch (e) {}
     }
-    return [];
+    const globals = [window.expenses, window.ausgaben, window.expList];
+    for (const c of globals) {
+      if (Array.isArray(c)) return { key: null, items: c };
+    }
+    return { key: null, items: [] };
+  }
+
+  function saveItems(key, items) {
+    if (key) {
+      localStorage.setItem(key, JSON.stringify(items));
+    }
+    if (typeof window.renderExpenses === "function") {
+      window.renderExpenses();
+    } else if (typeof window.updateExpenses === "function") {
+      window.updateExpenses();
+    } else {
+      location.reload();
+    }
   }
 
   function parseEuro(val) {
@@ -1061,6 +1115,34 @@ drawE();
     const cleaned = val.replace(",", ".").replace(/[^\d.-]/g, "");
     const n = Number(cleaned);
     return Number.isFinite(n) ? n : 0;
+  }
+
+  function getTitleKey(item) {
+    for (const k of ["title", "desc", "name", "what", "text"]) {
+      if (k in item) return k;
+    }
+    return "title";
+  }
+
+  function getAmountKey(item) {
+    for (const k of ["amount", "betrag", "value", "sum", "summe", "price", "preis", "cost", "kosten", "eur", "total"]) {
+      if (k in item) return k;
+    }
+    return "amount";
+  }
+
+  function getPayerKey(item) {
+    for (const k of ["payer", "paidBy", "who", "zahler", "wer"]) {
+      if (k in item) return k;
+    }
+    return "payer";
+  }
+
+  function getPctKey(item) {
+    for (const k of ["shareGlatzel", "glatzelPct", "split", "anteil", "glatzelShare"]) {
+      if (k in item) return k;
+    }
+    return "shareGlatzel";
   }
 
   function renderExpenseList() {
@@ -1077,25 +1159,26 @@ drawE();
     }
 
     const listEl = wrap.querySelector("#exp-list-items");
-    const items = findExpensesArray();
+    const { key, items } = getStorageInfo();
 
     if (!items.length) {
       listEl.innerHTML = '<div class="exp-empty">Noch keine Ausgaben gespeichert.</div>';
       return;
     }
 
-    listEl.innerHTML = items.map((item) => {
-      const title = item.title || item.desc || item.name || item.what || item.text || "Ausgabe";
-      const cat = item.cat || item.category || item.kategorie || "";
-      const payer = item.payer || item.paidBy || item.who || item.zahler || item.wer || "—";
+    listEl.innerHTML = items.map((item, idx) => {
+      const titleKey = getTitleKey(item);
+      const amountKey = getAmountKey(item);
+      const payerKey = getPayerKey(item);
+      const pctKey = getPctKey(item);
 
-      const rawAmount =
-        item.amount ?? item.betrag ?? item.value ?? item.sum ?? item.summe ??
-        item.price ?? item.preis ?? item.cost ?? item.kosten ?? item.eur ?? item.total ?? 0;
-      const amount = parseEuro(rawAmount);
+      const title = item[titleKey] || "Ausgabe";
+      const cat = item.cat || item.category || item.kategorie || "";
+      const payer = item[payerKey] || "—";
+      const amount = parseEuro(item[amountKey]);
 
       let gPct = 50;
-      const rawPct = item.shareGlatzel ?? item.glatzelPct ?? item.split ?? item.anteil ?? item.glatzelShare;
+      const rawPct = item[pctKey];
       if (typeof rawPct === "number" && Number.isFinite(rawPct)) {
         gPct = rawPct;
       } else if (typeof rawPct === "string" && rawPct.trim() !== "") {
@@ -1114,17 +1197,70 @@ drawE();
               Gezahlt von: <b>${payer}</b> · Verteilung: Glatzel ${gPct}% (${gEuro} €) / Buschle ${bPct}% (${bEuro} €)
             </div>
           </div>
-          <div class="exp-item-amount">${amount.toFixed(2)} €</div>
+          <div class="exp-item-right">
+            <div class="exp-item-amount">${amount.toFixed(2)} €</div>
+            <div class="exp-actions">
+              <button type="button" class="exp-action-btn edit" data-idx="${idx}" title="Bearbeiten">✏️</button>
+              <button type="button" class="exp-action-btn del" data-idx="${idx}" title="Löschen">🗑️</button>
+            </div>
+          </div>
         </div>
       `;
     }).join("");
+
+    listEl.querySelectorAll(".exp-action-btn.del").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.idx);
+        if (!confirm("Diesen Eintrag wirklich löschen?")) return;
+        const fresh = getStorageInfo();
+        fresh.items.splice(idx, 1);
+        saveItems(fresh.key, fresh.items);
+        renderExpenseList();
+      });
+    });
+
+    listEl.querySelectorAll(".exp-action-btn.edit").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.idx);
+        const fresh = getStorageInfo();
+        const item = fresh.items[idx];
+        if (!item) return;
+
+        const titleKey = getTitleKey(item);
+        const amountKey = getAmountKey(item);
+        const payerKey = getPayerKey(item);
+        const pctKey = getPctKey(item);
+
+        const newTitle = prompt("Was / Beschreibung:", item[titleKey] || "Ausgabe");
+        if (newTitle === null) return;
+
+        const newAmountStr = prompt("Betrag in €:", String(parseEuro(item[amountKey])));
+        if (newAmountStr === null) return;
+        const newAmount = parseEuro(newAmountStr);
+
+        const newPayer = prompt("Gezahlt von (Glatzel oder Buschle):", item[payerKey] || "Buschle");
+        if (newPayer === null) return;
+
+        const newPctStr = prompt("Anteil Glatzel in % (0–100):", String(item[pctKey] ?? 50));
+        if (newPctStr === null) return;
+        const newPct = Math.max(0, Math.min(100, parseEuro(newPctStr)));
+
+        item[titleKey] = newTitle.trim() || "Ausgabe";
+        item[amountKey] = newAmount;
+        item[payerKey] = newPayer.trim() || "—";
+        item[pctKey] = newPct;
+
+        saveItems(fresh.key, fresh.items);
+        renderExpenseList();
+      });
+    });
   }
 
   document.addEventListener("DOMContentLoaded", renderExpenseList);
   if (document.readyState !== "loading") renderExpenseList();
 
   document.addEventListener("click", (e) => {
-    if (e.target.closest("#p-exp button")) {
+    if (e.target.closest("#p-exp button:not(.exp-action-btn)")) {
       setTimeout(renderExpenseList, 120);
     }
   });
