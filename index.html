@@ -987,7 +987,7 @@ drawE();
   }
 </style>
 
-  <style>
+ <style>
   #exp-list-card {
     margin-top: 14px;
     padding: 12px;
@@ -1040,12 +1040,10 @@ drawE();
 <script>
 (function () {
   function findExpensesArray() {
-    // 1. Typische globale Variablen prüfen
     const candidates = [window.expenses, window.ausgaben, window.expList];
     for (const c of candidates) {
       if (Array.isArray(c)) return c;
     }
-    // 2. Fallback: localStorage durchsuchen
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
       if (!k || !/exp|ausgab/i.test(k)) continue;
@@ -1055,6 +1053,14 @@ drawE();
       } catch (e) {}
     }
     return [];
+  }
+
+  function parseEuro(val) {
+    if (typeof val === "number") return Number.isFinite(val) ? val : 0;
+    if (typeof val !== "string") return 0;
+    const cleaned = val.replace(",", ".").replace(/[^\d.-]/g, "");
+    const n = Number(cleaned);
+    return Number.isFinite(n) ? n : 0;
   }
 
   function renderExpenseList() {
@@ -1079,16 +1085,22 @@ drawE();
     }
 
     listEl.innerHTML = items.map((item) => {
-      const title = item.title || item.desc || item.name || item.what || "Ausgabe";
-      const cat = item.cat || item.category || "";
-      const payer = item.payer || item.paidBy || item.who || item.zahler || "—";
-      const amount = Number(item.amount ?? item.betrag ?? item.value ?? 0);
+      const title = item.title || item.desc || item.name || item.what || item.text || "Ausgabe";
+      const cat = item.cat || item.category || item.kategorie || "";
+      const payer = item.payer || item.paidBy || item.who || item.zahler || item.wer || "—";
 
-      // Anteil Glatzel / Buschle berechnen (Default 50 / 50)
+      const rawAmount =
+        item.amount ?? item.betrag ?? item.value ?? item.sum ?? item.summe ??
+        item.price ?? item.preis ?? item.cost ?? item.kosten ?? item.eur ?? item.total ?? 0;
+      const amount = parseEuro(rawAmount);
+
       let gPct = 50;
-      if (typeof item.shareGlatzel === "number") gPct = item.shareGlatzel;
-      else if (typeof item.glatzelPct === "number") gPct = item.glatzelPct;
-      else if (typeof item.split === "number") gPct = item.split;
+      const rawPct = item.shareGlatzel ?? item.glatzelPct ?? item.split ?? item.anteil ?? item.glatzelShare;
+      if (typeof rawPct === "number" && Number.isFinite(rawPct)) {
+        gPct = rawPct;
+      } else if (typeof rawPct === "string" && rawPct.trim() !== "") {
+        gPct = parseEuro(rawPct);
+      }
       const bPct = 100 - gPct;
 
       const gEuro = (amount * gPct / 100).toFixed(2);
@@ -1111,7 +1123,6 @@ drawE();
   document.addEventListener("DOMContentLoaded", renderExpenseList);
   if (document.readyState !== "loading") renderExpenseList();
 
-  // Nach Klick auf „Ausgabe hinzufügen“ automatisch neu zeichnen
   document.addEventListener("click", (e) => {
     if (e.target.closest("#p-exp button")) {
       setTimeout(renderExpenseList, 120);
@@ -1119,6 +1130,7 @@ drawE();
   });
 })();
 </script>
+
 
 
 </body>
