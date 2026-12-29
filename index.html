@@ -1659,7 +1659,7 @@ drawE();
   document.addEventListener("DOMContentLoaded", renderExpenseList);
   if (document.readyState !== "loading") renderExpenseList();
 
-  document.addEventListener("click", (e) => {
+document.addEventListener("click", (e) => {
     if (e.target.closest("#p-exp button:not(.exp-action-btn)")) {
       setTimeout(renderExpenseList, 120);
     }
@@ -1667,12 +1667,17 @@ drawE();
 })();
 </script>
 
-
-
+<style>
+  #p-exp,
+  #p-exp .card,
+  #p-exp .wrap,
+  section.page.active {
+    overflow: visible !important;
+  }
+</style>
 </body>
 </html>
-
-
+    
 <style>
   #p-exp,
   #p-exp .card,
