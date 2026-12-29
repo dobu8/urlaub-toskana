@@ -1217,24 +1217,6 @@ drawE();
     let glatzelPaid = 0;
     let buschlePaid = 0;
 
-    for (const item of items) {
-      const amount = parseEuro(item[keys.amountKey]);
-      const rawPct = item[keys.pctKey];
-      const gPct = typeof rawPct === "number" && Number.isFinite(rawPct)
-        ? Math.max(0, Math.min(100, rawPct))
-        : (typeof rawPct === "string" && rawPct.trim() !== "" ? Math.max(0, Math.min(100, parseEuro(rawPct))) : 50);
-      const bPct = 100 - gPct;
-
-      const gShare = amount * gPct / 100;
-      const bShare = amount * bPct / 100;
-
-      total += amount;
-      glatzelShareSum += gShare;
-      buschleShareSum += bShare;
-
-      const payer = String(item[keys.payerKey] || "").toLowerCase();
-      if (payer.includes("glatzel")) glatzelPaid += amount;
-      else if (payer.includes("buschle")) buschlePaid += amount;
 
 
 <style>
