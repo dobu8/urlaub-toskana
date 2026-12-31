@@ -32,9 +32,9 @@ h1{font-size:26px}h2{font-size:20px}h3{font-size:15px;color:var(--gold)}
 .pill{display:inline-flex;align-items:center;gap:6px;background:var(--gold-soft);color:var(--gold);font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;margin-bottom:10px}
 input,select,button,textarea{font:inherit;border-radius:12px;border:1px solid rgba(255,255,255,0.12);padding:11px 12px;background:#1a1e26;color:var(--text)}
 textarea{width:100%;min-height:76px;resize:vertical}
-button{cursor:pointer}button.pri{background:linear-gradient(135deg,#f0c563,#d9a336);color:#111;border:0;font-weight:700}button.sm{padding:7px 11px;font-size:12px;border-radius:10px;width:auto}
+button{cursor:pointer}button.pri{background:linear-gradient(135deg,#f0c563,#d9a336);color:#111;border:0;font-weight:700}button.sm{padding:7px 11px;font-size:12px;border-radius:10px}
 .row{display:flex;gap:8px;margin-bottom:10px;align-items:center}
-.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--border)}
+.item{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:12px 0;border-top:1px solid var(--border)}
 .page{display:none;animation:fadeIn .22s ease}.page.on{display:block}
 @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 a{color:var(--gold);text-decoration:none;font-weight:500}
@@ -56,14 +56,17 @@ a{color:var(--gold);text-decoration:none;font-weight:500}
 .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .stat-box{background:#181c24;border:1px solid var(--border);border-radius:14px;padding:10px;text-align:center}
 .stat-box small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}.stat-box strong{font-size:14px;color:var(--text)}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;overflow-x:auto;gap:2px;background:rgba(16,18,24,0.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:50;display:flex;align-items:center;justify-content:space-between;overflow-x:auto;gap:4px;width:100%;max-width:100vw;background:rgba(16,18,24,0.95);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:8px max(8px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-right));transform:translateZ(0)}
 nav::-webkit-scrollbar{display:none}
 nav button{flex:1 0 auto;min-width:64px;border:0;background:none;color:var(--muted);font-size:11px;font-weight:600;padding:8px 6px;border-radius:12px}
 nav button.on{color:var(--gold);background:rgba(229,181,75,0.14)}
 #lock{position:fixed;inset:0;z-index:99;background:#090a0d;display:flex;align-items:center;justify-content:center;padding:16px}
-.top-sticky-bar{position:sticky;top:6px;z-index:45;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;margin-bottom:12px;border-radius:14px;background:var(--card);box-shadow:0 6px 18px rgba(0,0,0,0.35);border:1px solid var(--border)}
-.back-home-btn{flex:0 0 auto;white-space:nowrap;background:var(--gold)!important;color:#141820!important;border:0!important;font-weight:700}
-.item-actions{display:flex;gap:6px;flex-shrink:0}
+.top-sticky-bar{position:sticky;top:6px;z-index:45;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;margin-bottom:12px;border-radius:14px;background:var(--card,#141820);box-shadow:0 6px 18px rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.08)}
+.back-home-btn{flex:0 0 auto;white-space:nowrap;background:var(--gold,#e5b84b)!important;color:#141820!important;border:1px solid rgba(255,255,255,0.16)!important;font-weight:700}
+.exp-edit-box{width:100%;margin-top:8px;padding:10px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1)}
+.exp-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.exp-edit-grid label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--muted)}
+.exp-edit-grid input,.exp-edit-grid select{padding:7px 9px;font-size:13px;width:100%}
 </style>
 </head>
 <body>
@@ -73,9 +76,7 @@ nav button.on{color:var(--gold);background:rgba(229,181,75,0.14)}
     <h2>GB 2027 Toskana</h2>
     <p class="muted">Passwort eingeben oder Biometrie nutzen.</p>
     <div class="row"><input id="pw" type="password" placeholder="Passwort" style="flex:1"/><button id="eye" type="button">👁</button></div>
-    <div id="err" style="
-
-      color:#ff6b6b;font-size:13px;min-height:18px"></div>
+    <div id="err" style="color:#ff6b6b;font-size:13px;min-height:18px"></div>
     <button id="go" type="button" class="pri" style="width:100%">Ciao Belli</button>
     <button id="bio" type="button" style="display:none;width:100%;margin-top:8px">👆 Biometrie</button>
     <label style="display:flex;gap:6px;margin-top:10px;font-size:13px;color:var(--muted)"><input id="bioSet" type="checkbox"/> Biometrie aktivieren</label>
@@ -115,8 +116,8 @@ nav button.on{color:var(--gold);background:rgba(229,181,75,0.14)}
     <div class="card">
       <span class="pill">Zwischenstopp · 15.05. – 16.05.2027 (1 Nacht)</span>
       <h2>Bellavista Swiss Quality Hotel</h2>
-      <img src="bella.png" class="sec-img"/>
-      <p class="muted" style="margin:10px 0">Gambarogno, Schweiz · 1 Nacht</p>
+      <img src="bella.png" alt="Bellavista Swiss Quality Hotel" class="sec-img"/>
+      <p class="muted" style="margin:10px 0 10px">Gambarogno, Schweiz · 1 Nacht</p>
       <div class="row" style="flex-wrap:wrap;margin-bottom:0">
         <a href="https://www.booking.com/Share-3gjG0V" target="_blank" rel="noopener" style="background:var(--gold-soft);padding:8px 12px;border-radius:10px">🏡 Booking ansehen</a>
         <a href="https://maps.google.com/?q=Bellavista+Swiss+Quality+Hotel+Gambarogno" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.07);padding:8px 12px;border-radius:10px">📍 Standort Karte</a>
@@ -127,7 +128,7 @@ nav button.on{color:var(--gold);background:rgba(229,181,75,0.14)}
       <span class="pill">Urlaubsziel · 16.05. – 24.05.2027 (8 Nächte)</span>
       <h2>Lunario</h2>
       <img src="lunario.png" alt="Lunario Landhaus Toskana" class="sec-img"/>
-      <p class="muted" style="margin:10px 0">Strada Comunale Bellavista, 8, 56030 Lajatico (PI), Toskana</p>
+      <p class="muted" style="margin:10px 0 10px">Strada Comunale Bellavista, 8, 56030 Lajatico (PI), Toskana</p>
       <div class="row" style="flex-wrap:wrap;margin-bottom:0">
         <a href="https://www.airbnb.de/rooms/1509618338648861016?unique_share_id=05b0db22-c623-43da-8a3d-4981a05399ff&viralityEntryPoint=1&s=76" target="_blank" rel="noopener" style="background:var(--gold-soft);padding:8px 12px;border-radius:10px">🏡 Airbnb Inserat</a>
         <a href="https://maps.google.com/?q=Strada+Comunale+Bellavista,+8,+56030+Lajatico" target="_blank" rel="noopener" style="background:rgba(255,255,255,0.07);padding:8px 12px;border-radius:10px">📍 Standort Karte</a>
@@ -147,12 +148,19 @@ nav button.on{color:var(--gold);background:rgba(229,181,75,0.14)}
 
   <section id="p-route" class="page">
     <div class="card">
-      <h2>Route, Anfahrt & Verkehr</h2>
+      <h2>Route, Anfahrt &amp; Verkehr</h2>
       <p class="muted">15.05. Start · 16.–24.05. Lunario (8 Nächte)</p>
-      <div class="subcard">
+      <div class="subcard" style="margin-top:12px">
         <h3>Routenkarte (Google Maps)</h3>
         <div style="border-radius:12px;overflow:hidden;margin-top:8px">
-          <iframe id="googleRouteMap" src="https://www.google.com/maps?saddr=Heidelberg&daddr=Bellavista+Swiss+Quality+Hotel+Gambarogno+to:Strada+Comunale+Bellavista+8+56030+Lajatico&output=embed" style="width:100%;height:340px;border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <iframe
+            id="googleRouteMap"
+            src="https://www.google.com/maps?saddr=Heidelberg&amp;daddr=Bellavista+Swiss+Quality+Hotel+Gambarogno+to:Strada+Comunale+Bellavista+8+56030+Lajatico&amp;output=embed"
+            style="width:100%;height:340px;border:0;display:block"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen>
+          </iframe>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
           <button type="button" class="sm" id="mapStopAll">Gesamtstrecke</button>
@@ -165,7 +173,9 @@ nav button.on{color:var(--gold);background:rgba(229,181,75,0.14)}
         <h3>Anfahrtsweg nach Lajatico</h3>
         <p class="muted" style="margin:0 0 8px">Von Heidelberg über die Schweiz / Gotthard Richtung Tessin (Bellavista / Gambarogno), weiter nach Norditalien und über Parma / La Spezia oder Florenz Richtung Pisa / Pontedera hinauf nach <b>Strada Comunale Bellavista, 8, 56030 Lajatico</b>.</p>
         <div class="map-box">
-          <a href="https://www.google.com/maps/dir/?api=1&origin=Heidelberg&destination=Strada+Comunale+Bellavista,+8,+56030+Lajatico,+Italy&waypoints=Bellavista+Swiss+Quality+Hotel+Gambarogno" target="_blank" rel="noopener">🧭 Route in Google Maps öffnen</a>
+          <div class="muted" style="font-size:12px;color:var(--gold)">Routenkorridor: Heidelberg → Gambarogno → Lajatico</div>
+          <p class="muted" style="margin:6px 0 8px;font-size:13px">1. Start in Heidelberg &amp; Zwischenstopp Gambarogno<br/>2. Weiterfahrt ins Lunario nach Lajatico</p>
+          <a href="https://www.google.com/maps/dir/?api=1&amp;origin=Heidelberg&amp;destination=Strada+Comunale+Bellavista,+8,+56030+Lajatico,+Italy&amp;waypoints=Bellavista+Swiss+Quality+Hotel+Gambarogno" target="_blank" rel="noopener">🧭 Route in Google Maps öffnen</a>
         </div>
       </div>
     </div>
@@ -176,41 +186,150 @@ nav button.on{color:var(--gold);background:rgba(229,181,75,0.14)}
       <span class="pill">Valdera · Toskana</span>
       <h2>Lajatico & Umgebung (20 km)</h2>
       <img src="laja.png" alt="Toskanische Hügel bei Lajatico" class="sec-img"/>
-      <div class="subcard"><h3>Die Valdera</h3><p class="muted" style="margin:0">Hügellandschaft zwischen Pisa, Volterra und San Gimignano mit Olivenhainen, Weinbergen und Orciatico.</p></div>
-      <div class="subcard"><h3>🎶 Teatro del Silenzio</h3><p class="muted" style="margin:0">Amphitheater bei Lajatico – außerhalb der Konzertsaison im Mai frei zugänglich.</p></div>
+
+      <div class="subcard">
+        <h3>Die Valdera – Landschaft, Dorf & Charme</h3>
+        <p class="muted" style="margin:0 0 8px">Lajatico liegt auf einem Hügelkamm im Herzen der <b>Valdera</b> – einer der ursprünglichsten Regionen der Toskana zwischen Pisa, Volterra und San Gimignano. Anders als in den stark überlaufenen Hotspots erwartet euch hier echte toskanische Ruhe: endlose Panoramablicke über sanft geschwungene Hügel, silbrig glänzende Olivenhaine, Zypressenalleen und weitläufige Weinberge.</p>
+        <p class="muted" style="margin:0">Der Ort selbst stammt aus langobardischer und mittelalterlicher Zeit und wechselte über die Jahrhunderte zwischen den Machtbereichen von Volterra, Pisa und Florenz. Das charmante Dorfzentrum mit seiner kleinen Piazza, Natursteinhäusern, der Pfarrkirche San Leonardo und den kleinen Bars lädt zum entspannten Espresso am Morgen oder einem Glas Rotwein bei Sonnenuntergang ein. Direkt im Umfeld liegen zudem idyllische Ortsteile wie <b>Orciatico</b> (mit historischer Windmühle und der vulkanischen Höhle „Mofeta“) sowie die mittelalterliche <b>Rocca di Pietracassia</b>, eine der ältesten Burgruinen der Region.</p>
+      </div>
+
+      <div class="subcard">
+        <h3>🎶 Andrea Bocelli & das Teatro del Silenzio</h3>
+        <p class="muted" style="margin:0 0 8px">Weltbekannt wurde das ruhige Dorf durch seinen berühmtesten Sohn: den Tenor <b>Andrea Bocelli</b>, der hier aufwuchs und der Region bis heute eng verbunden ist. Auf seine Initiative hin entstand in einem natürlichen Amphitheater in den Hügeln rund um Lajatico das <b>Teatro del Silenzio</b> („Theater der Stille“).</p>
+        <p class="muted" style="margin:0">Das Besondere an diesem Ort: An 364 Tagen im Jahr liegt das Amphitheater mit seinem kleinen See und der beeindruckenden Skulptur im Zentrum in vollkommener Stille – nur ein einziges Mal im Jahr, meist im <b>Juli</b>, erwacht es für das legendäre Open-Air-Konzert von Andrea Bocelli zum Leben. Mit großem Orchester, internationalen Stargästen und einer aufwendigen Bühnenkulisse strömen dann Tausende Besucher aus aller Welt in die toskanischen Hügel. Auch außerhalb der Konzertsaison (wie während eures Urlaubs im Mai) ist das Gelände frei zugänglich – ein kurzer Abstecher zum Sonnenuntergang mit Blick über die Valdera lohnt sich unbedingt.</p>
+      </div>
+
+      <div class="subcard">
+        <h3>🍝 Typisch toskanische Gerichte</h3>
+        <ul class="muted" style="margin:0;padding-left:18px">
+          <li><b>Pici &amp; Pappardelle:</b> Kräftige, handgerollte Pasta – oft mit Wildschweinragout (al cinghiale) oder Hasenragout.</li>
+          <li><b>Ribollita &amp; Pappa al Pomodoro:</b> Herzhafte toskanische Klassiker mit Brot, Gemüse, Tomaten und gutem Olivenöl.</li>
+          <li><b>Bistecca alla Fiorentina &amp; Arista:</b> Kräftige Fleischgerichte sowie Rosmarin-Schweinebraten.</li>
+          <li><b>Cantuccini &amp; Vin Santo:</b> Mandelgebäck, in süßen Dessertwein getaucht.</li>
+        </ul>
+      </div>
+
+      <div class="subcard">
+        <h3>🍽️ Restaurants (ca. 20 km)</h3>
+        <p class="muted" style="margin:0 0 6px"><i>Hinweis: Da sich Google-Bewertungen laufend ändern, am besten kurz direkt auf Google Maps nachschauen.</i></p>
+        <ul class="muted" style="margin:0;padding-left:18px">
+          <li><b>Anteprima del Silenzio</b> – Modernes Restaurant mit Bar in der Nähe des Teatro del Silenzio, ideal für Aperitivi und regionale Küche mit Aussicht. – <a href="https://maps.app.goo.gl/GAQkPNMpKmrdnYGA9" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><b>Osteria De Ciucchi</b> – Gemütliche toskanische Osteria in Terricciola mit traditionellen hausgemachten Gerichten und regionalen Weinen. – <a href="https://maps.app.goo.gl/XEdcmXQjLwhTJiBa8" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><b>RE MAGNO</b> – Lebhaftes Lokal im Zentrum von Peccioli mit einer Mischung aus Restaurant, Bistro und geselliger Bar-Atmosphäre. – <a href="https://maps.app.goo.gl/AFqp2kkhnadYmjrH6?g_st=ac" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><b>Hengi pizza a taglio e asporto Lajatico</b> – Unkomplizierte Pizzeria für knusprige Pizza vom Blech zum Mitnehmen, perfekt für einen schnellen Abend. – <a href="https://maps.app.goo.gl/RThhpo4i7fkuxEZC9" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><b>Agriturismo La Casanuova</b> – Ländliches Agriturismo mit authentischer toskanischer Hofküche in ruhiger Hügellandschaft. – <a href="https://maps.app.goo.gl/5r7u9EEEMwm2JyVs6?g_st=ac" target="_blank" rel="noopener">Google Maps</a></li>
+        </ul>
+      </div>
+
+      <div class="subcard">
+        <h3>🛒 Supermärkte (ca. 20 km)</h3>
+        <p class="muted" style="margin:0 0 6px"><i>Hinweis: Da sich Google-Bewertungen laufend ändern, am besten kurz direkt auf Google Maps nachschauen.</i></p>
+        <ul class="muted" style="margin:0;padding-left:18px">
+          <li><b>Coop Supermarket (Lajatico)</b> – Kleiner, zentraler Supermarkt direkt im Ort für den täglichen Bedarf und frische Kleinigkeiten. – <a href="https://maps.app.goo.gl/ttzYrdu4G67bGxNZ7?g_st=ac" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><b>MD S.p.A.</b> – Größerer Discounter in La Rosa mit gutem Preis-Leistungs-Verhältnis für den umfangreichen Wocheneinkauf. – <a href="https://maps.app.goo.gl/di4DyVDZTzEeTSoN8" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><b>Coop (Peccioli)</b> – Gut sortierter Supermarkt mit breiter Auswahl an Lebensmitteln, Frischwaren und lokalen Produkten. – <a href="https://maps.app.goo.gl/SLTGcic67aLSE8Vz9" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><b>Coop (Volterra)</b> – Einer der größten Supermärkte der Umgebung, ideal für einen Großeinkauf samt großer Frischetheke. – <a href="https://maps.app.goo.gl/Gk4LjVAqSoaQKe9T7" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><b>Dimarket I Sapori Della Toscana</b> – Regionaler Lebensmittelmarkt in Chianni mit Schwerpunkt auf toskanischen Spezialitäten und Feinkost. – <a href="https://maps.app.goo.gl/1dnXw88MuzGroLjM9" target="_blank" rel="noopener">Google Maps</a></li>
+        </ul>
+      </div>
+
+      <div class="subcard">
+        <h3>🍷 Weingüter (ca. 20 km)</h3>
+        <p class="muted" style="margin:0 0 6px"><i>Hinweis: Da sich Google-Bewertungen laufend ändern, am besten kurz direkt auf Google Maps nachschauen.</i></p>
+        <ul class="muted" style="margin:0;padding-left:18px">
+          <li><b>Cantina Podere Bellosguardo Wine</b> – Kleines, familiäres Weingut in Lajatico, das sich auf handwerklich hergestellte Weine spezialisiert hat. – <a href="https://www.google.com/maps/search/?api=1&amp;query=Cantina+Podere+Bellosguardo+Wine+Lajatico&amp;query_place_id=ChIJSaxYpNYPKhMRf5HSH2IO3o4" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><b>Bocelli 1831 | Lajatico</b> – Bekanntes Weingut der Familie Bocelli in La Sterza, das Weinverkostungen mit Geschichte und Tradition verbindet. – <a href="https://www.google.com/maps/search/?api=1&amp;query=Bocelli+1831+Lajatico&amp;query_place_id=ChIJ1yN3sCMLKhMR9FDaDE1ggcI" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><b>Podere La Chiesa</b> – Modernes Weingut in Terricciola mit stilvollem Verkostungsraum und Blick über die umliegenden Weinberge. – <a href="https://www.google.com/maps/search/?api=1&amp;query=Podere+La+Chiesa+Terricciola&amp;query_place_id=ChIJOf886p0LKhMRlojWxJFjQoY" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><b>Fattoria Fibbiano</b> – Historisches Bioweingut in Terricciola, bekannt für charakterstarke Weine aus alten einheimischen Rebsorten. – <a href="https://www.google.com/maps/search/?api=1&amp;query=Fattoria+Fibbiano+Terricciola&amp;query_place_id=ChIJF27OzP4LKhMRjGTNHI_L8yc" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><b>Azienda Agricola e Agriturismo Vallorsi</b> – Landwirtschafts- und Weinbetrieb in Terricciola, der klassischen Weinbau mit ländlicher Gastfreundschaft verbindet. – <a href="https://www.google.com/maps/search/?api=1&amp;query=Azienda+Agricola+e+Agriturismo+Vallorsi+Terricciola&amp;query_place_id=ChIJ194SDhUKKhMR4iiLOb6oDK8" target="_blank" rel="noopener">Google Maps</a></li>
+        </ul>
+      </div>
+
+      <div class="subcard">
+        <h3>🐎 Reitmöglichkeiten in der Umgebung</h3>
+        <p class="muted" style="margin:0 0 8px">Geführte Ausritte durch die toskanische Hügellandschaft und Reitstunden auf Höfen im Raum Lajatico, Peccioli und Volterra (ca. 5–20 km). Frühzeitig anfragen, da Termine in der Saison schnell vergeben sind:</p>
+        <ul class="muted" style="margin:0;padding-left:18px">
+          <li><b>Maneggio Diacceroni</b> – Teil eines bekannten Bio-Agriturismos nahe Volterra mit Reitstunden und Panoramaritten für verschiedene Niveaus. – <a href="https://maps.google.com/?q=Maneggio+Diacceroni+Volterra" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><b>Diacceroni Experiences</b> – Ausflugsanbieter bei Peccioli, der Reitausflüge mit toskanischen Genuss- und Naturerlebnissen kombiniert. – <a href="https://maps.google.com/?q=Diacceroni+Experiences+Peccioli" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><b>Az. Ag. Alterreno di Angelika Schneider</b> – Persönlich geführter Hof in Legoli mit naturnahem Reitunterricht und entspannten Ausritten. – <a href="https://maps.google.com/?q=Az.+Ag.+Alterreno+di+Angelika+Schneider+Legoli" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><b>Il Ranch di Carlotta a.s.d.</b> – Familiäre Ranch bei Lari mit Western- und Freizeitreiten sowie Ausflügen in die hügelige Natur. – <a href="https://maps.google.com/?q=Il+Ranch+di+Carlotta+Lari" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><b>Equioasi Arcadia</b> – Reithof nahe Casciana Terme Lari, der den Fokus auf achtsamen Umgang mit Pferden und geführte Ausritte legt. – <a href="https://maps.google.com/?q=Equioasi+Arcadia+Casciana+Terme+Lari" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><b>Il vignaccio horse ranch</b> – Pferderanch in Crespina Lorenzana für Ausritte durch Weinberge und Wälder sowie Reitunterricht. – <a href="https://maps.google.com/?q=Il+vignaccio+horse+ranch+Crespina+Lorenzana" target="_blank" rel="noopener">Google Maps</a></li>
+        </ul>
+      </div>
+
+      <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=900&q=80" alt="Weinberge in der Toskana" class="sec-img"/>
     </div>
   </section>
 
   <section id="p-trips" class="page">
     <div class="card">
       <h2>Ausflüge</h2>
-      <div class="subcard"><h3>Volterra</h3><p class="muted" style="margin:0">Piazza dei Priori, Römisches Theater, Etruskermuseum.</p></div>
-      <div class="subcard"><h3>San Gimignano</h3><p class="muted" style="margin:0">Geschlechtertürme, Piazza della Cisterna.</p></div>
+      <p class="muted">Geplante Ziele in der Toskana rund um Lajatico.</p>
+
+      <div class="map-box">
+        <h3>Toskana-Karte mit hervorgehobenen Orten</h3>
+        <svg viewBox="0 0 360 230" width="100%" style="border-radius:14px;background:#17202e;display:block">
+          <path d="M95,18 C155,14 235,28 295,62 C328,82 332,126 305,162 C275,198 215,216 152,208 C98,200 68,162 66,115 C64,68 70,22 95,18 Z" fill="#233042" stroke="#e5b54b" stroke-width="1.5" stroke-opacity="0.5"/>
+          <polyline points="205,38 168,118 152,146 202,118" fill="none" stroke="#e5b54b" stroke-width="1.8" stroke-dasharray="4,4" opacity="0.8"/>
+          <circle cx="205" cy="38" r="6" fill="#e5b54b"/><text x="215" y="42" fill="#fff" font-size="11" font-weight="bold">Florenz</text>
+          <circle cx="202" cy="118" r="6" fill="#e5b54b"/><text x="212" y="122" fill="#fff" font-size="11" font-weight="bold">San Gimignano</text>
+          <circle cx="168" cy="118" r="7.5" fill="#f0c563" stroke="#111" stroke-width="2"/><text x="114" y="108" fill="#e5b54b" font-size="11" font-weight="bold">★ Lajatico</text>
+          <circle cx="152" cy="146" r="6" fill="#e5b54b"/><text x="92" y="150" fill="#fff" font-size="11" font-weight="bold">Volterra</text>
+          <circle cx="238" cy="158" r="6" fill="#e5b54b"/><text x="248" y="162" fill="#fff" font-size="11" font-weight="bold">Siena</text>
+        </svg>
+        <div class="pin-list">
+          <a class="pin-btn" href="https://maps.google.com/?q=Lajatico,Italy" target="_blank" rel="noopener">★ Lajatico (Basis)</a>
+          <a class="pin-btn" href="https://maps.google.com/?q=Volterra,Italy" target="_blank" rel="noopener">📍 Volterra</a>
+          <a class="pin-btn" href="https://maps.google.com/?q=San+Gimignano,Italy" target="_blank" rel="noopener">📍 San Gimignano</a>
+          <a class="pin-btn" href="https://maps.google.com/?q=Siena,Italy" target="_blank" rel="noopener">📍 Siena</a>
+          <a class="pin-btn" href="https://maps.google.com/?q=Florence,Italy" target="_blank" rel="noopener">📍 Florenz</a>
+        </div>
+      </div>
+
+      <div class="subcard"><h3>Volterra (ca. 25 Min.)</h3><p class="muted" style="margin:0"><b>Sehenswürdigkeiten:</b> Piazza dei Priori, Römisches Theater, Etruskermuseum, Alabaster-Werkstätten. · <b>Restaurants:</b> <i>Osteria Fornelli</i>, <i>Trattoria Albana</i>.</p></div>
+      <div class="subcard"><h3>San Gimignano (ca. 45 Min.)</h3><p class="muted" style="margin:0"><b>Sehenswürdigkeiten:</b> Geschlechtertürme, Piazza della Cisterna, Torre Grossa. · <b>Restaurants & Eis:</b> <i>Gelateria Dondoli</i>, <i>Cum Quibus</i>.</p></div>
+      <div class="subcard"><h3>Tagestrip Auto: Siena (ca. 1 Std. 15 Min.)</h3><p class="muted" style="margin:0"><b>Sehenswürdigkeiten:</b> Piazza del Campo, Torre del Mangia, Dom von Siena. · <b>Restaurants:</b> <i>Osteria Le Logge</i>, <i>La Taverna di San Giuseppe</i>.</p></div>
+      <div class="subcard"><h3>Tagestrip Auto: Florenz (ca. 1 Std. 15 Min.)</h3><p class="muted" style="margin:0"><b>Sehenswürdigkeiten:</b> Ponte Vecchio, Dom, Piazza della Signoria, Uffizien, Piazzale Michelangelo. · <b>Restaurants:</b> <i>Trattoria Zà Zà</i>, <i>Il Latini</i>.</p></div>
       <div class="subcard"><h3>Notizen</h3><textarea id="tripNotes" placeholder="Eigene Ausflugsideen & Notizen..."></textarea><button id="saveTrips" type="button" class="pri sm" style="margin-top:8px">Speichern</button><span id="tripSaved" class="muted" style="margin-left:8px"></span></div>
     </div>
   </section>
 
   <section id="p-cal" class="page">
     <div class="card">
+      <span class="pill">Ohne Google-Konto · Karten-Planer</span>
       <h2>Kalender</h2>
-      <div class="row"><input id="calDate" type="date" value="2027-05-16" style="flex:1"/><input id="calPlace" placeholder="Ort" style="flex:1.2"/></div>
-      <div class="row"><input id="calTitle" placeholder="Programmpunkt / Notiz" style="flex:2"/><button id="calSaveBtn" type="button" class="pri sm">+ Eintrag</button></div>
+      <p class="muted">Einträge hinzufügen, bearbeiten oder löschen – direkt im Reiseplan.</p>
+      <div class="row">
+        <input id="calDate" type="date" value="2027-05-16" style="flex:1"/>
+        <input id="calPlace" placeholder="Ort (z. B. Volterra)" style="flex:1.2"/>
+      </div>
+      <div class="row">
+        <input id="calTitle" placeholder="Programmpunkt / Notiz" style="flex:2"/>
+        <button id="calSaveBtn" type="button" class="pri sm">+ Eintrag</button>
+      </div>
       <div id="calList" style="margin-top:8px"></div>
     </div>
   </section>
 
   <section id="p-gluten" class="page">
     <div class="card">
+      <span class="pill">Zöliakie-Guide Italien</span>
       <h2>Strettamente senza glutine</h2>
-      <p class="muted">Spiga Barrata, AIC-Betriebe, Farmacia sowie Coop/Conad/Esselunga.</p>
+      <p class="muted">Italien ist für Zöliakie hervorragend aufgestellt – mit geschulten Restaurants, Apotheken und Supermärkten.</p>
+      <div class="subcard"><h3>Siegel & Kennzeichnungen</h3><p class="muted" style="margin:0">• <b>Spiga Barrata (Durchgestrichene Ähre):</b> Offizielles Zöliakie-Siegel (unter 20 ppm Gluten).<br/>• <b>AIC (Associazione Italiana Celiachia):</b> Betriebe mit <i>„Alimentazione Fuori Casa – AIC“</i> sind gegen Kreuzkontamination geschult.<br/>• <b>Senza Glutine / Prodotto erogabile:</b> Kennzeichnung auf Lebensmitteln.</p></div>
+      <div class="subcard"><h3>Wo glutenfrei einkaufen?</h3><p class="muted" style="margin:0">• <b>Farmacia (Apotheke):</b> Große Auswahl (<i>Schär</i>, <i>Nutrifree</i>, <i>BiAglut</i>).<br/>• <b>Supermärkte (Coop, Conad, Esselunga, Lidl):</b> Eigene Regale <i>„Senza Glutine“</i>.</p></div>
+      <div class="subcard"><h3>Situation in Restaurants</h3><p class="muted" style="margin:0">Viele Lokale bieten glutenfreie Pasta oder Pizza an. Immer ausdrücklich <b>Zöliakie (Celiachia)</b> nennen, damit auf getrennte Töpfe, Backbleche und Arbeitsflächen geachtet wird. Beim Eis (<i>Gelateria</i>) um sauberen Löffel und Becher (<i>coppetta</i>) bitten.</p></div>
+      <div class="subcard"><h3>🇮🇹 Wichtige Sätze auf Italienisch</h3><p class="muted" style="margin:0">• <b>„Mia figlia è celiaca e non può mangiare assolutamente glutine. Cosa potete offrirle di sicuro?“</b><br/><i>(Meine Tochter hat Zöliakie und darf kein Gluten essen. Was können Sie ihr sicher anbieten?)</i><br/><br/>• <b>„Avete pasta o pizza senza glutine preparata senza contaminazione?“</b><br/><i>(Haben Sie glutenfreie Pasta oder Pizza ohne Kreuzkontamination?)</i><br/><br/>• <b>„Può usare una paletta pulita per il gelato nella coppetta, per favore?“</b><br/><i>(Können Sie für das Eis im Becher bitte einen sauberen Eislöffel nehmen?)</i></p></div>
     </div>
   </section>
 
   <section id="p-weather" class="page">
     <div class="card">
+      <span class="pill">Lajatico & Valdera</span>
       <h2>Wetter Toskana</h2>
-      <div id="weatherBox" class="muted">Lade Wettervorhersage...</div>
-      <button type="button" id="reloadWeather" class="sm" style="margin-top:10px">↻ Aktualisieren</button>
+      <div class="subcard"><h3>Klima im Reisezeitraum (15. – 25. Mai)</h3><p class="muted" style="margin:0">Mitte bis Ende Mai erwarten euch meist angenehm warme <b>21 °C bis 26 °C</b> am Tag und <b>11 °C bis 14 °C</b> in der Nacht.</p></div>
+      <div class="subcard"><h3>Aktuelle Vorhersage für Lajatico</h3><div id="weatherBox" class="muted">Lade Wettervorhersage...</div><button type="button" id="reloadWeather" class="sm" style="margin-top:10px">↻ Aktualisieren</button></div>
     </div>
   </section>
 
@@ -230,7 +349,6 @@ nav button.on{color:var(--gold);background:rgba(229,181,75,0.14)}
         </div>
       </div>
       <button id="add" type="button" class="pri" style="width:100%">Ausgabe hinzufügen</button>
-
       <div class="stat-grid">
         <div class="stat-box"><small>Gesamtkosten</small><strong id="totAll">0,00 €</strong></div>
         <div class="stat-box"><small>Anteil Glatzel</small><strong id="shareG">0,00 €</strong></div>
@@ -278,71 +396,76 @@ if(document.getElementById("go"))document.getElementById("go").onclick=async()=>
 };
 if(localStorage.getItem(BIO_K)&&window.PublicKeyCredential)bioBtn.style.display="block";
 
-function buildStickyBars(){
-  document.querySelectorAll("section.page").forEach((sec)=>{
-    if(sec.id==="p-start"||sec.querySelector(".top-sticky-bar"))return;
-    const host=sec.querySelector(".card")||sec;
-    const bar=document.createElement("div");
-    bar.className="top-sticky-bar";
-    const btn=document.createElement("button");
-    btn.type="button";
-    btn.className="sm back-home-btn";
-    btn.textContent="← Hauptseite";
-    btn.onclick=()=>openPage("start");
-    bar.appendChild(btn);
-    host.insertBefore(bar,host.firstChild);
-  });
-}
-
-function openPage(id){
+window.openPage=function(id){
   document.querySelectorAll("nav button,.page").forEach(x=>x.classList.remove("on"));
   const navBtn=document.querySelector(`nav button[data-p="${id}"]`);
   if(navBtn){navBtn.classList.add("on");navBtn.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"})}
   const pg=document.getElementById("p-"+id);
   if(pg)pg.classList.add("on");
-  buildStickyBars();
   window.scrollTo({top:0,behavior:"smooth"});
-}
-window.openPage=openPage;
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>openPage(b.dataset.p));
-document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>openPage(b.dataset.jump));
-buildStickyBars();
+};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>window.openPage(b.dataset.p));
+document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>window.openPage(b.dataset.jump));
 
-/* Countdown */
+/* Countdown bis 15.05.2027 08:00 */
 const targetDate=new Date("2027-05-15T08:00:00").getTime();
 function updateCountdown(){
   const diff=Math.max(0,targetDate-Date.now());
-  if(document.getElementById("cd-d"))document.getElementById("cd-d").textContent=Math.floor(diff/86400000);
-  if(document.getElementById("cd-h"))document.getElementById("cd-h").textContent=String(Math.floor((diff/3600000)%24)).padStart(2,"0");
-  if(document.getElementById("cd-m"))document.getElementById("cd-m").textContent=String(Math.floor((diff/60000)%60)).padStart(2,"0");
-  if(document.getElementById("cd-s"))document.getElementById("cd-s").textContent=String(Math.floor((diff/1000)%60)).padStart(2,"0");
+  const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
+  set("cd-d",Math.floor(diff/86400000));
+  set("cd-h",String(Math.floor((diff/3600000)%24)).padStart(2,"0"));
+  set("cd-m",String(Math.floor((diff/60000)%60)).padStart(2,"0"));
+  set("cd-s",String(Math.floor((diff/1000)%60)).padStart(2,"0"));
 }
 updateCountdown();setInterval(updateCountdown,1000);
 
-/* Kalender */
+/* Reiseplan-Kalender */
 const getC=()=>JSON.parse(localStorage.getItem(CAL_K)||'[{"date":"2027-05-15","place":"Anreise","title":"Start Richtung Lajatico"},{"date":"2027-05-16","place":"Lunario","title":"Ankunft & Einleben in Lajatico"}]');
 const saveC=(c)=>localStorage.setItem(CAL_K,JSON.stringify(c));
-let editIdx=null;
+let editCalIdx=null;
 function drawC(){
   const listEl=document.getElementById("calList");if(!listEl)return;
   const c=getC().sort((a,b)=>a.date.localeCompare(b.date));
-  listEl.innerHTML=c.length?c.map((x,i)=>`<div class="subcard" style="margin-top:8px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><span class="pill" style="margin-bottom:4px">📍 ${x.date} · ${x.place||"Toskana"}</span><div style="font-weight:600">${x.title}</div></div><div class="item-actions"><button type="button" class="sm" onclick="editC(${i})">✏️</button><button type="button" class="sm" onclick="delC(${i})">🗑</button></div></div></div>`).join(""):`<p class="muted">Noch keine Kalendereinträge vorhanden.</p>`;
+  listEl.innerHTML=c.length?c.map((x,i)=>`
+    <div class="subcard" style="margin-top:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <div>
+          <span class="pill" style="margin-bottom:4px">📍 ${x.date} · ${x.place||"Toskana"}</span>
+          <div style="font-weight:600">${x.title}</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="sm" onclick="editC(${i})">✏️</button>
+          <button type="button" class="sm" onclick="delC(${i})">🗑</button>
+        </div>
+      </div>
+    </div>
+  `).join(""):`<p class="muted">Noch keine Kalendereinträge vorhanden.</p>`;
 }
-window.editC=(i)=>{const c=getC().sort((a,b)=>a.date.localeCompare(b.date)),item=c[i];if(!item)return;document.getElementById("calDate").value=item.date;document.getElementById("calPlace").value=item.place||"";document.getElementById("calTitle").value=item.title||"";editIdx=i;document.getElementById("calSaveBtn").textContent="Speichern"};
-window.delC=(i)=>{const c=getC().sort((a,b)=>a.date.localeCompare(b.date));c.splice(i,1);saveC(c);drawC()};
+window.editC=(i)=>{
+  const c=getC().sort((a,b)=>a.date.localeCompare(b.date)),item=c[i];if(!item)return;
+  document.getElementById("calDate").value=item.date;
+  document.getElementById("calPlace").value=item.place||"";
+  document.getElementById("calTitle").value=item.title||"";
+  editCalIdx=i;
+  document.getElementById("calSaveBtn").textContent="Speichern";
+};
+window.delC=(i)=>{
+  const c=getC().sort((a,b)=>a.date.localeCompare(b.date));
+  c.splice(i,1);saveC(c);drawC();
+};
 if(document.getElementById("calSaveBtn")){
   document.getElementById("calSaveBtn").onclick=()=>{
     const date=document.getElementById("calDate").value,place=document.getElementById("calPlace").value.trim(),title=document.getElementById("calTitle").value.trim();
     if(!date||!title)return;
     const c=getC().sort((a,b)=>a.date.localeCompare(b.date));
-    if(editIdx!==null&&c[editIdx]){c[editIdx]={date,place,title};editIdx=null;document.getElementById("calSaveBtn").textContent="+ Eintrag"}
+    if(editCalIdx!==null&&c[editCalIdx]){c[editCalIdx]={date,place,title};editCalIdx=null;document.getElementById("calSaveBtn").textContent="+ Eintrag";}
     else c.push({date,place,title});
     saveC(c);document.getElementById("calTitle").value="";drawC();
   };
 }
 drawC();
 
-/* Ausgaben-Rechner */
+/* Ausgaben-Rechner (mit Bearbeiten & Löschen) */
 const pctGInput=document.getElementById("pctG"),pctBInfo=document.getElementById("pctBInfo");
 function syncPct(){
   if(!pctGInput||!pctBInfo)return;
@@ -353,43 +476,94 @@ if(pctGInput)pctGInput.oninput=syncPct;
 
 const getE=()=>JSON.parse(localStorage.getItem(EXP_K)||"[]");
 const saveE=(e)=>localStorage.setItem(EXP_K,JSON.stringify(e));
+let editExpIdx=null;
 
 function drawE(){
   const e=getE();let paidG=0,paidB=0,shareG=0,shareB=0;
   e.forEach(x=>{
     const amt=Number(x.a)||0;
-    const pG=(typeof x.pG==="number"&&!isNaN(x.pG))?Math.max(0,Math.min(100,x.pG)):50;
+    const pG=(typeof x.pG==="number"&&!isNaN(x.pG))?x.pG:50;
     const sG=amt*(pG/100);
-    shareG+=sG;shareB+=(amt-sG);
+    shareG+=sG;shareB+=amt-sG;
     if(x.who==="Glatzel")paidG+=amt;else paidB+=amt;
   });
   const diff=paidG-shareG;
-  if(document.getElementById("totAll"))document.getElementById("totAll").textContent=`${(paidG+paidB).toFixed(2)} €`;
-  if(document.getElementById("shareG"))document.getElementById("shareG").textContent=`${shareG.toFixed(2)} €`;
-  if(document.getElementById("shareB"))document.getElementById("shareB").textContent=`${shareB.toFixed(2)} €`;
-  if(document.getElementById("sum"))document.getElementById("sum").textContent=diff>0.01?`Buschle schuldet Glatzel ${diff.toFixed(2)} €`:diff<-0.01?`Glatzel schuldet Buschle ${(-diff).toFixed(2)} €`:"Ausgeglichen (0,00 €)";
-  if(document.getElementById("list")){
-    document.getElementById("list").innerHTML=e.length?e.map((x,i)=>{
-      const amt=Number(x.a)||0;
-      const pG=(typeof x.pG==="number"&&!isNaN(x.pG))?Math.max(0,Math.min(100,x.pG)):50;
-      const pB=100-pG;
-      return `<div class="item"><div><div><b>${x.t}</b> · ${amt.toFixed(2)} €</div><div class="muted">${x.cat||"Sonstiges"} · Bezahlt: ${x.who} · Glatzel ${(amt*pG/100).toFixed(2)} € (${pG}%) / Buschle ${(amt*pB/100).toFixed(2)} € (${pB}%)</div></div><div class="item-actions"><button type="button" class="sm" onclick="editE(${i})">✏️</button><button type="button" class="sm" onclick="delE(${i})">🗑</button></div></div>`;
-    }).join(""):`<p class="muted">Noch keine Ausgaben eingetragen.</p>`;
-  }
+  const set=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val;};
+  set("totAll",`${(paidG+paidB).toFixed(2)} €`);
+  set("shareG",`${shareG.toFixed(2)} €`);
+  set("shareB",`${shareB.toFixed(2)} €`);
+  set("sum",diff>0.01?`Buschle schuldet Glatzel ${diff.toFixed(2)} €`:diff<-0.01?`Glatzel schuldet Buschle ${(-diff).toFixed(2)} €`:"Ausgeglichen (0,00 €)");
+
+  const listEl=document.getElementById("list");
+  if(!listEl)return;
+  if(!e.length){listEl.innerHTML=`<p class="muted">Noch keine Ausgaben eingetragen.</p>`;return;}
+
+  listEl.innerHTML=e.map((x,i)=>{
+    const amt=Number(x.a)||0;
+    const pG=(typeof x.pG==="number"&&!isNaN(x.pG))?x.pG:50;
+    const pB=100-pG;
+    if(editExpIdx===i){
+      return `
+        <div class="item" style="flex-direction:column">
+          <div class="exp-edit-box">
+            <div class="exp-edit-grid">
+              <label>Was<input id="edT_${i}" type="text" value="${String(x.t||"").replace(/"/g,"&quot;")}"/></label>
+              <label>Betrag (€)<input id="edA_${i}" type="number" step="0.01" value="${amt.toFixed(2)}"/></label>
+              <label>Kategorie
+                <select id="edC_${i}">
+                  <option ${x.cat==="Essen"?"selected":""}>Essen</option>
+                  <option ${x.cat==="Restaurant / Bar"?"selected":""}>Restaurant / Bar</option>
+                  <option ${x.cat==="Unterkunft"?"selected":""}>Unterkunft</option>
+                  <option ${x.cat==="Sonstiges"?"selected":""}>Sonstiges</option>
+                </select>
+              </label>
+              <label>Bezahlt von
+                <select id="edW_${i}">
+                  <option ${x.who==="Glatzel"?"selected":""}>Glatzel</option>
+                  <option ${x.who==="Buschle"?"selected":""}>Buschle</option>
+                </select>
+              </label>
+              <label>Anteil Glatzel (%)<input id="edP_${i}" type="number" min="0" max="100" value="${pG}"/></label>
+            </div>
+            <div class="row" style="margin-top:8px;margin-bottom:0">
+              <button type="button" class="pri sm" onclick="saveEItem(${i})">Speichern</button>
+              <button type="button" class="sm" onclick="cancelEItem()">Abbrechen</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    return `
+      <div class="item">
+        <div>
+          <div><b>${x.t}</b> · ${amt.toFixed(2)} €</div>
+          <div class="muted">${x.cat||"Sonstiges"} · Bezahlt: ${x.who} · Teilung ${pG}% / ${pB}% (${(amt*pG/100).toFixed(2)} € / ${(amt*pB/100).toFixed(2)} €)</div>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="sm" onclick="editEItem(${i})">✏️</button>
+          <button type="button" class="sm" onclick="delE(${i})">🗑</button>
+        </div>
+      </div>
+    `;
+  }).join("");
 }
-window.editE=(i)=>{
-  const e=getE(),x=e[i];if(!x)return;
-  const t=prompt("Bezeichnung:",x.t||"");if(t===null)return;
-  const a=parseFloat(String(prompt("Betrag (€):",x.a??0)??"").replace(",","."));if(isNaN(a)||a<=0)return;
-  const who=prompt("Bezahlt von (Glatzel oder Buschle):",x.who||"Glatzel");if(who===null)return;
-  const pG=Math.max(0,Math.min(100,parseFloat(String(prompt("Anteil Glatzel (%):",x.pG??50)??50).replace(",","."))||50));
-  e[i]={...x,t:t.trim()||x.t,a,who:who.trim()||x.who,pG};
-  saveE(e);drawE();
+window.editEItem=(i)=>{editExpIdx=i;drawE();};
+window.cancelEItem=()=>{editExpIdx=null;drawE();};
+window.saveEItem=(i)=>{
+  const e=getE();if(!e[i])return;
+  const t=document.getElementById(`edT_${i}`).value.trim();
+  const a=parseFloat(document.getElementById(`edA_${i}`).value);
+  let pG=parseFloat(document.getElementById(`edP_${i}`).value);
+  if(!t||isNaN(a)||a<=0)return;
+  if(isNaN(pG))pG=50;pG=Math.max(0,Math.min(100,pG));
+  e[i]={t,a,cat:document.getElementById(`edC_${i}`).value,who:document.getElementById(`edW_${i}`).value,pG};
+  editExpIdx=null;saveE(e);drawE();
 };
-window.delE=(i)=>{const e=getE();e.splice(i,1);saveE(e);drawE()};
+window.delE=(i)=>{const e=getE();e.splice(i,1);if(editExpIdx===i)editExpIdx=null;saveE(e);drawE();};
 if(document.getElementById("add")){
   document.getElementById("add").onclick=()=>{
-    const t=document.getElementById("t").value.trim(),a=parseFloat(document.getElementById("a").value);if(!t||isNaN(a)||a<=0)return;
+    const t=document.getElementById("t").value.trim(),a=parseFloat(document.getElementById("a").value);
+    if(!t||isNaN(a)||a<=0)return;
     let pG=parseFloat(pctGInput.value);if(isNaN(pG))pG=50;pG=Math.max(0,Math.min(100,pG));
     const e=getE();e.unshift({t,a,cat:document.getElementById("cat").value,who:document.getElementById("who").value,pG});
     saveE(e);document.getElementById("t").value="";document.getElementById("a").value="";pctGInput.value="50";syncPct();drawE();
@@ -400,12 +574,16 @@ drawE();
 /* Notizen & Wetter */
 const tripInput=document.getElementById("tripNotes");
 if(tripInput)tripInput.value=localStorage.getItem(TRIP_K)||"";
-if(document.getElementById("saveTrips"))document.getElementById("saveTrips").onclick=()=>{
-  localStorage.setItem(TRIP_K,tripInput.value);const el=document.getElementById("tripSaved");
-  if(el){el.textContent="Gespeichert";setTimeout(()=>el.textContent="",1500)}
-};
+if(document.getElementById("saveTrips")){
+  document.getElementById("saveTrips").onclick=()=>{
+    localStorage.setItem(TRIP_K,tripInput.value);
+    const el=document.getElementById("tripSaved");
+    if(el){el.textContent="Gespeichert";setTimeout(()=>el.textContent="",1500)}
+  };
+}
 async function loadWeather(){
   const box=document.getElementById("weatherBox");if(!box)return;
+  box.textContent="Lade Wettervorhersage...";
   try{
     const res=await fetch("https://api.open-meteo.com/v1/forecast?latitude=43.4714&longitude=10.7289&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FRome&forecast_days=7"),data=await res.json(),d=data.daily;
     box.innerHTML=d.time.map((day,idx)=>{const p=day.split("-");return`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.07)"><span>${p[2]}.${p[1]}.${p[0]}</span><span>☔ ${d.precipitation_probability_max[idx]}%</span><span><b>${Math.round(d.temperature_2m_max[idx])}°</b> / ${Math.round(d.temperature_2m_min[idx])}°C</span></div>`}).join("");
@@ -414,32 +592,48 @@ async function loadWeather(){
 if(document.getElementById("reloadWeather"))document.getElementById("reloadWeather").onclick=loadWeather;
 loadWeather();
 
-/* Share */
-const shareBtn=document.getElementById("shareAppBtn");
-if(shareBtn){
-  shareBtn.onclick=async()=>{
-    const appUrl="https://dobu8.github.io/urlaub-toskana/";
-    const shareText=`Unsere Reise-App für die Toskana (15.05. – 25.05.2027): ${appUrl}`;
-    if(navigator.share){try{await navigator.share({title:"GB 2027 Toskana",text:shareText})}catch(e){}}
-    else if(navigator.clipboard){try{await navigator.clipboard.writeText(shareText)}catch(e){}}
-  };
-}
-
-/* Google Maps */
+/* Google Maps Route */
 const gMapFrame=document.getElementById("googleRouteMap");
 const fullRouteUrl="https://www.google.com/maps?saddr=Heidelberg&daddr=Bellavista+Swiss+Quality+Hotel+Gambarogno+to:Strada+Comunale+Bellavista+8+56030+Lajatico&output=embed";
-const setMapQ=(q)=>{if(gMapFrame)gMapFrame.src=`https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed`};
-if(document.getElementById("mapStopAll"))document.getElementById("mapStopAll").onclick=()=>{if(gMapFrame)gMapFrame.src=fullRouteUrl};
-if(document.getElementById("mapStopHeidelberg"))document.getElementById("mapStopHeidelberg").onclick=()=>setMapQ("Heidelberg");
-if(document.getElementById("mapStopBellavista"))document.getElementById("mapStopBellavista").onclick=()=>setMapQ("Bellavista Swiss Quality Hotel Gambarogno");
-if(document.getElementById("mapStopLunario"))document.getElementById("mapStopLunario").onclick=()=>setMapQ("Lunario Lajatico");
+function setGoogleMapQuery(query){if(gMapFrame)gMapFrame.src=`https://www.google.com/maps?q=${encodeURIComponent(query)}&output=embed`;}
+if(document.getElementById("mapStopAll"))document.getElementById("mapStopAll").onclick=()=>{if(gMapFrame)gMapFrame.src=fullRouteUrl;};
+if(document.getElementById("mapStopHeidelberg"))document.getElementById("mapStopHeidelberg").onclick=()=>setGoogleMapQuery("Heidelberg");
+if(document.getElementById("mapStopBellavista"))document.getElementById("mapStopBellavista").onclick=()=>setGoogleMapQuery("Bellavista Swiss Quality Hotel Gambarogno");
+if(document.getElementById("mapStopLunario"))document.getElementById("mapStopLunario").onclick=()=>setGoogleMapQuery("Lunario Lajatico");
 
-/* Invertierter Swipe */
+/* Teilen */
+const shareBtn=document.getElementById("shareAppBtn");
+if(shareBtn){
+  shareBtn.addEventListener("click",async()=>{
+    const appUrl="https://dobu8.github.io/urlaub-toskana/";
+    const shareText=`Unsere Reise-App für die Toskana (15.05. – 25.05.2027): ${appUrl}`;
+    if(navigator.share){try{await navigator.share({title:"GB 2027 Toskana",text:shareText});}catch(e){}}
+    else if(navigator.clipboard){try{await navigator.clipboard.writeText(shareText);}catch(e){}}
+  });
+}
+
+/* Sticky Hauptseite-Button auf Unterseiten */
+(function(){
+  document.querySelectorAll("section.page").forEach((sec)=>{
+    if(sec.id==="p-start")return;
+    const host=sec.querySelector(".card")||sec;
+    if(host.querySelector(".top-sticky-bar"))return;
+    const bar=document.createElement("div");
+    bar.className="top-sticky-bar";
+    const btn=document.createElement("button");
+    btn.type="button";btn.className="sm back-home-btn";btn.textContent="← Hauptseite";
+    btn.onclick=()=>window.openPage("start");
+    bar.appendChild(btn);
+    host.insertBefore(bar,host.firstChild);
+  });
+})();
+
+/* Swipe zwischen Menüpunkten */
 (function(){
   let startX=null,startY=null;
   document.addEventListener("touchstart",(e)=>{
     if(!e.touches||e.touches.length!==1)return;
-    if(e.target.closest("iframe,input,textarea,select,.top-sticky-bar")){startX=null;return}
+    if(e.target.closest("iframe,input,textarea,select,[contenteditable='true'],.top-sticky-bar")){startX=null;return;}
     startX=e.touches[0].clientX;startY=e.touches[0].clientY;
   },{passive:true});
   document.addEventListener("touchend",(e)=>{
@@ -450,12 +644,12 @@ if(document.getElementById("mapStopLunario"))document.getElementById("mapStopLun
     const btns=Array.from(document.querySelectorAll("nav button[data-p]"));
     const cur=btns.findIndex(b=>b.classList.contains("on"));
     if(cur===-1)return;
-    const next=diffX<0?cur+1:cur-1;
-    if(next>=0&&next<btns.length)openPage(btns[next].dataset.p);
+    const next=diffX>0?cur+1:cur-1;
+    if(next>=0&&next<btns.length)window.openPage(btns[next].dataset.p);
   },{passive:true});
 })();
 
-if("serviceWorker"in navigator){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(()=>{})}
 </script>
 </body>
 </html>
